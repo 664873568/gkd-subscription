@@ -4,12 +4,32 @@ export default defineGkdApp({
   id: 'com.taobao.etao',
   name: '一淘',
   groups: [
-    //签到领钱
     {
       key: 0,
-      name: '签到领钱-签到',
-      matchRoot: true,
+      name: '首页-签到领钱',
       forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.taobao.sns.tms.CommonTMSActivity',
+        'com.taobao.sns.activity.ISWebViewActivity',
+      ],
+      rules: [
+        {
+          matches: [
+            '[desc="签到领钱"] - FrameLayout - @LinearLayout[clickable=true] < FrameLayout <n RecyclerView < LinearLayout < LinearLayout < FrameLayout < RecyclerView <n FrameLayout <n ViewGroup < RelativeLayout < FrameLayout <n FrameLayout < FrameLayout < [vid="home_fragment_container"]',
+          ],
+        },
+      ],
+    },
+    //签到领钱
+    {
+      key: 10,
+      name: '签到领钱-签到',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
         'com.taobao.sns.tms.CommonTMSActivity',
@@ -23,7 +43,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '恭喜获得-去使用-×',
           matches: [
@@ -33,10 +52,10 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 1,
+      key: 11,
       name: '签到领钱-浏览任务',
-      matchRoot: true,
       forcedTime: 60000,
+      matchRoot: true,
       resetMatch: 'activity',
       activityIds: [
         'com.taobao.sns.tms.CommonTMSActivity',
@@ -47,12 +66,12 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           anyMatches: [
-            '[text!~="去中国移动逛逛"] - @[getChild(2).text="最高1元"] < View <n View <n View < [id="J_u_root"] < View < WebView < * < [desc="WVUCWebView"] < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text!~="去中国移动逛逛"] - @[getChild(2).text="最高1元"] < View < View <n View <n View < [id="J_u_root"] < View < WebView < * < [desc="WVUCWebView"] < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '[text!~="去中国移动逛逛"] - @[getChild(2).text="最高1元"] < View <n View <n View < [id="J_u_root"] < View < WebView < * < [desc="WVUCWebView"] < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
           excludeMatches: [
             '[text="签到"] - @View[getChild(2).text="?元"] < View < View < View <n View < [id="J_u_root"] < View < WebView < * < [desc="WVUCWebView"] < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
-            '@Image <n View < View <n View < WebView < * < [desc="WVUCWebView"] < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '@Image[width=height] <n View < View <n View < WebView < * < [desc="WVUCWebView"] < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text!~="去中国移动逛逛"] - @[text="领取"] <n View <n View <n View < [id="J_u_root"] < View < WebView < * < [desc="WVUCWebView"] < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text!~="去中国移动逛逛"] - @[text="领取"] <n View < View <n View <n View < [id="J_u_root"] < View < WebView < * < [desc="WVUCWebView"] < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
@@ -103,10 +122,10 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 2,
+      key: 20,
       name: '领补贴 得1元现金-顶部',
-      matchRoot: true,
       forcedTime: 60000,
+      matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: ['.detailv2.EtaoTTDetailActivity'],
@@ -138,10 +157,10 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 3,
+      key: 21,
       name: '领补贴 得1元现金-底部',
-      matchRoot: true,
       forcedTime: 60000,
+      matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
@@ -183,8 +202,8 @@ export default defineGkdApp({
     {
       key: 40,
       name: '更新提示',
-      matchRoot: true,
       forcedTime: 60000,
+      matchRoot: true,
       matchTime: 10000,
       actionMaximum: 1,
       resetMatch: 'app',
@@ -199,17 +218,20 @@ export default defineGkdApp({
     {
       key: 50,
       name: '弹窗广告-×',
-      matchRoot: true,
       forcedTime: 60000,
-      matchTime: 10000,
-      actionMaximum: 1,
-      resetMatch: 'app',
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
       rules: [
         {
-          matches: [
+          anyMatches: [
+            'ImageView[index=parent.childCount.minus(1)] - @ImageView[width=height][clickable=true] - FrameLayout < FrameLayout < [vid="dialog_container"] < [id="android:id/content"]',
             '@ImageView[width=height][index=parent.childCount.minus(1)][clickable=true] - FrameLayout - LinearLayout < FrameLayout < [vid="dialog_container"] < [id="android:id/content"]',
           ],
-          activityIds: ['com.taobao.sns.tms.CommonTMSActivity'],
+          activityIds: [
+            '.maintab.MainTabActivity',
+            'com.taobao.sns.tms.CommonTMSActivity',
+          ],
         },
       ],
     },
