@@ -528,6 +528,23 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 41,
+      name: '马上订阅-以后再说',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      matchTime: 10000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '[text="马上订阅"][vid="btn_ok"] - @[text="以后再说"][vid="btn_cancel"][clickable=true] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.activities.MainActivity'],
+        },
+      ],
+    },
     //首页广告类
     {
       key: 50,
