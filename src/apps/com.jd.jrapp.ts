@@ -1211,7 +1211,7 @@ export default defineGkdApp({
         {
           preKeys: [1],
           key: 2,
-          name: '赚鹅粮-领',
+          name: '京东信誉分专属福利-领',
           matches: [
             '@[text="领"][clickable=true] - [text="京东信誉分专属福利"] < View <n View <n View < [id="app"] < View < WebView < * < [vid="webview"]',
           ],
