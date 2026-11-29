@@ -138,6 +138,27 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 9,
+      name: '赚金币-赚钱',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.activities.MainActivity'],
+      rules: [
+        {
+          name: '赚钱',
+          actionDelay: 3000,
+          matches: [
+            '[text="赚钱"][vid="tab_title"] <n ViewGroup < @[desc="赚钱"][clickable=true] <n LinearLayout < FrameLayout <n [vid="rl_left"]',
+          ],
+          excludeMatches: [
+            '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+          ],
+        },
+      ],
+    },
     //赚钱
     {
       key: 10,
