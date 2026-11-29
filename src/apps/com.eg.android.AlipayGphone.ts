@@ -1591,7 +1591,7 @@ export default defineGkdApp({
     },
     //26.11.01-26.11.30 支付有礼-每日抢大奖
     {
-      key: 100,
+      key: 110,
       name: '每日抢大奖-抢好礼',
       forcedTime: 60000,
       matchRoot: true,
