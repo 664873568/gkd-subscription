@@ -54,6 +54,8 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text="立即签到"][clickable=true] <n View < View <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
+            '[desc="领取"] <n View < @View[clickable=true] <n View <n View < View <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
+            '@[desc="关闭"][clickable=true] <n View < View < View < View < View <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
             '[text~="剩[1-9]次"] < @View[clickable=true] < View < View < View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
             'TextView -n @TextView[clickable=true] < View < View <n View < View < View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
           ],
@@ -151,6 +153,8 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text="立即签到"][clickable=true] <n View < View <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
+            '[desc="领取"] <n View < @View[clickable=true] <n View <n View < View <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
+            '@[desc="关闭"][clickable=true] <n View < View < View < View < View <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
             'TextView -n @TextView < View < View <n View < View < View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
