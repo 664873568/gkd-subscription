@@ -151,7 +151,7 @@ export default defineGkdApp({
           name: '赚钱',
           actionDelay: 3000,
           matches: [
-            '[text="赚钱"][vid="tab_title"] <n ViewGroup < @[desc="赚钱"][clickable=true] <n LinearLayout < FrameLayout <n [vid="rl_left"]',
+            '[text="赚钱"][vid="tab_title"] <n ViewGroup < @[desc="赚钱"][clickable=true] <n LinearLayout < FrameLayout -n * [text="去领取"] <n [id="surpriseAdNew_surprise"] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
