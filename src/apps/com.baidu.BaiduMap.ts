@@ -115,7 +115,7 @@ export default defineGkdApp({
     },
     {
       key: 3,
-      name: '金币任务中心-浏览App-已完成-领取/立即领取',
+      name: '金币任务中心-浏览App-已完成-领取|立即领取',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -124,6 +124,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '领取|立即领取',
           anyMatches: [
             '@TextView[clickable=true] -n [text="cjduojinbi"] < View <n [id="J-reward-list"] < View <n [id="J-save-wrap"] < [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '@TextView[clickable=true] -n [text="cjduojinbi"] < View <n View < View <n [id="J-reward-list"] < View <n [id="J-save-wrap"] < [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -136,19 +137,21 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '恭喜你已完成挑战-点击领取',
           matches: [
             '[text="点击领取"] < @View[clickable=true] <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
-          preKeys: [0, 1],
           key: 2,
+          name: '恭喜获得-我知道了',
           matches: [
-            '[getChild(0).getChild(0).text="恭喜获得"] +n View > @View[clickable=true] > [text="我知道了"]',
+            '[text="我知道了"] < @View[clickable=true] <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 3,
+          name: '点击领取',
           matches: [
             '@[text="点击领取"][clickable=true] < View <n View <n [id="J-red-packet-icon"] < View <n View <n [id="J-save-wrap"] < [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -170,6 +173,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去打卡',
           actionDelay: 2000,
           matches: [
             '@[text="去打卡"][clickable=true] <n [id="long-sign-entry-entry"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -181,18 +185,21 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '开启挑战',
           matches: [
             '@Button[text="开启挑战"][clickable=true] -n [desc="关闭"] < View <n View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
+          name: '返回打卡页查看',
           matches: [
             '@[text="返回打卡页查看"][clickable=true] <n View <n View - [text="close_20261104110848"] <n View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 3,
+          name: '今日打卡任务',
           actionDelay: 2000,
           matches: [
             '@[text~="去签到|去完成"][clickable=true] -n [text="今日打卡任务"] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -200,6 +207,7 @@ export default defineGkdApp({
         },
         {
           key: 4,
+          name: '任务已完成-<',
           actionDelay: 3000,
           matches: [
             '[text="请返回到列表领取奖励"] - [text="任务已完成"] < View <n View <n [id="root"] < WebView < WebView < [vid="frameLayout1"] - * @[desc="返回"][vid="title_btn_left"][clickable=true]',
@@ -2035,6 +2043,23 @@ export default defineGkdApp({
         {
           matches: [
             '@[vid="cancel_dialog"][clickable=true] - * > [text="开启北斗定位权限"][vid="tv_dialog_title"] +n * > [text="暂不设置"][vid="tv_dialog_cancel"] + [text="去设置"][vid="tv_dialog_confirm"]',
+          ],
+          activityIds: ['com.baidu.baidumaps.MapsActivity'],
+        },
+      ],
+    },
+    {
+      key: 404,
+      name: '立即更新最新版-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      matchTime: 10000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[vid="cancel_update"][clickable=true] - * [text="立即更新最新版"][vid="direct_update"]',
           ],
           activityIds: ['com.baidu.baidumaps.MapsActivity'],
         },
