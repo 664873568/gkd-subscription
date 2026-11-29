@@ -597,10 +597,12 @@ export default defineGkdApp({
             top: 'height * 0.132',
           },
           actionDelay: 1000,
-          matches: [
+          anyMatches: [
+            '@[desc^="签到得现金 点击即到账"] <n FrameLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
             '@[desc^="签到得现金 点击即到账"] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: [
+            'com.meituan.android.mrnx.container.MRNXStandardActivity',
             'com.meituan.android.novel.library.page.reader.ReaderActivity',
           ],
         },
