@@ -427,7 +427,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '[text="导流结果弹窗"] >n [text="继续参与活动"] < * + @TextView[clickable=true]',
+            '@TextView[clickable=true] - * [text="继续参与活动"] < [text="导流结果弹窗"]',
           ],
           activityIds: [
             'com.yy.mobile.ui.splash.SplashActivity',
@@ -529,6 +529,25 @@ export default defineGkdApp({
     },
     {
       key: 404,
+      name: '温馨提醒-禁止',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="禁止"][vid="btn_cancel"][clickable=true] < LinearLayout -n LinearLayout > [text="温馨提醒"][vid="message"]',
+          ],
+          activityIds: [
+            'com.yy.mobile.ui.common.JsSupportWebAcitivity',
+            'com.yy.mobile.plugin.homepage.ui.home.HomeActivity',
+          ],
+        },
+      ],
+    },
+    {
+      key: 405,
       name: '好评-以后再说',
       forcedTime: 60000,
       matchRoot: true,
