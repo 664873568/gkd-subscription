@@ -164,6 +164,7 @@ export default defineGkdApp({
         {
           preKeys: [4],
           key: 5,
+          actionDelay: 3000,
           matches: [
             '@[vid="title_bar_left_img"][clickable=true] < ViewGroup <  LinearLayout < LinearLayout < FrameLayout < ViewGroup <n ViewGroup < ViewGroup < [id="android:id/content"]',
           ],
@@ -221,15 +222,19 @@ export default defineGkdApp({
         {
           preKeys: [2],
           key: 3,
-          position: {
-            left: 'width * 0.925',
-            top: 'height * 0.8',
-          },
-          actionDelay: 2000,
+          actionDelay: 3000,
           matches: [
-            '[vid="ll_scrollView_content"] > [vid="layout_content"] > @[vid="srv_list"]',
+            '@[vid="title_bar_left_img"][clickable=true] < ViewGroup <  LinearLayout < LinearLayout < FrameLayout < ViewGroup <n ViewGroup < ViewGroup < [id="android:id/content"]',
           ],
           activityIds: ['.cloudalbum.ui.activity.AlbumDetailActivity'],
+        },
+        {
+          preKeys: [3],
+          key: 4,
+          matches: [
+            '@[vid="title_bar_pm_task_center"][clickable=true] <n ViewGroup <n LinearLayout < [vid="fl_content"]',
+          ],
+          activityIds: ['.home.view.HomeActivity'],
         },
       ],
     },
