@@ -163,7 +163,11 @@ export default defineGkdApp({
           matches: [
             '@[text="拒绝"][clickable=true] < [vid="buttonPanel"] -n * [text~="是否允许“.*”获取已安装的应用信息"][vid="alertTitle"]',
           ],
-          activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
+          activityIds: [
+            'null',
+            'com.miui.wakepath.ui.ConfirmStartActivity',
+            'com.miui.permcenter.settings.InstalledPermissionDialog',
+          ],
         },
       ],
     },
