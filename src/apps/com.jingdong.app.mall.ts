@@ -64,8 +64,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 12, 19,20, 30, 40, 50, 51, 60, 61, 70, 74, 80, 90, 100, 110, 120, 130,
-        200,
+        10, 12, 19, 20, 30, 40, 50, 51, 60, 61, 70, 74, 80, 90, 100, 110, 120,
+        130, 200,
       ],
       key: 1,
       name: '通用-返回-scopeKeys',
@@ -386,7 +386,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [10,19,30, 40, 60, 61, 70,100, 110, 120, 130, 200],
+      scopeKeys: [10, 19, 30, 40, 60, 61, 70, 100, 110, 120, 130, 200],
       key: 5,
       name: '通用-返回-活动会场页J_babelOptPage',
       forcedTime: 60000,
@@ -414,7 +414,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1, 19,30, 40, 60, 70, 100],
+          preKeys: [0, 1, 19, 30, 40, 60, 70, 100],
           key: 1,
           name: '频道页<',
           action: 'back',
@@ -429,7 +429,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2,110],
+          preKeys: [2, 110],
           key: 2,
           name: '女性专区<',
           action: 'back',
@@ -622,7 +622,9 @@ export default defineGkdApp({
           matches: [
             'ImageView - ViewGroup - @ImageView[width=height][clickable=true] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.jd.lib.videoimmersionstyleb.view.activity.VideoImmersionStyleBActivity'],
+          activityIds: [
+            'com.jd.lib.videoimmersionstyleb.view.activity.VideoImmersionStyleBActivity',
+          ],
         },
       ],
     },
@@ -677,24 +679,26 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [19,50, 51, 60, 70, 100, 120],
+      scopeKeys: [19, 50, 51, 60, 70, 100, 120],
       key: 9,
       name: '通用-返回-逛看病买药频道',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.jingdong.common.jdreactFramework.activities.JDReactNativeCommonActivity'],
+      activityIds: [
+        'com.jingdong.common.jdreactFramework.activities.JDReactNativeCommonActivity',
+      ],
       rules: [
         {
-          preKeys: [19,50, 51, 70, 100, 120],
+          preKeys: [19, 50, 51, 70, 100, 120],
           key: 0,
           name: '弹窗广告-×',
           actionDelay: 1000,
           anyMatches: [
             '@ImageView[width=height] < ViewGroup - ImageView < ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
             '@ImageView[width=height] < ViewGroup - ImageView < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
-            '@ImageView < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',//半屏广告
+            '@ImageView < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]', //半屏广告
           ],
           excludeMatches: [
             '[text="暂时离开"] < @ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
