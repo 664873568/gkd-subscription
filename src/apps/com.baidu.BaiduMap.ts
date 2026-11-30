@@ -1161,7 +1161,7 @@ export default defineGkdApp({
           key: 4,
           name: '再看*秒，即可获得奖励',
           matches: [
-            '@[text="留下看看"][clickable=true] <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text="留下看看"][clickable=true] <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -1496,6 +1496,13 @@ export default defineGkdApp({
         },
         {
           key: 9,
+          name: '确认要离开吗？-抓住奖励机会',
+          matches: [
+            '@[text="抓住奖励机会"][clickable=true] <n LinearLayout <n LinearLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 10,
           name: '浏览页面*秒后即可获得奖励',
           matches: [
             '@[text="恭喜获得奖励！"] < LinearLayout <n LinearLayout < RelativeLayout < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
@@ -1843,8 +1850,10 @@ export default defineGkdApp({
         {
           preKeys: [2],
           key: 3,
-          matches: [
+          name: '反馈-×',
+          anyMatches: [
             '@TextView[clickable=true] - [text="反馈"] <n [id="app"] < View < WebView < WebView < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@TextView[clickable=true] - [text="反馈"] < View < [id="app"] < View < WebView < WebView < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -1930,7 +1939,7 @@ export default defineGkdApp({
           key: 1,
           name: '二级广告页< ×',
           matches: [
-            'TextView[text="推荐阅读"] - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id="android:id/content"]',
+            'TextView[text*="推荐"] - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
