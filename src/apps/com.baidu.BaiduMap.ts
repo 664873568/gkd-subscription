@@ -1205,7 +1205,7 @@ export default defineGkdApp({
         },
         {
           key: 9,
-          name: '残忍离开',
+          name: '坚持退出',
           matches: [
             '@[text="坚持退出"][clickable=true] < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
