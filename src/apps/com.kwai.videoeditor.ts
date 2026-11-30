@@ -112,12 +112,8 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
-          anyMatches: [
-            '@[text~="跳过 [0-9]"]',
-            '[text~="[0-9]"] - [text="跳过"] < @View[clickable=true]',
-            '@View[clickable=true] - LinearLayout > [text="广告"]',
-            'View < @RelativeLayout + LinearLayout > LinearLayout > [text="摇一摇"] + [text="跳转详情页或第三方应用"]',
-            '[text="扭动或点击跳转详情页或第三方应用"] <n LinearLayout < FrameLayout -n @View <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          matches: [
+            '@[text="跳过"] < ViewGroup < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: ['.commercialization.splash.GeneralAdSplashActivity'],
         },
@@ -132,14 +128,8 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
-          anyMatches: [
-            '@ImageView[clickable=true] - * [text="广告"]', //点击跳转第三方页面
-            '@ImageView < FrameLayout <2 * + * [text="上滑/点击了解更多内容"]',
-            '[text="扭动或点击查看详情"] <n * + * LinearLayout + FrameLayout > @ImageView',
-            '@ImageView < FrameLayout - * [text="上滑/点击了解更多内容"] < * + [text="查看详情"]',
-            '@ImageView < FrameLayout - * [text="上滑/点击了解更多内容"] < * + [text="跳转微信"]',
-            '@ImageView < FrameLayout - * [text="上滑/点击了解更多内容"] < * + [text="下载或打开第三方应用"]',
-            '@ImageView < FrameLayout[childCount=1] <n * +n * [text="上滑/点击了解更多内容"] < * + [text="打开或下载第三方应用"]', //元宝
+          matches: [
+            '@ImageView[clickable=true] - LinearLayout < LinearLayout < RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['.commercialization.splash.GeneralAdSplashActivity'],
         },
