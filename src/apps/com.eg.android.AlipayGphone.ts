@@ -2035,7 +2035,7 @@ export default defineGkdApp({
     },
     {
       key: 313,
-      name: '飞猪旅行-去淘宝点商品领红包|去支付宝领福利',
+      name: '飞猪旅行-去淘宝点商品领红包|去支付宝领(现金|福利)',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -2064,8 +2064,8 @@ export default defineGkdApp({
           name: '领取',
           actionDelay: 2000,
           anyMatches: [
-            '@View[index=parent.childCount.minus(1)] < View + [text="更多精选商品推荐"] <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
-            '@View[index=parent.childCount.minus(1)] < View + [text="更多精选商品推荐"] <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+            '@[text="领取"] <n View < View < View < View + [text="更多精选商品推荐"] <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout <n FrameLayout <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+            '@[text="领取"] <n View < View < View < View + [text="更多精选商品推荐"] <n View < [id="J_u_root"] < View < WebView < WebView <n FrameLayout < FrameLayout < FrameLayout <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
         },
       ],
