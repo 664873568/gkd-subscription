@@ -38,6 +38,10 @@ export default defineGkdApp({
           matches: [
             '@ImageView[width=height][index=parent.childCount.minus(1)] <n LinearLayout < RelativeLayout < FrameLayout < FrameLayout <n LinearLayout <n [id="android:id/content"]',
           ],
+          excludeMatches: [
+            '@[text="放弃奖励离开"][clickable=true] < LinearLayout <n LinearLayout < [id="android:id/content"]',
+            '@[text="放弃奖励离开"] <n FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout <n [id="android:id/content"]',
+          ],
         },
         {
           key: 1,
@@ -46,12 +50,17 @@ export default defineGkdApp({
           matches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout < FrameLayout <n LinearLayout <n FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout <n [id="android:id/content"]',
           ],
+          excludeMatches: [
+            '@[text="放弃奖励离开"][clickable=true] < LinearLayout <n LinearLayout < [id="android:id/content"]',
+            '@[text="放弃奖励离开"] <n FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout <n [id="android:id/content"]',
+          ],
         },
         {
           key: 2,
           name: '放弃奖励离开',
-          matches: [
+          anyMatches: [
             '@[text="放弃奖励离开"][clickable=true] < LinearLayout <n LinearLayout < [id="android:id/content"]',
+            '@[text="放弃奖励离开"] <n FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout <n [id="android:id/content"]',
           ],
         },
         {
