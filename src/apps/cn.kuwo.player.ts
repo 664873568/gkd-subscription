@@ -150,11 +150,10 @@ export default defineGkdApp({
         {
           name: '赚钱',
           actionDelay: 3000,
+          actionMaximum: 1,
           matches: [
-            '[text="赚钱"][vid="tab_title"] <n ViewGroup < @[desc="赚钱"][clickable=true] <n LinearLayout < FrameLayout -n * [text="去领取"] <n [id="surpriseAdNew_surprise"] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-          ],
-          excludeMatches: [
-            '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '[text="去领取"] <n @[id="surpriseAdNew_surprise"][clickable=true] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '[text="赚钱"][vid="tab_title"] <n ViewGroup < @[desc="赚钱"][clickable=true] <n LinearLayout < FrameLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -180,7 +179,7 @@ export default defineGkdApp({
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="去试玩"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去打开"] -n [text!~="后打开再领金币"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -193,7 +192,7 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去打开"] -n [text!~="后打开再领金币"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -201,7 +200,7 @@ export default defineGkdApp({
           name: '去打开',
           actionDelay: 2000,
           matches: [
-            '@[text="去打开"] -n [text!~="后打开再领金币"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -251,13 +250,13 @@ export default defineGkdApp({
           name: '去领取',
           actionDelay: 2000,
           matches: [
-            '@[text="去领取"] <n [id="surpriseAdNew_surprise"] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '[text="去领取"] <n @[id="surpriseAdNew_surprise"][clickable=true] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text~="去下载|去试玩"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去打开"] -n [text!~="后打开再领金币"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
       ],
@@ -274,13 +273,14 @@ export default defineGkdApp({
         {
           key: 13,
           name: '看视频拆红包|每日听小说|收藏一首歌曲',
+          actionDelay: 2000,
           matches: [
             '@[text~="领取|听小说|去收藏"][clickable=true] <n [id="dailyTask"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去领取"] <n [id="surpriseAdNew_surprise"] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '[text="去领取"] <n @[id="surpriseAdNew_surprise"][clickable=true] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -336,6 +336,13 @@ export default defineGkdApp({
             '[text="看广告详情"] <n @View[clickable=true] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
+        {
+          key: 17,
+          name: '重新浏览',
+          matches: [
+            '[text="重新浏览"] < @View[clickable=true] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+          ],
+        },
       ],
     },
     {
@@ -349,6 +356,7 @@ export default defineGkdApp({
       rules: [
         {
           name: '躺赚存钱罐',
+          actionDelay: 2000,
           matches: [
             '[text="100"] <n View < @View[clickable=true] -n [text="躺赚存钱罐"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
@@ -378,6 +386,8 @@ export default defineGkdApp({
             '@[text~="立即下载|安装"] < View <n View < View < View <n View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '@[text~="立即下载|安装"] <n View < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '@[text~="立即下载|安装"] < View < View < View < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '[text~=".*下载.*|安装.*"] <n @View[clickable=true] < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '[text~=".*下载.*|安装.*"] < View < View < @View[clickable=true] < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -386,8 +396,10 @@ export default defineGkdApp({
           action: 'back',
           actionDelay: 5000,
           anyMatches: [
-            '@[text~="打开"][clickable=true] < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text*="打开"][clickable=true] < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '@[text~="打开"][clickable=true] < View < View < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '[text*="打开"] <n @View[clickable=true] < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '[text*="打开"] < View < View < @View[clickable=true] < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
