@@ -136,6 +136,23 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 14,
+      name: '启动应用-拒绝-哈啰',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          actionDelay: 6000,
+          matches: [
+            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~=".*哈啰.*想要打开.*"][vid="event_title"]',
+          ],
+          activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
+        },
+      ],
+    },
     //启动应用-本次允许
     {
       key: 20,
