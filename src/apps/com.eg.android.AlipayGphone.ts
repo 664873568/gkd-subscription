@@ -1604,7 +1604,7 @@ export default defineGkdApp({
           name: '抢好礼',
           actionDelay: 3000,
           matches: [
-            '@ViewGroup - View < ViewGroup - View < ViewGroup + ViewGroup[height=0][index=parent.childCount.minus(1)] <n ViewGroup - RecyclerView < FrameLayout <n ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup - RecyclerView < FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id="android:id/content"]',
+            '@ViewGroup - View < ViewGroup - View < ViewGroup + ViewGroup[index=parent.childCount.minus(1)] <n ViewGroup - RecyclerView < FrameLayout <n ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup - RecyclerView < FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@View[index=parent.childCount.minus(1)] < ViewGroup[index=2] - ViewGroup - View < ViewGroup - FrameLayout < ViewGroup < LinearLayout < LinearLayout < FrameLayout < RelativeLayout < FrameLayout < [id="android:id/content"]',
