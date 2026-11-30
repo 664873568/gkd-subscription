@@ -331,6 +331,8 @@ export default defineGkdApp({
             '@[text="领奖"] <n View <n View < View <n View <n View <n View < [id="J_ui-div"] < View < WebView < * < [vid="webview"]',
             '@[text="领奖"] <n View <n View < View <n View <n View <n View < [id="app"] < [id="J_ui-div"] < View < WebView < * < [vid="webview"]',
             '@[text="领奖"] <n View <n View < View <n View < View <n View <n View < [id="J_ui-div"] < View < WebView < * < [vid="webview"]',
+            '[text="createAwardSignfull"] -n @TextView < View <n View <n View <n View < [id="J_ui-div"] < View < WebView < * < [vid="webview"]',
+            '[text="createAwardSignfull"] -n @TextView < View <n View <n View <n View < [id="app"] < [id="J_ui-div"] < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -1203,8 +1205,9 @@ export default defineGkdApp({
           key: 1,
           name: '京东信誉分-天天来提额',
           anyMatches: [
-            '@[text="551d38b59d892f29"][clickable=true] < View <n View <n View <n View < View < [id="app"] <n WebView < * < [vid="webview"]',
+            '@[text="551d38b59d892f29"][clickable=true] < View <n View <n View <n View <n View < [id="app"] <n WebView < * < [vid="webview"]',
             '@[text="551d38b59d892f29"][clickable=true] < View <n View <n View <n View <n View < [id="app"] <n View < WebView < * < [vid="webview"]',
+            '[text="天天来提额"] < @View[clickable=true] < View <n View < View < ListView < View <n View <n View < View < [id="app"] <n WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -1656,22 +1659,23 @@ export default defineGkdApp({
         {
           key: 0,
           actionDelay: 2000,
+          actionMaximum: 1,
           matches: [
-            '[text="机构福利"] >n [getChild(0).text^="加自选"] > @Image[clickable=true]',
+            '@[name*="Image"][clickable=true] -n [text^="加自选"] < View <n View <n View < View < WebView < WebView < [vid="webview"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           matches: [
-            '@View[clickable=true] > [text="ae1d4a7d750f0dcb"] + [text="已自选"]',
+            '[text="已自选"] <n @View[clickable=true] <n View <n View < View < View <n View < View < [id="app"] < WebView < WebView < [vid="webview"]',
           ],
         },
         {
           preKeys: [0, 1],
           key: 2,
           matches: [
-            '@View[clickable=true] > [text="ce6aa1713606b4c1"] + [text="加自选"]',
+            '[text="加自选"] <n @View[clickable=true] <n View <n View < View < View <n View < View < [id="app"] < WebView < WebView < [vid="webview"]',
           ],
         },
         {
@@ -1679,7 +1683,7 @@ export default defineGkdApp({
           key: 3,
           action: 'back',
           matches: [
-            '@[text="HPmi0zAOZAAAAAElFTkSuQmCC"] + [text="已添加到自选"]',
+            '@[text="已添加到自选"] <n View < View <n View <n View < View < View <n View < View < [id="app"] < WebView < WebView < [vid="webview"]',
           ],
         },
       ],
@@ -1696,11 +1700,12 @@ export default defineGkdApp({
         {
           key: 0,
           actionDelay: 2000,
+          actionMaximum: 1,
           matches: [
-            '[text="机构福利"] >n [getChild(0).text^="浏览"] > @Image[clickable=true]',
+            '@[name*="Image"][clickable=true] -n [text~="浏览.*"] < View <n View <n View < View < WebView < WebView < [vid="webview"]',
           ],
           excludeMatches: [
-            '[text="机构福利"] >n [getChild(0).text^="加自选"] > @Image[clickable=true]',
+            '@[name*="Image"][clickable=true] -n [text~="加自选.*"] < View <n View <n View < View < WebView < WebView < [vid="webview"]',
           ],
         },
         {
@@ -1717,8 +1722,9 @@ export default defineGkdApp({
             },
             duration: 1000,
           },
-          matches: [
+          anyMatches: [
             '[text="正在浏览"] - [getChild(0).getChild(1).text~=".*"] < View <n WebView < * < [vid="webview"]',
+            '[text="正在浏览"] - [getChild(0).getChild(1).text~=".*"] < View < View <n WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -1744,11 +1750,10 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           matches: [
-            '[text="机构福利"] >n [getChild(0).text^="关注"] > @Image[clickable=true]',
+            '@[name*="Image"][clickable=true] -n [text~="关注.*"] < View <n View <n View < View < WebView < WebView < [vid="webview"]',
           ],
           excludeMatches: [
-            '[text="机构福利"] >n [getChild(0).text^="加自选"] > @Image[clickable=true]',
-            '[text="机构福利"] >n [getChild(0).text^="浏览"] > @Image[clickable=true]',
+            '@[name*="Image"][clickable=true] -n [text~="加自选.*|浏览.*"] < View <n View <n View < View < WebView < WebView < [vid="webview"]',
           ],
         },
         {
