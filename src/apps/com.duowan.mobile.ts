@@ -575,6 +575,7 @@ export default defineGkdApp({
       activityIds: [
         'com.yy.mobile.ui.common.JsSupportWebAcitivity',
         'com.yy.mobile.plugin.homepage.ui.home.HomeActivity',
+        '.basemedia.watchlive.activity.LiveTemplateActivity',
       ],
       rules: [
         {
@@ -584,7 +585,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           matches: [
             '@[text="关闭"][vid="btn_cancel"][clickable=true] < LinearLayout <n LinearLayout < [id="android:id/content"]',
