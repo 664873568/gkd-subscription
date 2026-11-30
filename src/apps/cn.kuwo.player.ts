@@ -180,7 +180,7 @@ export default defineGkdApp({
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="去试玩"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View <n View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text!~="后打开再领金币"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -193,8 +193,7 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去下载"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View <n View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text!~="后打开再领金币"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -202,7 +201,7 @@ export default defineGkdApp({
           name: '去打开',
           actionDelay: 2000,
           matches: [
-            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View <n View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text!~="后打开再领金币"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -257,12 +256,14 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text~="去下载|去试玩"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text!~="后打开再领金币"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
       ],
     },
     {
-      key: 14,
+      key: 13,
       name: '赚金币-日常任务',
       forcedTime: 60000,
       matchRoot: true,
@@ -271,10 +272,10 @@ export default defineGkdApp({
       activityIds: ['.activities.MainActivity'],
       rules: [
         {
-          key: 14,
-          name: '看视频拆红包-领取',
+          key: 13,
+          name: '看视频拆红包|每日听小说|收藏一首歌曲',
           matches: [
-            '@[text="领取"] - [text="看视频拆红包"] - [text="日常任务"] < [id="dailyTask"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text~="领取|听小说|去收藏"][clickable=true] <n [id="dailyTask"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -284,6 +285,13 @@ export default defineGkdApp({
         },
         {
           key: 11,
+          name: '你可能喜欢这些歌-❤',
+          matches: [
+            '@TextView[clickable=true] <n View - [text="你可能喜欢这些歌"] < View <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+          ],
+        },
+        {
+          key: 12,
           name: '恭喜你获得奖励-×',
           matches: [
             '@ImageButton[index=parent.childCount.minus(1)][clickable=true] -n [text="恭喜你获得奖励"] < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -365,8 +373,9 @@ export default defineGkdApp({
           key: 0,
           name: '立即下载|安装',
           anyMatches: [
-            '@[text~="立即下载|安装"][clickable=true] < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-            '@[text~="立即下载|安装"][clickable=true] < View < View < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~="立即下载|安装"] < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~="立即下载|安装"] < View < View < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~="立即下载|安装"] < View <n View < View < View <n View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '@[text~="立即下载|安装"] <n View < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '@[text~="立即下载|安装"] < View < View < View < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
           ],
@@ -384,7 +393,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [14, 16],
+      scopeKeys: [13, 16],
       key: 21,
       name: '看视频-点击广告浏览|后，看15秒可获得奖励',
       forcedTime: 60000,
@@ -398,7 +407,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [14, 16],
+          preKeys: [13, 16],
           key: 0,
           name: '点击浏览15秒',
           actionDelay: 2000,
@@ -439,7 +448,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [14, 16],
+          preKeys: [13, 16],
           key: 4,
           name: '下载游戏|下载应用|立即下载|立即抢购|去微信看看|查看详情',
           actionDelay: 2000,
