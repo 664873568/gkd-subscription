@@ -146,7 +146,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 23, 27, 30, 33, 35, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 200,
+        20, 23, 27, 30, 33, 35, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 200,
         210, 211, 220,
       ],
       key: 11,
@@ -172,7 +172,7 @@ export default defineGkdApp({
           activityIds: ['.bm.common.web.ui.WebFreeSizeActivity'],
         },
         {
-          preKeys: [0, 1, 20, 30, 40, 50, 70, 80, 110, 130, 200, 220],
+          preKeys: [0, 1, 20, 30, 40, 50, 70, 90, 120, 140, 200, 220],
           key: 1,
           action: 'back',
           matches: [
@@ -190,7 +190,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 20, 30, 35, 40, 70, 110, 200],
+          preKeys: [3, 20, 30, 35, 40, 70, 120, 200],
           key: 3,
           action: 'back',
           matches: [
@@ -199,7 +199,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 20, 23, 27, 30, 33, 35, 40, 50, 70, 80, 110, 200, 210, 211, 220,
+            0, 20, 23, 27, 30, 33, 35, 40, 50, 70, 90, 120, 200, 210, 211, 220,
           ],
           key: 4,
           actionDelay: 5000,
@@ -212,7 +212,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [20, 30, 35, 40, 50, 70, 80, 110, 200, 210, 220],
+          preKeys: [20, 30, 35, 40, 50, 70, 90, 120, 200, 210, 220],
           key: 5,
           action: 'back',
           actionDelay: 5000,
@@ -739,7 +739,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 2],
           key: 3,
           name: '恭喜获得奖励-开心收下',
           actionDelay: 1000,
@@ -1864,10 +1863,12 @@ export default defineGkdApp({
         },
       ],
     },
+    //25.07.22-27.12.31-财富庄园
+    //https://u.jr.jd.com/uc-fe-wxgrowing/rich-farm/index
     //25.12.29-26.12.31 天天赚钱 领京豆|天天赚京豆
     //https://show.jd.com/m/RkO0AE9rKrYy6ZDd/?pageKey=RkO0AE9rKrYy6ZDd
     {
-      key: 80,
+      key: 90,
       name: '天天赚京豆-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -1876,7 +1877,7 @@ export default defineGkdApp({
       activityIds: ['.bm.common.web.ui.WebActivity'],
       rules: [
         {
-          key: 80,
+          key: 90,
           name: '去完成/继续完成',
           actionDelay: 2000,
           matches: [
@@ -1930,7 +1931,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 81,
+      key: 91,
       name: '天天赚京豆-做任务开福袋',
       forcedTime: 60000,
       matchRoot: true,
@@ -1959,7 +1960,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 82,
+      key: 92,
       name: '天天赚京豆-去完成-浏览App-首页-做任务领京豆',
       forcedTime: 60000,
       matchRoot: true,
@@ -1998,7 +1999,7 @@ export default defineGkdApp({
     //25.12.30-26.12.31 游戏大厅|互动游戏24.05.16-25.12.31|25.01.01-29.12.31 冲榜赢京豆
     //https://u.jr.jd.com/uc-fe-wxgrowing/game-polymerization/index/
     {
-      key: 90,
+      key: 100,
       name: '互动游戏-集电量赚京豆',
       forcedTime: 60000,
       matchRoot: true,
@@ -2040,7 +2041,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [20],
-      key: 91,
+      key: 101,
       name: '互动游戏-<',
       forcedTime: 60000,
       matchRoot: true,
@@ -2066,7 +2067,7 @@ export default defineGkdApp({
     //https://u.jr.jd.com/uc-fe-wxgrowing/catch-fish/index/
     {
       scopeKeys: [20, 40, 70],
-      key: 100,
+      key: 110,
       name: '京豆捕鱼-养猪猪/养大鹅/赚京豆',
       forcedTime: 60000,
       matchRoot: true,
@@ -2100,7 +2101,7 @@ export default defineGkdApp({
     //https://fu.jr.jd.com/fq-free-channel/shake-gold/index?channelLv=202209231527222DMrDH
     //赚次数 得黄金
     {
-      key: 110,
+      key: 120,
       name: '天天摇黄金-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -2123,7 +2124,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 110,
+          key: 120,
           name: '去完成',
           actionDelay: 2000,
           anyMatches: [
@@ -2136,7 +2137,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 111,
+      key: 121,
       name: '天天摇黄金',
       forcedTime: 60000,
       matchRoot: true,
@@ -2212,7 +2213,7 @@ export default defineGkdApp({
     //26.08.16-26.08.31 超级指数节
     //https://lca.jd.com/yx/index-channel/home/
     {
-      key: 120,
+      key: 130,
       name: '超级指数节',
       forcedTime: 60000,
       matchRoot: true,
@@ -2242,7 +2243,7 @@ export default defineGkdApp({
     //26.10.08-26.10.16 京9黄金节
     //https://member.jr.jd.com/activity/gold-tree/
     {
-      key: 130,
+      key: 140,
       name: '京9黄金节-摘金叶',
       forcedTime: 60000,
       matchRoot: true,
@@ -2312,7 +2313,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 131,
+      key: 141,
       name: '京9黄金节-领取',
       forcedTime: 60000,
       matchRoot: true,
