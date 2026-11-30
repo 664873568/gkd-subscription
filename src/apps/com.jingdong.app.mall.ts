@@ -284,7 +284,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [19,40, 50, 51, 60, 61, 70, 80, 90, 100, 110, 130],
+      scopeKeys: [19, 40, 50, 51, 60, 61, 70, 80, 90, 100, 110, 130],
       key: 4,
       name: '通用-返回-活动会场页',
       forcedTime: 60000,
@@ -337,7 +337,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [19,130],
+          preKeys: [19, 130],
           key: 3,
           action: 'back',
           actionDelay: 6000,
