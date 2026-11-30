@@ -546,6 +546,7 @@ export default defineGkdApp({
           key: 0,
           name: '观看*秒广告领取奖励/*秒后可领取奖励',
           actionDelay: 1000,
+          actionMaximum: 1,
           matches: [
             '@[text~="提前领奖|继续领奖"] <n LinearLayout <n LinearLayout < LinearLayout <n RelativeLayout < [id="android:id/content"]',
           ],
@@ -568,7 +569,8 @@ export default defineGkdApp({
         {
           key: 3,
           name: '关闭',
-          matches: [
+          anyMatches: [
+            '@[text="已经获得奖励 ｜ 关闭"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
             '@TextView[text~="(立即领取 ｜ 关闭广告)|(已经获得奖励 ｜ 关闭)"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
