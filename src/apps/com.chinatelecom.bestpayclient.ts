@@ -530,7 +530,7 @@ export default defineGkdApp({
           anyMatches: [
             'TextView < View < @View < View - TextView < View <n View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
             'TextView < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
-            'TextView - Image < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',//订购屏安宝-立即查看
+            'TextView - Image < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]', //订购屏安宝-立即查看
           ],
           activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
         },
