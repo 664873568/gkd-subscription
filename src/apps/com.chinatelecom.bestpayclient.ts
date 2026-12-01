@@ -10,8 +10,7 @@ export default defineGkdApp({
       name: '赚金币-开宝箱得金币',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -25,8 +24,7 @@ export default defineGkdApp({
       name: '赚金币-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -41,8 +39,7 @@ export default defineGkdApp({
       name: '赚金币-看视频再得',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -62,8 +59,7 @@ export default defineGkdApp({
       name: '玩游戏-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -78,8 +74,7 @@ export default defineGkdApp({
       name: '看视频-跳过↑',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -103,8 +98,7 @@ export default defineGkdApp({
       name: '看视频-跳过↓',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -129,8 +123,7 @@ export default defineGkdApp({
       name: '看视频-跳过↓-体验',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -150,8 +143,7 @@ export default defineGkdApp({
       name: '看视频-跳过-×-应用详情+立即下载',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 20000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -171,8 +163,7 @@ export default defineGkdApp({
       name: '看视频-跳过-继续观看',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -185,8 +176,7 @@ export default defineGkdApp({
       key: 15,
       name: '看视频-长按-×', //长按无法实现
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -202,8 +192,7 @@ export default defineGkdApp({
       name: '看视频-去领奖',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -221,8 +210,7 @@ export default defineGkdApp({
       name: '看视频-去领奖-奖励已领取',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -241,8 +229,7 @@ export default defineGkdApp({
       name: '看视频-跳过-奖励已领取',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -258,8 +245,7 @@ export default defineGkdApp({
       name: '看视频-礼包-领取奖励',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 30000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -276,8 +262,7 @@ export default defineGkdApp({
       name: '看视频-跳过-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -293,8 +278,7 @@ export default defineGkdApp({
       name: '看视频-继续观看',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -310,8 +294,7 @@ export default defineGkdApp({
       name: '查看-反馈-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -328,8 +311,7 @@ export default defineGkdApp({
       name: '反馈-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -347,8 +329,7 @@ export default defineGkdApp({
       name: '摇一摇或点击查看详情-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -367,8 +348,7 @@ export default defineGkdApp({
       name: '看视频-跳转快应用-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 20000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -386,8 +366,7 @@ export default defineGkdApp({
       name: '看视频-广告-<',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 20000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -405,8 +384,7 @@ export default defineGkdApp({
       name: '看视频-广告-<+×1',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 20000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: ['com.kwad.sdk.api.proxy.app.AdWebViewActivity'],
       rules: [
@@ -430,8 +408,7 @@ export default defineGkdApp({
       name: '看视频-广告-<+×2',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 20000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: ['com.kwad.sdk.api.proxy.app.KsRewardVideoActivity'],
       rules: [
@@ -455,8 +432,7 @@ export default defineGkdApp({
       name: '看视频-网页无法打开',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 20000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -475,8 +451,7 @@ export default defineGkdApp({
       name: '新版本上线啦！-下次再说',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'app',
       rules: [
         {
@@ -493,7 +468,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'app',
       rules: [
         {
@@ -510,7 +485,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'app',
       rules: [
         {
@@ -527,8 +502,7 @@ export default defineGkdApp({
       name: '首页广告-跳过',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'app',
       rules: [
         {
@@ -541,24 +515,24 @@ export default defineGkdApp({
     },
     {
       key: 51,
-      name: '首页-广告-×',
+      name: '弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
+          position: {
+            left: 'width * 0.5',
+            top: 'height * 0.96',
+          },
+          actionDelay: 1000,
           anyMatches: [
-            '@[vid="iv_sky_close"][clickable=true]',
-            '@[vid="iv_dialog_close_one"][clickable=true] <n LinearLayout < [id="android:id/content"]',
-            'AlertDialog >n @TextView[clickable=true] - View > TextView + Image',
+            'TextView < View < @View < View - TextView < View <n View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
+            'TextView < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
+            'TextView - Image < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',//订购屏安宝-立即查看
           ],
-          activityIds: [
-            'null',
-            '.ui.MainActivity',
-            'com.mpaas.mriver.integration.MriverActivityBase$Main',
-          ],
+          activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
         },
       ],
     },
@@ -567,8 +541,7 @@ export default defineGkdApp({
       name: '广告-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -582,8 +555,7 @@ export default defineGkdApp({
       name: '广告-×-开启系统通知',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
@@ -594,64 +566,6 @@ export default defineGkdApp({
           matches: [
             'View > @View > View > [text="开启系统通知，优惠券活动不错过"] + [text="立即开启"]',
           ],
-          activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
-        },
-      ],
-    },
-    {
-      key: 54,
-      name: '广告-×-9.9元抢',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      resetMatch: 'activity',
-      rules: [
-        {
-          position: {
-            left: 'width * 0.5',
-            top: 'height * 0.96',
-          },
-          anyMatches: [
-            'TextView < View < @View < View - TextView < View <n View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
-            'TextView < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
-          ],
-          activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
-        },
-      ],
-    },
-    {
-      key: 55,
-      name: '广告-×-支付成功',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          anyMatches: [
-            '@[vid="ivVerticalClose"][clickable=true]',
-            '@[vid="ivLandscapeClose"][clickable=true]',
-          ],
-          activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
-        },
-      ],
-    },
-    {
-      key: 56,
-      name: '广告-×-手机充值-立即查看',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          position: {
-            left: 'width * 0.5',
-            top: 'height * 0.96',
-          },
-          matches: ['@[vid="ivLandscapeClose"][clickable=true]'],
           activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
         },
       ],
