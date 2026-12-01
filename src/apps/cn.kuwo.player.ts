@@ -260,15 +260,6 @@ export default defineGkdApp({
             '@[text="去打开"] -n [text~="打开.*"] < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
-        {
-          key: 11,
-          name: '二级广告页-×',
-          actionDelay: 11000,
-          matches: [
-            'ImageView - View - ImageView - @ImageView[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-          ],
-          activityIds: ['com.qq.e.tg.ADActivity'],
-        },
       ],
     },
     {
@@ -309,7 +300,6 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['.activities.MainActivity', 'com.qq.e.tg.ADActivity'],
       rules: [
         {
           name: '开宝箱得金币',
@@ -320,6 +310,7 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
+          activityIds: ['.activities.MainActivity'],
         },
       ],
     },
@@ -330,21 +321,33 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['.activities.MainActivity', 'com.qq.e.tg.ADActivity'],
       rules: [
         {
           key: 16,
-          name: '看广告详情',
+          name: '看广告详情|重新浏览',
           matches: [
-            '[text="看广告详情"] <n @View <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '[text~="看广告详情|重新浏览"] <n @View <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
+          activityIds: ['.activities.MainActivity'],
         },
         {
-          key: 17,
-          name: '重新浏览',
+          key: 11,
+          name: '二级广告页-×',
+          actionDelay: 11000,
           matches: [
-            '[text="重新浏览"] < @View <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            'ImageView - View - ImageView - @ImageView[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
           ],
+          activityIds: ['com.qq.e.tg.ADActivity'],
+        },
+        {
+          key: 12,
+          name: '二级广告页-×-立即下载',
+          action: 'back',
+          actionDelay: 11000,
+          matches: [
+            'ImageView - ImageView[clickable=false] < FrameLayout < RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.qq.e.tg.PortraitADActivity'],
         },
       ],
     },
@@ -386,13 +389,12 @@ export default defineGkdApp({
           key: 0,
           name: '立即下载|安装',
           anyMatches: [
-            '@[text~="立即下载|安装"] < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-            '@[text~="立即下载|安装"] < View < View < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-            '@[text~="立即下载|安装"] < View <n View < View < View <n View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-            '@[text~="立即下载|安装"] <n View < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-            '@[text~="立即下载|安装"] < View < View < View < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-            '[text~=".*下载.*|安装.*"] <n @View[clickable=true] < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-            '[text~=".*下载.*|安装.*"] < View < View < @View[clickable=true] < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*下载.*|安装.*"] < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*下载.*|安装.*"] < View < View < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*下载.*|安装.*"] < View < View < View <n View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*下载.*|安装.*"] < View <n View < View < View <n View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*下载.*|安装.*"] <n View < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*下载.*|安装.*"] < View < View < View < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -417,11 +419,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        '.activities.MainActivity',
-        'com.tencentmusic.ad.tmead.core.activity.TMECoreActivity',
-        'com.qq.e.tg.ADActivity',
-      ],
+      activityIds: ['com.tencentmusic.ad.tmead.core.activity.TMECoreActivity'],
       rules: [
         {
           preKeys: [13, 16],
