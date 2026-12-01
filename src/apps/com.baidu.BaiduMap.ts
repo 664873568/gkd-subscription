@@ -1931,6 +1931,7 @@ export default defineGkdApp({
       name: '看视频-×-点击广告并停留*秒*获取奖励',
       forcedTime: 60000,
       matchRoot: true,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
         'com.ubix.ssp.open.comm.UBiXVideoActivity',
@@ -1948,7 +1949,7 @@ export default defineGkdApp({
           key: 1,
           name: '二级广告页< ×',
           matches: [
-            'TextView[text*="推荐"] - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id="android:id/content"]',
+            'TextView - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
