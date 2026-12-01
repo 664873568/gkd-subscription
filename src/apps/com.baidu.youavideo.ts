@@ -314,11 +314,12 @@ export default defineGkdApp({
           preKeys: [5],
           key: 6,
           position: {
-            left: 'width * 0.865',
-            top: 'height * 0.085',
+            left: 'width * 0.86',
+            top: 'height * -0.05',
           },
+          actionDelay: 1000,
           matches: [
-            '[id="android:id/content"] > @ComposeView >n [vid="nvs_live_window"]',
+            '[vid="nvs_live_window"] < LinearLayout < ViewFactoryHolder < ViewGroup < ViewGroup < ComposeView < [id="android:id/content"]',
           ],
           activityIds: [
             'com.mars.united.yike.multiplatform.shared.ui.view.VideoComposeActivity',
@@ -396,11 +397,12 @@ export default defineGkdApp({
           preKeys: [3],
           key: 4,
           position: {
-            left: 'width * 0.865',
-            top: 'height * 0.085',
+            left: 'width * 0.86',
+            top: 'height * -0.05',
           },
+          actionDelay: 1000,
           matches: [
-            '[id="android:id/content"] > @ComposeView >n [vid="nvs_live_window"]',
+            '[vid="nvs_live_window"] < LinearLayout < ViewFactoryHolder < ViewGroup < ViewGroup < ComposeView < [id="android:id/content"]',
           ],
           activityIds: [
             'com.mars.united.yike.multiplatform.shared.ui.view.VideoComposeActivity',
