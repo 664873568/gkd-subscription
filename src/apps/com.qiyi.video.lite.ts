@@ -8,6 +8,7 @@ export default defineGkdApp({
     {
       key: 40,
       name: '欢迎使用爱奇艺极速版-同意并继续',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       matchTime: 10000,
@@ -15,7 +16,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '[text="欢迎使用爱奇艺极速版"][vid="title"] < * + [vid="btn_layout"] > [text="不同意"][vid="cancel_btn"] + @[text="同意并继续"][vid="confirm_btn"][clickable=true]',
+            '@[text="同意并继续"][vid="confirm_btn"][clickable=true] <n LinearLayout - LinearLayout > [text="欢迎使用爱奇艺极速版"][vid="title"]',
           ],
           activityIds: ['null'],
         },
