@@ -213,8 +213,8 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 19,
-      name: '直播间广告-×',
+      key: 18,
+      name: '直播间-频道-确定',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -223,7 +223,26 @@ export default defineGkdApp({
         {
           actionDelay: 1000,
           matches: [
+            '@[text="确定"][vid="btn_ok"][clickable=true] <n LinearLayout -n * [text*="频道"][vid="message"] < LinearLayout < LinearLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.basemedia.watchlive.activity.LiveTemplateActivity'],
+        },
+      ],
+    },
+    {
+      key: 19,
+      name: '直播间-弹窗广告-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          actionDelay: 1000,
+          anyMatches: [
             '@[id$="scene_gift_pager_close"][clickable=true] - [id$="scene_gift_viewpager"] < RelativeLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="close.e2d3031e"][clickable=true] <n [id="emp-root"] < WebView < WebView < ViewGroup < RecyclerView < ViewGroup < [id="android:id/content"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] - View < View - View < [id="root"] < WebView < WebView < FrameLayout <n ViewGroup - [vid="status_layout"]',
           ],
           activityIds: ['.basemedia.watchlive.activity.LiveTemplateActivity'],
         },
@@ -580,7 +599,8 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          matches: [
+          anyMatches: [
+            '@[text="暂不开启"][clickable=true] <n ViewGroup < [id="android:id/content"]',
             '@[text="暂不开启"][vid="btn_cancel"][clickable=true] < LinearLayout <n LinearLayout < [id="android:id/content"]',
           ],
         },
@@ -607,21 +627,6 @@ export default defineGkdApp({
             '[text~="[0-9]"][vid="tvCounter"] - [text="跳过"] < @[vid="llCounter"][clickable=true]',
           ],
           activityIds: ['com.yy.mobile.ui.splash.SplashActivity'],
-        },
-      ],
-    },
-    {
-      key: 501,
-      name: '弹窗广告-×',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      rules: [
-        {
-          matches: [
-            '@[text="close.e2d3031e"][clickable=true] <n [id="emp-root"] < WebView < WebView < ViewGroup < RecyclerView < ViewGroup < [id="android:id/content"]',
-          ],
-          activityIds: ['.basemedia.watchlive.activity.LiveTemplateActivity'],
         },
       ],
     },
