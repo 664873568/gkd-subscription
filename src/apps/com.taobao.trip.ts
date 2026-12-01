@@ -1246,7 +1246,7 @@ export default defineGkdApp({
           matches: [
             '@[text="同意"][vid="btn_privacy_dialog_positive"][clickable=true] -n [text="温馨提示"] < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.alipay.mobile.quinox.LauncherActivity','null'],
+          activityIds: ['com.alipay.mobile.quinox.LauncherActivity', 'null'],
         },
       ],
     },
