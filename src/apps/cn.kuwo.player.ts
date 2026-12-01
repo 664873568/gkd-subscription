@@ -489,7 +489,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0, 1,2,3],
+          preKeys: [0, 1, 2, 3],
           key: 11,
           name: '点击商品打开京东再得100金币',
           actionDelay: 1000,
@@ -523,7 +523,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1,2,3],
+          preKeys: [0, 1, 2, 3],
           key: 14,
           name: '返回-< ××',
           actionDelay: 15000,
