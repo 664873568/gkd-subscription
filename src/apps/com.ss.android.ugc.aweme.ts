@@ -1412,11 +1412,33 @@ export default defineGkdApp({
             left: 'width*0.5',
             top: 'height*1.1',
           },
-          actionDelay: 3000,
+          actionDelay: 2000,
           matches: [
             '[desc="返回 按钮"] - ViewGroup[childCount=0] -n @ViewGroup[childCount=1] < ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
+      ],
+    },
+    {
+      key: 81,
+      name: '我的钱包-弹窗广告-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.cjpay.hostimpl.container.CJLiveDummyActivity'],
+      rules: [
+        {
+          name: '放心借限时福利-一键领取',
+          position: {
+            left: 'width*0.5',
+            top: 'height*0.788',
+          },
+          actionDelay: 1000,
+          matches: [
+            'ImageView[index=parent.childCount.minus(1)] < @ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        }
       ],
     },
     {
