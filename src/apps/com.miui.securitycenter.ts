@@ -145,7 +145,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          actionDelay: 6000,
+          actionDelay: 7000,
           matches: [
             '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="哈啰.*想要打开.*"][vid="event_title"]',
           ],
