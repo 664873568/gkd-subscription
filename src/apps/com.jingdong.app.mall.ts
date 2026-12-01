@@ -240,7 +240,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 20, 30, 40, 50, 51, 60, 61, 70, 80, 90, 100, 120, 130, 190,200,
+        10, 20, 30, 40, 50, 51, 60, 61, 70, 80, 90, 100, 120, 130, 190, 200,
       ],
       key: 3,
       name: '通用-返回-商品页',
@@ -251,7 +251,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
       rules: [
         {
-          preKeys: [10, 20, 30, 40, 70, 80, 90, 100, 120, 130, 190,200],
+          preKeys: [10, 20, 30, 40, 70, 80, 90, 100, 120, 130, 190, 200],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -292,7 +292,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [19, 40, 50, 51, 60, 61, 70, 80, 90, 100, 110, 130,200],
+      scopeKeys: [19, 40, 50, 51, 60, 61, 70, 80, 90, 100, 110, 130, 200],
       key: 4,
       name: '通用-返回-活动会场页',
       forcedTime: 60000,
@@ -345,7 +345,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [19, 130,200],
+          preKeys: [19, 130, 200],
           key: 3,
           action: 'back',
           actionDelay: 6000,
@@ -547,7 +547,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0, 100,200],
+          preKeys: [0, 100, 200],
           key: 0,
           name: '获取你的位置信息-拒绝',
           matches: [
@@ -555,7 +555,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1, 100],
+          preKeys: [0, 1, 100],
           key: 1,
           actionDelay: 6000,
           matches: [
@@ -563,7 +563,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,2, 200],
+          preKeys: [0, 2, 200],
           key: 2,
           actionDelay: 30000,
           matches: [
@@ -571,7 +571,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1,2],
+          preKeys: [1, 2],
           key: 3,
           name: '知道啦',
           matches: [
@@ -579,7 +579,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1,2],
+          preKeys: [1, 2],
           key: 4,
           name: '退出游戏',
           matches: [
@@ -587,7 +587,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1,2, 3,4],
+          preKeys: [1, 2, 3, 4],
           key: 5,
           action: 'back',
           matches: [
@@ -596,7 +596,7 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
         },
         {
-          preKeys: [1,2, 3,4],
+          preKeys: [1, 2, 3, 4],
           key: 6,
           action: 'back',
           matches: [
@@ -605,7 +605,7 @@ export default defineGkdApp({
           activityIds: ['.WebActivity'],
         },
         {
-          preKeys: [1,2, 3,4],
+          preKeys: [1, 2, 3, 4],
           key: 7,
           action: 'back',
           matches: [
@@ -614,7 +614,7 @@ export default defineGkdApp({
           activityIds: ['.WebActivity'],
         },
         {
-          preKeys: [1,2, 3,4],
+          preKeys: [1, 2, 3, 4],
           key: 8,
           action: 'back',
           matches: [
@@ -679,7 +679,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [19, 50, 51, 60, 70, 100, 120,200],
+      scopeKeys: [19, 50, 51, 60, 70, 100, 120, 200],
       key: 9,
       name: '通用-返回-逛看病买药频道',
       forcedTime: 60000,
@@ -691,7 +691,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [19, 50, 51, 60, 70, 100, 120,200],
+          preKeys: [19, 50, 51, 60, 70, 100, 120, 200],
           key: 0,
           name: '弹窗广告-×',
           actionDelay: 1000,
@@ -705,7 +705,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [50, 51, 60, 70, 100, 120,200],
+          preKeys: [50, 51, 60, 70, 100, 120, 200],
           key: 1,
           position: {
             left: 'width * 40',
@@ -718,7 +718,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 50, 51, 60, 70, 100, 120,200],
+          preKeys: [0, 1, 50, 51, 60, 70, 100, 120, 200],
           key: 2,
           name: '逛看病买药频道-<',
           actionDelay: 6000,
@@ -2297,7 +2297,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 4,5],
+          preKeys: [3, 4, 5],
           key: 6,
           name: '首页频道-外卖',
           matches: [
