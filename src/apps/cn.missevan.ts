@@ -15,10 +15,15 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
-          matches: [
+          anyMatches: [
             '@[text="同意"][vid="agree"][clickable=true] -n [text="用户协议与隐私政策提示"][vid="title"]',
+            '[text="同意"] < @View[clickable=true] -n [text="用户协议与隐私政策提示"] < View < View < View < ViewGroup < [id="android:id/content"]',
           ],
-          activityIds: ['.activity.AppEntryActivity', 'null'],
+          activityIds: [
+            'null',
+            '.activity.AppEntryActivity',
+            '.activity.BasicModeActivity',
+          ],
         },
       ],
     },
