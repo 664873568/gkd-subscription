@@ -151,10 +151,18 @@ export default defineGkdApp({
       activityIds: ['.activities.MainActivity'],
       rules: [
         {
-          name: '赚钱',
+          key: 0,
           actionMaximum: 1,
           matches: [
             '[text="去领取"] <n @[id="surpriseAdNew_surprise"] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '[text="赚钱"][vid="tab_title"] <n ViewGroup < @[desc="赚钱"][clickable=true] <n LinearLayout < FrameLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          actionMaximum: 1,
+          matches: [
+            '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '[text="赚钱"][vid="tab_title"] <n ViewGroup < @[desc="赚钱"][clickable=true] <n LinearLayout < FrameLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
