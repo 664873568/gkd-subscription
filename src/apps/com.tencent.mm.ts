@@ -268,6 +268,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text="签到"] < View <n View <n View - [text="获得更多抽奖次数"]',
+            '@[text~="领取.*"] < View <n View <n View - [text="获得更多抽奖次数"]',
             '@Image < View < View <n View < View < View < View - TextView < WebView',
             '@Image[width=height] < View < View < View < View < View - TextView < WebView',
           ],
@@ -288,7 +289,7 @@ export default defineGkdApp({
           name: '领取',
           actionDelay: 2000,
           matches: [
-            '@[text="领取+1"] < View <n View <n View - [text="获得更多抽奖次数"]',
+            '@[text~="领取.*"] < View <n View <n View - [text="获得更多抽奖次数"]',
           ],
           excludeMatches: [
             '@Image < View < View <n View < View < View < View - TextView < WebView',
@@ -305,7 +306,7 @@ export default defineGkdApp({
           excludeMatches: [
             '@Image < View < View <n View < View < View < View - TextView < WebView',
             '@Image[width=height] < View < View < View < View < View - TextView < WebView',
-            '@[text~="签到|去领取|领取+1"] < View <n View <n View - [text="获得更多抽奖次数"]',
+            '@[text~="签到|去领取|领取.*"] < View <n View <n View - [text="获得更多抽奖次数"]',
             '@TextView[width=height] - [getChild(3).text~="我知道了|领取成功"] < View <n View < [id*="/pages/luckyGift/index"] < [id="app"] < WebView',
           ],
         },
@@ -316,7 +317,7 @@ export default defineGkdApp({
             '@TextView[width=height] - [getChild(3).text~="我知道了|领取成功"] < View <n View < [id*="/pages/luckyGift/index"] < [id="app"] < WebView',
           ],
           excludeMatches: [
-            '@[text~="签到|去领取|领取+1"] < View <n View <n View - [text="获得更多抽奖次数"]',
+            '@[text~="签到|去领取|领取.*"] < View <n View <n View - [text="获得更多抽奖次数"]',
           ],
         },
       ],
