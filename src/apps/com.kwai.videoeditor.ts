@@ -112,7 +112,8 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
-          matches: [
+          anyMatches: [
+            '@[text^="跳过"][clickable=true] <n RelativeLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="跳过"] < ViewGroup < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: ['.commercialization.splash.GeneralAdSplashActivity'],
@@ -121,7 +122,7 @@ export default defineGkdApp({
     },
     {
       key: 499,
-      name: '首页广告-×csg',
+      name: '弹窗广告-×csg',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
@@ -152,7 +153,7 @@ export default defineGkdApp({
     },
     {
       key: 501,
-      name: '首页广告-×',
+      name: '弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
