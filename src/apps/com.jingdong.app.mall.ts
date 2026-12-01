@@ -2295,7 +2295,7 @@ export default defineGkdApp({
           matches: [
             '[text="暂时离开"] < @ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
-        }
+        },
         {
           preKeys: [3, 4,5],
           key: 6,
