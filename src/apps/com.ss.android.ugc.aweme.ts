@@ -1438,7 +1438,7 @@ export default defineGkdApp({
           matches: [
             'ImageView[index=parent.childCount.minus(1)] < @ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
-        }
+        },
       ],
     },
     {
