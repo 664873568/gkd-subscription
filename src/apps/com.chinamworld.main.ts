@@ -96,7 +96,7 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           matches: [
-            '@[text="去完成"][clickable=true] < View < View -(4-n) TextView[text~="参与.*|查看.*|了解.*"] -n [desc="精选任务楼层"] < [id="Normaltask"] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[text="去完成"][clickable=true] < View < View -(4-n) TextView[text~="参与.*|体验.*|查看.*|了解.*"] -n [desc="精选任务楼层"] < [id="Normaltask"] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
           excludeMatches: [
             '@[desc="立即签到 按钮"][clickable=true] -n [desc="签到有礼楼层"] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
@@ -117,11 +117,13 @@ export default defineGkdApp({
           key: 2,
           actionDelay: 5000,
           anyMatches: [
-            '@[desc~="关闭|返回"][clickable=true] <n LinearLayout < LinearLayout < [vid="page_running_vg_rootFrame"]',
-            '@[desc="返回"][clickable=true] < View < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
-            '@[desc="返回"][vid="web_back"][clickable=true] < RelativeLayout < FrameLayout <n RelativeLayout < ViewGroup < [id="android:id/content"]',
-            '@[desc="关闭"][vid="web_back"][clickable=true] <n LinearLayout <n RelativeLayout < FrameLayout <n RelativeLayout < ViewGroup < [id="android:id/content"]',
+            '@[desc~="返回|关闭"][clickable=true] <n LinearLayout < LinearLayout < [vid="page_running_vg_rootFrame"]',
+            '@[desc~="返回.*|关闭"][clickable=true] <n View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[desc~="返回|关闭"][clickable=true] < View < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[desc~="返回|关闭"][vid="web_back"][clickable=true] < RelativeLayout < FrameLayout <n RelativeLayout < ViewGroup < [id="android:id/content"]',
+            '@[desc~="返回|关闭"][vid="web_back"][clickable=true] <n LinearLayout <n RelativeLayout < FrameLayout <n RelativeLayout < ViewGroup < [id="android:id/content"]',
             '[vid="iv_close"] < @[vid="fl_close"][clickable=true] <n RelativeLayout < FrameLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
+            '[name*="Image"][index=parent.childCount.minus(1)] < @View[clickable=true] < View < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
             '[name*="Image"][index=parent.childCount.minus(1)] < @View[clickable=true] < View < View < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
