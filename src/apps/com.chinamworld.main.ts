@@ -6,7 +6,7 @@ export default defineGkdApp({
   groups: [
     //任务中心
     {
-      key: 0,
+      key: 10,
       name: '任务中心-签到有礼',
       forcedTime: 60000,
       matchRoot: true,
@@ -23,6 +23,7 @@ export default defineGkdApp({
           ],
         },
         {
+          preKeys: [0],
           key: 1,
           name: '签到成功-立即使用-×',
           matches: [
@@ -50,8 +51,8 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20],
-      key: 1,
+      scopeKeys: [30],
+      key: 11,
       name: '任务中心-签到有礼-补签',
       forcedTime: 60000,
       matchRoot: true,
@@ -69,8 +70,9 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [20],
+          preKeys: [30],
           key: 1,
+          actionDelay: 5000,
           matches: [
             '@[desc="返回"][vid="web_back"][clickable=true] < [vid="web_title_container"]',
           ],
@@ -78,7 +80,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 2,
+      key: 12,
       name: '任务中心-日常任务-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -87,6 +89,7 @@ export default defineGkdApp({
       activityIds: [
         'com.nantian.iBank.ui.activity.container.ProgramSingleWindowActivity',
         'com.ccb.framework.ui.widget.webview.CcbWebViewActivity',
+        'com.finogeeks.lib.applet.main.FinAppHomeActivity$MainHome',
       ],
       rules: [
         {
@@ -98,48 +101,52 @@ export default defineGkdApp({
           excludeMatches: [
             '@[desc="立即签到 按钮"][clickable=true] -n [desc="签到有礼楼层"] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
             'TextView[index=parent.childCount.minus(1)] -n [desc="签到有礼楼层"] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
-            '@[name*="Image"][desc="关闭 按钮"] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '[name*="Image"][width=height][index=parent.childCount.minus(1)] < @View[clickable=true] <n View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[desc="关闭 按钮"][clickable=true] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           matches: [
-            '@[desc="关闭 按钮"][clickable=true] - [text="去完成"] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '[desc="关闭 按钮"] - @[text="去完成"][clickable=true] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
-          preKeys: [1],
+          preKeys: [0, 1],
           key: 2,
-          matches: [
-            '@[text="同意协议并授权"][clickable=true] <n View < View < [id="app"] < WebView < WebView < [vid="web_container"] + * [text="联合会员授权"][vid="web_title"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 3,
-          matches: [
-            '[text="地理位置信息授权"][vid="tv_dlg_title"] +n * > [text="允许"][vid="dlg_right_tv"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 4,
-          matches: ['Image < @View[clickable=true] + [text="速盈"]'],
-        },
-        {
-          preKeys: [0, 1, 2, 3, 4],
-          key: 5,
           actionDelay: 5000,
           anyMatches: [
-            '@[desc~="关闭|返回"][vid="web_back"][clickable=true] < [vid="web_title_container"]',
             '@[desc~="关闭|返回"][clickable=true] <n LinearLayout < LinearLayout < [vid="page_running_vg_rootFrame"]',
+            '@[desc="返回"][clickable=true] < View < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[desc="返回"][vid="web_back"][clickable=true] < RelativeLayout < FrameLayout <n RelativeLayout < ViewGroup < [id="android:id/content"]',
+            '@[desc="关闭"][vid="web_back"][clickable=true] <n LinearLayout <n RelativeLayout < FrameLayout <n RelativeLayout < ViewGroup < [id="android:id/content"]',
+            '[vid="iv_close"] < @[vid="fl_close"][clickable=true] <n RelativeLayout < FrameLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
+            '[name*="Image"][index=parent.childCount.minus(1)] < @View[clickable=true] < View < View < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
       ],
     },
     {
-      key: 3,
+      key: 13,
+      name: '任务中心-弹窗广告-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '[name*="Image"][width=height][index=parent.childCount.minus(1)] < @View[clickable=true] <n View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+          ],
+          activityIds: [
+            'com.nantian.iBank.ui.activity.container.ProgramSingleWindowActivity',
+          ],
+        },
+      ],
+    },
+    {
+      key: 15,
       name: '惠消费 开好礼',
       forcedTime: 60000,
       matchRoot: true,
@@ -158,7 +165,7 @@ export default defineGkdApp({
     },
     //热门活动
     {
-      key: 10,
+      key: 20,
       name: '热门活动-签到',
       forcedTime: 60000,
       matchRoot: true,
@@ -217,7 +224,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
+      key: 21,
       name: '热门活动-弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -240,7 +247,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 12,
+      key: 22,
       name: '热门活动-抽奖',
       forcedTime: 60000,
       matchRoot: true,
@@ -269,7 +276,7 @@ export default defineGkdApp({
     },
     //26.12.31 低碳生活
     {
-      key: 20,
+      key: 30,
       name: '低碳生活-一键收取',
       forcedTime: 60000,
       matchRoot: true,
@@ -292,7 +299,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 21,
+      key: 31,
       name: '低碳生活-弹窗-×',
       forcedTime: 60000,
       matchRoot: true,
