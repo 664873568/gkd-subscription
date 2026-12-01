@@ -27,7 +27,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           matches: [
             '[text="需要88000金币"] <n @View[clickable=true] -5 [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -39,7 +38,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1],
           key: 2,
           matches: [
             '@[text="确认提现"][clickable=true] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -71,7 +69,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           matches: [
             '[text="需要20000金币"] <n @View[clickable=true] -(5,6) [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -83,7 +80,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1],
           key: 2,
           matches: [
             '@[text="确认提现"][clickable=true] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -115,7 +111,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           matches: [
             '[text="需要10000金币"] <n @View[clickable=true] -(5,6,7) [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -127,7 +122,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1],
           key: 2,
           matches: [
             '@[text="确认提现"][clickable=true] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -149,7 +143,6 @@ export default defineGkdApp({
       rules: [
         {
           name: '赚钱',
-          actionDelay: 3000,
           actionMaximum: 1,
           matches: [
             '[text="去领取"] <n @[id="surpriseAdNew_surprise"][clickable=true] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -169,7 +162,7 @@ export default defineGkdApp({
       activityIds: ['.activities.MainActivity'],
       rules: [
         {
-          key: 0,
+          key: 10,
           name: '去下载',
           actionDelay: 2000,
           matches: [
@@ -179,11 +172,11 @@ export default defineGkdApp({
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="去试玩"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text~="打开.*"] < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
-          key: 1,
+          key: 11,
           name: '去试玩',
           actionDelay: 2000,
           matches: [
@@ -192,15 +185,15 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text~="打开.*"] < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
-          key: 2,
+          key: 12,
           name: '去打开',
           actionDelay: 2000,
           matches: [
-            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text~="打开.*"] < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
           excludeMatches: [
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
@@ -246,7 +239,7 @@ export default defineGkdApp({
       activityIds: ['.activities.MainActivity'],
       rules: [
         {
-          key: 0,
+          key: 12,
           name: '去领取',
           actionDelay: 2000,
           matches: [
@@ -256,8 +249,17 @@ export default defineGkdApp({
             '@[name*="Image"][index=parent.childCount.minus(1)] <n View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="开宝箱得金币"] <n View < View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text~="去下载|去试玩"] <n View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
-            '@[text="去打开"] -n [text!~="后打开再领金币"] - TextView < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="去打开"] -n [text~="打开.*"] < View -n [text="大额金币任务"] < View < View < View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
+        },
+        {
+          key: 11,
+          name: '二级广告页-×',
+          actionDelay: 11000,
+          matches: [
+            'ImageView - View - ImageView - @ImageView[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.qq.e.tg.ADActivity'],
         },
       ],
     },
@@ -369,6 +371,7 @@ export default defineGkdApp({
     },
     //看视频
     {
+      scopeKeys: [10],
       key: 20,
       name: '看视频-立即下载|安装',
       forcedTime: 60000,
@@ -378,6 +381,7 @@ export default defineGkdApp({
       activityIds: ['com.qq.e.tg.PortraitADActivity'],
       rules: [
         {
+          preKeys: [10],
           key: 0,
           name: '立即下载|安装',
           anyMatches: [
