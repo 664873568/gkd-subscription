@@ -421,7 +421,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,2, 70],
+          preKeys: [0, 2, 70],
           key: 2,
           name: '频道页6s<<',
           action: 'back',
@@ -436,7 +436,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3,110],
+          preKeys: [3, 110],
           key: 3,
           name: '频道页8s<',
           action: 'back',
@@ -2394,7 +2394,7 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.aigc.activity.AiHelpHomeActivity'],
         },
         {
-          preKeys: [11,140],
+          preKeys: [11, 140],
           key: 12,
           name: '返回<',
           actionDelay: 1000,
