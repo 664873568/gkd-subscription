@@ -45,9 +45,10 @@ export default defineGkdApp({
           ],
         },
         {
+          preKeys: [2],
           key: 3,
           name: '返回-<',
-          actionDelay: 2000,
+          actionDelay: 3000,
           matches: [
             '@[desc="返回"][clickable=true] < [vid="view_title_left"] <n [vid="rootView"] < [id="android:id/content"]',
           ],
