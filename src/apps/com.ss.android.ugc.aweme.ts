@@ -22,9 +22,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          matches: [
-            '@ImageButton[clickable=true] -n [text="签到成功 月付金"]',
-          ],
+          matches: ['@ImageButton[clickable=true] -n [text="签到成功 月付金"]'],
         },
       ],
     },
