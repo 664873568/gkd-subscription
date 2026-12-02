@@ -26,6 +26,7 @@ export default defineGkdApp({
           preKeys: [0, 1, 2],
           key: 1,
           action: 'back',
+          actionMaximum: 1,
           matchTime: 1000,
           matches: [
             '@[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
@@ -35,6 +36,7 @@ export default defineGkdApp({
           preKeys: [0, 1, 2],
           key: 2,
           action: 'back',
+          actionMaximum: 1,
           matchTime: 1000,
           matches: ['[id="android:id/content"]'],
         },
@@ -52,6 +54,7 @@ export default defineGkdApp({
         {
           key: 0,
           action: 'back',
+          actionMaximum: 1,
           matches: [
             '[text="用于打开快应用服务框架"][vid="face_lock_error_tv"] - @[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
           ],
@@ -60,6 +63,7 @@ export default defineGkdApp({
           preKeys: [0, 1, 2],
           key: 1,
           action: 'back',
+          actionMaximum: 1,
           matches: [
             '[text="用于打开快应用服务框架"][vid="face_lock_error_tv"] - @[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
           ],
@@ -68,6 +72,7 @@ export default defineGkdApp({
           preKeys: [0, 1, 2],
           key: 2,
           action: 'back',
+          actionMaximum: 1,
           matches: ['[id="android:id/content"]'],
         },
       ],
@@ -131,10 +136,11 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
-      matchTime: 2000,
+      matchTime: 5000,
       resetMatch: 'activity',
       rules: [
         {
+          actionDelay: 3000,
           matches: [
             '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~=".*想要打开 快手.*"][vid="event_title"]',
           ],
@@ -240,7 +246,7 @@ export default defineGkdApp({
     },
     {
       key: 42,
-      name: '电量已低于-知道了',
+      name: '电量提醒-知道了',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
@@ -248,7 +254,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="知道了"][clickable=true] < [vid="buttonPanel"] -n * [text^="电量已低于"][vid="title"]',
+            '@[text~="知道了.*"][clickable=true] < LinearLayout <n LinearLayout <n FrameLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'null',
