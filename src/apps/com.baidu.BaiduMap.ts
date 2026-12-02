@@ -1926,11 +1926,10 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2],
           key: 3,
           name: '反馈-×',
           anyMatches: [
-            '@TextView[clickable=true] - [text="反馈"] <n [id="app"] < View < WebView < WebView < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@TextView[clickable=true] - [text="反馈"] <n [id="app"] < View < WebView < WebView <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@TextView[clickable=true] - [text="反馈"] < View < [id="app"] < View < WebView < WebView < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
