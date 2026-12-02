@@ -367,18 +367,27 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '免看本次广告',
           matches: [
-            '[getChild(2).getChild(1).text~="剩余 .*s"] -n * @[text="免看本次广告"][vid="sdm_myoffer_inctask_cta"]',
+            '@[text="免看本次广告"][vid="sdm_myoffer_inctask_cta"] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 1,
+          name: '点此领取奖励',
           matches: [
-            '[getChild(2).getChild(1).text~="剩余 .*s"] -n * @[text="点此领取奖励"][vid="sdm_myoffer_inctask_cta"][clickable=true]',
+            '@[text="点此领取奖励"][vid="sdm_myoffer_inctask_cta"][clickable=true] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 2,
+          name: '放弃下载',
+          matches: [
+            '@[text="放弃下载"][vid="sdm_confirm_dialog_give_up"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 3,
           matches: [
             '@[vid="sdm_myoffer_btn_countdown_close_id"][clickable=true] < LinearLayout - * [text="已获得奖励"][vid="sdm_myoffer_tv_reward_tips_id"]',
           ],
