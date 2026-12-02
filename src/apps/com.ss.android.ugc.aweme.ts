@@ -17,13 +17,14 @@ export default defineGkdApp({
         {
           key: 0,
           matches: [
-            '[text="签到可得"] <n @View[clickable=true] < View < View <n View < [id="with-scroll-content"] < [id="JS_PageScroller"] <n [id="Page_layout_scroll"] < [id="root"]',
+            '[text="签到可得"] <n @View[clickable=true] < View < View <n View < View < View <n View < [id="root"] < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [0],
           key: 1,
-          matches: ['[text="签到成功 月付金"] +n @ImageButton[clickable=true]'],
+          matches: [
+            '@ImageButton[clickable=true] -n [text="签到成功 月付金"]',
+          ],
         },
       ],
     },
@@ -39,11 +40,11 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           matches: [
-            '@[text="去完成"][clickable=true] <n View <n View < View < View <n View <n View < [id="with-scroll-content"] < [id="JS_PageScroller"] <n [id="Page_layout_scroll"] < [id="root"]',
+            '@[text="去完成"][clickable=true] - [getChild(1).text!~="一键.*|.*笔.*"] < View <n View < View < View <n View <n View < View < View <n View < [id="root"] < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[text="签到可得"] <n @View[clickable=true] < View < View <n View < [id="with-scroll-content"] < [id="JS_PageScroller"] <n [id="Page_layout_scroll"] < [id="root"]',
-            '[text="签到成功 月付金"] +n @ImageButton[clickable=true]',
+            '[text="签到可得"] <n @View[clickable=true] < View < View <n View < View < View <n View < [id="root"] < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@ImageButton[clickable=true] -n [text="签到成功 月付金"]',
           ],
           activityIds: ['.bullet.ui.BulletContainerActivity'],
         },
@@ -102,6 +103,26 @@ export default defineGkdApp({
             'FrameLayout < [id*="plugin"] - FrameLayout < FrameLayout < FrameLayout',
           ],
           activityIds: ['.live.LiveDummyActivity'],
+        },
+      ],
+    },
+    {
+      key: 19,
+      name: '抖音月付-弹窗广告-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[desc="关闭弹窗"][width=height][clickable=true] <n View <n AlertDialog <n View < [id="root"] < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
+            '@ImageButton[width=height][clickable=true] < View < View < View < [id="root"] < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: [
+            '.cjpay.hostimpl.container.CJLiveDummyActivity',
+            '.bullet.ui.BulletContainerActivity',
+          ],
         },
       ],
     },
