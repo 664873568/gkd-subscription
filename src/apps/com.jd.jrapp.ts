@@ -226,6 +226,7 @@ export default defineGkdApp({
             'TextView - @Button[clickable=true] < View < View < [id="root"] < WebView < * < [vid="webview"]', //现金抽抽乐
             'TextView - @TextView[clickable=true] < View < View < [id="joyai-root"] < View < WebView < * < [vid="webview"]', //逛测财运智能体
             '@View[index=parent.childCount.minus(1)] < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东秒杀|逛家电家居频道
+            '@ImageView[width=height][clickable=true] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n SlideFrameLayout < [id="android:id/content"]', //看社区达人
           ],
           excludeMatches: [
             'TextView[text~="浏览完成|正在浏览|浏览页面.*完成任务|浏览.*秒|.*返回.*|京东验证"]',
@@ -1806,8 +1807,8 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           anyMatches: [
-            '[text="去完成"] - [getChild(0).getChild(0).text!~=".*话费|完成.*|消灭.*|.*笔.*|.*权益|加赠.*|开通.*|分享.*"] <n @View[clickable=true] <n View <n View < View <n View < View <n View < View < [id="page-container"] < WebView < * < [vid="webview"]',
-            '[text="去完成"] - [getChild(0).getChild(0).text!~=".*话费|完成.*|消灭.*|.*笔.*|.*权益|加赠.*|开通.*|分享.*"] <n @View[clickable=true] <n View <n View < View <n View <n View <n View < View < View < [id="page-container"] < View < WebView < * < [vid="webview"]',
+            '[text="去完成"] - [getChild(0).getChild(0).text!~=".*话费|完成.*|消灭.*|.*权益|加赠.*|开通.*|分享.*|.*取现"] <n @View[clickable=true] <n View <n View < View <n View < View <n View < View < [id="page-container"] < WebView < * < [vid="webview"]',
+            '[text="去完成"] - [getChild(0).getChild(0).text!~=".*话费|完成.*|消灭.*|.*权益|加赠.*|开通.*|分享.*|.*取现"] <n @View[clickable=true] <n View <n View < View <n View <n View <n View < View < View < [id="page-container"] < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
             '@[text="收下并开启今日挑战"][clickable=true] <n View < View < View < View <n [id="page-container"] < WebView < * < [vid="webview"]',
@@ -1819,12 +1820,12 @@ export default defineGkdApp({
           name: '返回-<',
           actionDelay: 5000,
           anyMatches: [
-            'Image < @View[clickable=true] < View <n View < View < View <n View < View < [id="page-container"] < WebView < * < [vid="webview"]',
-            'Image < @View[clickable=true] < View <n View < View < View <n View < View < View < [id="page-container"] < View < WebView < * < [vid="webview"]',
+            'Image[width=height] < @View[clickable=true] < View <n View < View < View <n View < View < [id="page-container"] < WebView < * < [vid="webview"]',
+            'Image[width=height] < @View[clickable=true] < View <n View < View < View <n View < View < View < [id="page-container"] < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '[text="去完成"] - [getChild(0).getChild(0).text!~=".*话费|完成.*|消灭.*|.*笔.*|.*权益|加赠.*|开通.*|分享.*"] <n @View[clickable=true] <n View <n View < View <n View < View <n View < View < [id="page-container"] < WebView < * < [vid="webview"]',
-            '[text="去完成"] - [getChild(0).getChild(0).text!~=".*话费|完成.*|消灭.*|.*笔.*|.*权益|加赠.*|开通.*|分享.*"] <n @View[clickable=true] <n View <n View < View <n View <n View <n View < View < View < [id="page-container"] < View < WebView < * < [vid="webview"]',
+            '[text="去完成"] - [getChild(0).getChild(0).text!~=".*话费|完成.*|消灭.*|.*权益|加赠.*|开通.*|分享.*|.*取现"] <n @View[clickable=true] <n View <n View < View <n View < View <n View < View < [id="page-container"] < WebView < * < [vid="webview"]',
+            '[text="去完成"] - [getChild(0).getChild(0).text!~=".*话费|完成.*|消灭.*|.*权益|加赠.*|开通.*|分享.*|.*取现"] <n @View[clickable=true] <n View <n View < View <n View <n View <n View < View < View < [id="page-container"] < View < WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -2533,6 +2534,13 @@ export default defineGkdApp({
       resetMatch: 'activity',
       activityIds: ['.bm.common.web.ui.WebActivity'],
       rules: [
+        {
+          key: 0,
+          name: '半屏弹窗-×',
+          matches: [
+            '@TextView[clickable=true] < View < AlertDialog <n View <n [id="app"] < WebView < * < [vid="webview"]',
+          ],
+        },
         {
           key: 210,
           name: '去完成',
