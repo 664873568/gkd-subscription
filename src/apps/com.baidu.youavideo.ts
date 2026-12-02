@@ -8,7 +8,7 @@ export default defineGkdApp({
     //每日签到
     {
       key: 0,
-      name: '积分提现-立即兑现-50元',
+      name: '积分提现-积分兑现-50元',
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
@@ -16,37 +16,45 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '立即兑现',
           matches: [
-            '@[text="立即兑现"][vid="tv_point_exchange"][clickable=true] -n [text="50元"][vid="tv_money"]',
+            '@[text="立即兑现"][vid="tv_point_exchange"][clickable=true] -n [text="50元"][vid="tv_money"] < LinearLayout < RelativeLayout < RecyclerView <n LinearLayout < ScrollView < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[text~="[1-4][0-9]{4}|[0-9]{1,4}"] - [text="我的积分"]',
-            '[text="50元"][vid="tv_money"] < LinearLayout + [text="已兑完"][vid="tv_first_hint"]',
+            '[text="50元"][vid="tv_money"] < LinearLayout + @[text="已兑完"][vid="tv_first_hint"] <n RelativeLayout < RecyclerView <n LinearLayout < ScrollView < [id="android:id/content"]',
+            '@[text~="[1-4][0-9]{4}|[0-9]{1,4}"][vid="tv_points"] - [text="我的积分"] < LinearLayout <n LinearLayout < ScrollView < [id="android:id/content"]',
+            '@[text~="[1-9][0-9]*.00"][vid="tv_balance"] -n [text="可提现余额"] < LinearLayout <n LinearLayout < ScrollView < [id="android:id/content"]',
             '@[text="确认兑换"][vid="single_confirm_button"][clickable=true] <n [vid="bottom_one_button_layout"] -n * [text="确定要兑换50元现金吗？"][vid="title"]',
           ],
         },
         {
-          preKeys: [0],
           key: 1,
+          name: '确认兑换',
           matches: [
             '@[text="确认兑换"][vid="single_confirm_button"][clickable=true] <n [vid="bottom_one_button_layout"] -n * [text="确定要兑换50元现金吗？"][vid="title"]',
           ],
         },
         {
-          preKeys: [1],
           key: 2,
+          name: '立即绑定支付宝',
           matches: [
-            '@[text="立即绑定支付宝"][vid="tv_bind_alipay"][clickable=true] <n LinearLayout + [text="提现到支付宝"][vid="btn_withdraw"]',
+            '@[text="立即绑定支付宝"][vid="tv_bind_alipay"][clickable=true] <n LinearLayout <n LinearLayout < ScrollView < [id="android:id/content"]',
           ],
         },
         {
           key: 3,
+          name: '提现到支付宝',
           matches: [
-            '[text="解除绑定"][vid="tv_unbind"] <n LinearLayout + @[text="提现到支付宝"][vid="btn_withdraw"][clickable=true]',
+            '@[text="提现到支付宝"][vid="btn_withdraw"][clickable=true] <n LinearLayout < ScrollView < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '[text="50元"][vid="tv_money"] < LinearLayout + @[text="已兑完"][vid="tv_first_hint"] <n RelativeLayout < RecyclerView <n LinearLayout < ScrollView < [id="android:id/content"]',
+            '@[text="0.00"][vid="tv_balance"] -n [text="可提现余额"] < LinearLayout <n LinearLayout < ScrollView < [id="android:id/content"]',
           ],
         },
         {
           key: 4,
+          name: '完成',
           matches: [
             '@[text="完成"][vid="tv_withdraw_finish"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
           ],
@@ -319,7 +327,7 @@ export default defineGkdApp({
           },
           actionDelay: 1000,
           matches: [
-            '[vid="nvs_live_window"] < LinearLayout < ViewFactoryHolder < ViewGroup < ViewGroup < ComposeView < [id="android:id/content"]',
+            '@[vid="nvs_live_window"] < LinearLayout < ViewFactoryHolder < ViewGroup < ViewGroup < ComposeView < [id="android:id/content"]',
           ],
           activityIds: [
             'com.mars.united.yike.multiplatform.shared.ui.view.VideoComposeActivity',
@@ -402,7 +410,7 @@ export default defineGkdApp({
           },
           actionDelay: 1000,
           matches: [
-            '[vid="nvs_live_window"] < LinearLayout < ViewFactoryHolder < ViewGroup < ViewGroup < ComposeView < [id="android:id/content"]',
+            '@[vid="nvs_live_window"] < LinearLayout < ViewFactoryHolder < ViewGroup < ViewGroup < ComposeView < [id="android:id/content"]',
           ],
           activityIds: [
             'com.mars.united.yike.multiplatform.shared.ui.view.VideoComposeActivity',
