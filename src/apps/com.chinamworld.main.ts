@@ -27,7 +27,7 @@ export default defineGkdApp({
           key: 1,
           name: '签到成功-立即使用-×',
           matches: [
-            '@[name*="Image"][desc="关闭 按钮"] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
@@ -37,8 +37,7 @@ export default defineGkdApp({
             '@View[clickable=true] -n [desc="签到有礼楼层"] < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
           excludeMatches: [
-            '@Image[desc="关闭 按钮"][clickable=false] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
-            '@[name*="Image"][desc="关闭 按钮"] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
