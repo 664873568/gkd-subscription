@@ -143,7 +143,7 @@ export default defineGkdApp({
             '@ImageView[clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
           excludeMatches: [
-            '@[text="浏览页面"] <n FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"],
+            '@[text="浏览页面"] <n FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
             '[text~="去完成|立即领"] <n @FrameLayout[clickable=true] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup <n RecyclerView <n FrameLayout <n FrameLayout < FrameLayout <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
           activityIds: [
