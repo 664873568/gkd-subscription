@@ -875,10 +875,12 @@ export default defineGkdApp({
         },
         {
           key: 2,
-          name: '立即打开',
+          name: '立即打开|上滑有惊喜',
           actionDelay: 3000,
-          matches: [
+          anyMatches: [
             '@ViewGroup[clickable=true] <n [desc="action_button"] <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
+            'TextView < [desc="action_button"] < @[desc^="button"][clickable=true] <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
+            '[text="滑"] - [text="上"] < ViewGroup <n ViewGroup - @[desc^="button"][clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text~=".*免看.*广告|点击下载.*|点击跳转.*|.*拿奖励.*|.*再试一次.*"][clickable=true] < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
