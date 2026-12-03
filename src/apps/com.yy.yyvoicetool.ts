@@ -498,7 +498,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2,3],
+          preKeys: [2, 3],
           key: 4,
           name: '二级广告页-< ×',
           action: 'back',
