@@ -2007,7 +2007,6 @@ export default defineGkdApp({
         {
           key: 1,
           name: '立即签到',
-          actionDelay: 1000,
           matches: [
             '[text="立即签到"] < @View[clickable=true] <n View <n View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
@@ -2015,7 +2014,6 @@ export default defineGkdApp({
         {
           key: 2,
           name: '开心收下',
-          actionDelay: 1000,
           anyMatches: [
             '@[text="开心收下"][clickable=true] <n View <n View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
             '@[text="开心收下"][clickable=true] <n View < View <n View < View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
@@ -2024,7 +2022,6 @@ export default defineGkdApp({
         {
           key: 3,
           name: '我知道了',
-          actionDelay: 1000,
           matches: [
             '[text="我知道了"] < @View[clickable=true] <n View <n View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
@@ -2036,7 +2033,6 @@ export default defineGkdApp({
         {
           key: 4,
           name: '明天继续',
-          actionDelay: 1000,
           matches: [
             '[text="明天继续"] < @View[clickable=true] <n View <n View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
