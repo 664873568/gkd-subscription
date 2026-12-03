@@ -7,6 +7,7 @@ export default defineGkdApp({
     {
       key: 0,
       name: '当前网站请求打开',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       matchTime: 10000,
@@ -23,6 +24,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '快影APP下载',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       matchTime: 10000,
@@ -39,6 +41,7 @@ export default defineGkdApp({
     {
       key: 2,
       name: '下载汽车之家App',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       matchTime: 10000,
@@ -54,6 +57,7 @@ export default defineGkdApp({
     {
       key: 40,
       name: '添加小部件-取消',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       matchTime: 10000,
@@ -70,6 +74,7 @@ export default defineGkdApp({
     {
       key: 41,
       name: '读取或写入剪切板-拒绝',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       matchTime: 10000,
