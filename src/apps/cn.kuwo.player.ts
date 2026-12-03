@@ -342,7 +342,8 @@ export default defineGkdApp({
           key: 11,
           name: '二级广告页-×',
           actionDelay: 11000,
-          matches: [
+          anyMatches: [
+            'ImageView - View - TextView - @ImageView[width=height][clickable=true] - View < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             'ImageView - View - ImageView - @ImageView[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['com.qq.e.tg.ADActivity'],
@@ -390,13 +391,18 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.qq.e.tg.PortraitADActivity'],
+      activityIds: [
+        'com.qq.e.tg.ADActivity',
+        'com.qq.e.tg.PortraitADActivity',
+      ],
       rules: [
         {
           preKeys: [10],
           key: 0,
           name: '立即下载|安装',
           anyMatches: [
+            '@[text~=".*下载.*|安装.*"] < View <n [id="root"] <n WebView < WebView <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text~=".*下载.*|安装.*"] < View < View < View <n [id="root"] <n WebView < WebView <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text~=".*下载.*|安装.*"] < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '@[text~=".*下载.*|安装.*"] < View < View < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '@[text~=".*下载.*|安装.*"] < View < View < View <n View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
@@ -411,8 +417,10 @@ export default defineGkdApp({
           action: 'back',
           actionDelay: 5000,
           anyMatches: [
+            '@[text*="打开"] < View <n [id="root"] <n WebView < WebView <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text*="打开"] < View < View < View <n [id="root"] <n WebView < WebView <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text*="打开"][clickable=true] < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
-            '@[text~="打开"][clickable=true] < View < View < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
+            '@[text*="打开"][clickable=true] < View < View < View <n [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '[text*="打开"] <n @View[clickable=true] < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
             '[text*="打开"] < View < View < @View[clickable=true] < View < View < View <n View <n View < View < [id="root"] <n WebView < WebView < RelativeLayout <n RelativeLayout < ScrollView < RelativeLayout < [id="android:id/content"]',
           ],
