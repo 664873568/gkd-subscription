@@ -217,7 +217,7 @@ export default defineGkdApp({
       name: '弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
