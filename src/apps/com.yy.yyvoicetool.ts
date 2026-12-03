@@ -29,7 +29,7 @@ export default defineGkdApp({
           key: 2,
           name: '签到',
           matches: [
-            '[text="签到"] <n @View[clickable=true] <n View < [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '[text="签到"] <n @View[clickable=true] <n View < View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -62,7 +62,7 @@ export default defineGkdApp({
           key: 2,
           name: '签到',
           matches: [
-            '[text="签到"] <n @View[clickable=true] <n View < [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '[text="签到"] <n @View[clickable=true] <n View < View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -81,13 +81,13 @@ export default defineGkdApp({
           key: 10,
           actionDelay: 2000,
           matches: [
-            '@[text="去完成"][clickable=true] -n [text!~="收藏任意频道|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="收藏任意频道|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text~="收藏任意频道"] < View < View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text~="收藏任意频道"] < View < View <n View <n View <n View <n View < [id="root"]',
             '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '@[text="领奖励"][clickable=true] <n View <n View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[desc="Image Asset 13"] <n View < View <n View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -125,7 +125,7 @@ export default defineGkdApp({
           name: '领奖励',
           actionDelay: 1000,
           matches: [
-            '@[text="领奖励"][clickable=true] <n View <n View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text="立即签到"][clickable=true] <n View < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
@@ -158,13 +158,13 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           matches: [
-            '@[text="去完成"][clickable=true] -n [text~="收藏任意频道"] < View < View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text~="收藏任意频道"] < View < View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
             '@[text="立即签到"][clickable=true] <n View < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@TextView[clickable=true] - View < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '[text="签到"] <n @View[clickable=true] <n View < [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '@[text="领奖励"][clickable=true] <n View <n View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '[text="签到"] <n @View[clickable=true] <n View < View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[desc="Image Asset 13"] <n View < View <n View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -203,14 +203,14 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           matches: [
-            '@[text="去完成"][clickable=true] -n [text~="频道内发言|访问指定频道"] < View < View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text~="频道内发言|访问指定频道"] < View < View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text~="收藏任意频道"] < View < View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"]',
-            '@[text="去完成"][clickable=true] -n [text!~="收藏任意频道|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text~="收藏任意频道"] < View < View <n View <n View <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="收藏任意频道|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
             '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '@[text="领奖励"][clickable=true] <n View <n View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[desc="Image Asset 13"] <n View < View <n View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -309,7 +309,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < ViewFactoryHolder <n View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@[text~="去完成|领奖励"][clickable=true] -n [text!~="赠送红贝壳礼物"] < View < View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text~="去完成|领奖励"][clickable=true] -n [text!~="赠送红贝壳礼物"] < View < View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
         },
@@ -359,9 +359,10 @@ export default defineGkdApp({
           name: '看视频',
           actionDelay: 2000,
           matches: [
-            '@[text="看视频"][clickable=true] <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text="看视频"][clickable=true] - [text~=".*(?<![0-9])([0-9]|1[0-9]|2[0-4])/25.*"] <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
+            '@[text~="去完成|领奖励"][clickable=true] -n [text!~="赠送红贝壳礼物"] < View < View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text~="去完成|领奖励"] <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < ViewFactoryHolder <n View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -371,11 +372,11 @@ export default defineGkdApp({
           name: '领金币',
           actionDelay: 1000,
           matches: [
-            '@[text="领金币"][clickable=true] <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text="领金币"][clickable=true] <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@TextView[width=height][clickable=true] < View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '@View[childCount>0][index=parent.childCount.minus(1)] - TextView - [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@View[childCount=1][index=parent.childCount.minus(1)] - TextView - [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -397,7 +398,7 @@ export default defineGkdApp({
           },
           actionDelay: 1000,
           matches: [
-            '@View[childCount>0][index=parent.childCount.minus(1)] - TextView - [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@View[childCount=1][index=parent.childCount.minus(1)] - TextView - [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@TextView[width=height][clickable=true] < View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
@@ -416,8 +417,8 @@ export default defineGkdApp({
         {
           name: '立即领取',
           anyMatches: [
-            '[text="full.1aa72883"] <n @View[clickable=true] <n View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < View < View < ViewGroup < [id="android:id/content"]',
-            '[text="full.1aa72883"] <n @View[clickable=true] <n View <n View <n [id="mainPanelWrapper"] <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '[text="full.1aa72883"] <n @View[clickable=true] <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < View < View < ViewGroup < [id="android:id/content"]',
+            '[text="full.1aa72883"] <n @View[clickable=true] <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
           activityIds: ['.MainActivity', 'null'],
         },
@@ -446,12 +447,13 @@ export default defineGkdApp({
     //看视频-com.noah.adn.huichuan.view.rewardvideo.HCRewardVideoActivity
     {
       key: 30,
-      name: '看视频-点击跳转后停留*秒立即获奖noah',
+      name: '看视频-×noah',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        'com.noah.adn.huichuan.webview.BrowserActivity',
         'com.noah.adn.huichuan.view.ui.dialog.HcDownLoadDialog',
         'com.noah.adn.huichuan.view.rewardvideo.HCRewardVideoActivity',
       ],
@@ -465,71 +467,51 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '看视频-点击跳转后停留*秒|跳转并领取优惠券立即获奖',
           matches: [
-            '@[vid="noah_reward_click_tips_v2_container"][clickable=true] > [vid="noah_reward_click_tips_v2_countdown"]',
+            '[vid="noah_reward_click_tips_v2_countdown"] < @[vid="noah_reward_click_tips_v2_container"][clickable=true]',
           ],
           excludeMatches: [
-            '@[vid="noah_hc_close_button"][clickable=true] - [vid="noah_hc_countdown_split"] - [text="奖励已发放"][vid="noah_hc_countdown_view"]',
-            '@[vid="noah_hc_close_button"][clickable=true] < * <n * < * < * -n * [text="恭喜获得奖励"][vid="noah_reward_click_tips_v2_countdown"]',
+            '@[text="奖励已发放"][vid="noah_hc_countdown_view"] < LinearLayout <n FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text="恭喜获得奖励"][vid="noah_reward_click_tips_v2_countdown"] < LinearLayout <n FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 2,
-          anyMatches: [
-            '@[vid="noah_hc_close_button"][clickable=true] - [vid="noah_hc_countdown_split"] - [text="奖励已发放"][vid="noah_hc_countdown_view"]',
-            '@[vid="noah_hc_close_button"][clickable=true] < * <n * < * < * -n * [text="恭喜获得奖励"][vid="noah_reward_click_tips_v2_countdown"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 31,
-      name: '看视频-完成两个任务，立即领奖noah',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.noah.adn.huichuan.view.rewardvideo.HCRewardVideoActivity',
-      ],
-      rules: [
-        {
-          key: 0,
+          name: '立即点击领取|领奖',
           matches: [
-            '[text~="点击或下载后体验.*秒立即领奖"] + * @[text="立即打开"][clickable=true]',
+            '[vid="noah_reward_tips_v3_cta_button"] < @FrameLayout[clickable=true] -n [vid="noah_reward_tips_v3_subtitle"] < LinearLayout <n FrameLayout <n FrameLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="奖励已发放"][vid="noah_hc_countdown_view"] < LinearLayout <n FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 1,
-          name: '恭喜获得奖励',
+          key: 3,
+          name: '完成两个任务，立即领奖-立即打开',
           matches: [
-            '@[vid="noah_hc_close_button"][clickable=true] <n [vid="noah_hc_countdown_container"] < * < * < * - * [vid="noah_component_30_task_finish"]',
+            '[text~="点击或下载后体验.*秒立即领奖"] < @LinearLayout[clickable=true] <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text="立即打开"][vid="noah_multi_task_ad1_cta"][clickable=true] <n RelativeLayout <n LinearLayout <n LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
-        },
-      ],
-    },
-    {
-      key: 32,
-      name: '看视频-点击跳转后停留.*秒立即获奖noah',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.noah.adn.huichuan.view.rewardvideo.HCRewardVideoActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '[text~="点击跳转后停留.*秒立即获奖"][vid="noah_reward_tips_v3_subtitle"] +n @[vid="noah_reward_tips_v3_cta_container"][clickable=true] > [text="立即点击领取"][vid="noah_reward_tips_v3_cta_button"]',
+          excludeMatches: [
+            '@[vid="noah_component_30_task_finish"] < LinearLayout < LinearLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 1,
-          name: '恭喜获得奖励',
+          preKeys: [2,3],
+          key: 4,
+          name: '二级广告页-< ×',
+          action: 'back',
+          actionDelay: 7000,
           matches: [
-            '@[vid="noah_hc_close_button"][clickable=true] <n [vid="noah_hc_countdown_container"] < * < * < * - * [vid="noah_component_30_task_finish"]',
+            '@[vid="noah_close_icon"][clickable=true] - [vid="noah_titleView"] - [vid="noah_back_icon"] < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 5,
+          name: '×-奖励已发放|恭喜获得奖励',
+          matches: [
+            '@[vid="noah_hc_close_button"][clickable=true] <n LinearLayout <n FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
