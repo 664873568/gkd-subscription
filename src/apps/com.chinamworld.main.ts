@@ -6,6 +6,24 @@ export default defineGkdApp({
   groups: [
     //任务中心
     {
+      key: 9,
+      name: '任务中心-签到有礼',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.nantian.iBank.ui.activity.container.ProgramSingleWindowActivity',
+      ],
+      rules: [
+        {
+          matches: [
+            '[text="稍后再来"] <n View < @View[clickable=true] < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+          ],
+        },
+      ],
+    },
+    {
       key: 10,
       name: '任务中心-签到有礼',
       forcedTime: 60000,
@@ -18,6 +36,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '立即签到',
           matches: [
             '@[desc="立即签到 按钮"][clickable=true] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
@@ -64,6 +83,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去看看',
           matches: [
             '@[text="去看看"][clickable=true] -n [text="您还没有补签卡"] < View < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
@@ -93,9 +113,10 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去完成',
           actionDelay: 2000,
           matches: [
-            '@[text="去完成"][clickable=true] < View < View -(4-n) TextView[text~="参与.*|体验.*|查看.*|了解.*"] -n [desc="精选任务楼层"] < [id="Normaltask"] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[text="去完成"][clickable=true] < View < View -(4-n) TextView[text~="开通.*|参与.*|体验.*|查看.*|了解.*"] -n [desc="精选任务楼层"] < [id="Normaltask"] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
           excludeMatches: [
             '@[desc="立即签到 按钮"][clickable=true] -n [desc="签到有礼楼层"] <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
@@ -105,15 +126,28 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           matches: [
             '[desc="关闭 按钮"] - @[text="去完成"][clickable=true] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
-          preKeys: [0, 1],
           key: 2,
+          name: '位置信息-拒绝',
+          matches: [
+            '@[text="拒绝"][vid="view_permission_reject"][clickable=true] < LinearLayout -n * [text="位置信息"][vid="item_permission_name"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '获取您的个人信息-拒绝',
+          matches: [
+            '@[text="拒绝"][clickable=true] < View -n [text="获取您的个人信息"] <n View < View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+          ],
+        },
+        {
+          preKeys: [0, 1,2,3],
+          key: 4,
           actionDelay: 5000,
           anyMatches: [
             '@[desc~="返回|关闭"][clickable=true] <n LinearLayout < LinearLayout < [vid="page_running_vg_rootFrame"]',
@@ -122,6 +156,8 @@ export default defineGkdApp({
             '@[desc~="返回|关闭"][vid="web_back"][clickable=true] < RelativeLayout < FrameLayout <n RelativeLayout < ViewGroup < [id="android:id/content"]',
             '@[desc~="返回|关闭"][vid="web_back"][clickable=true] <n LinearLayout <n RelativeLayout < FrameLayout <n RelativeLayout < ViewGroup < [id="android:id/content"]',
             '[vid="iv_close"] < @[vid="fl_close"][clickable=true] <n RelativeLayout < FrameLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
+            '@TextView[width=height][clickable=true] < View < View - [id="pageHeader"] < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][clickable=true] < View < [id="app"] < View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
             '[name*="Image"][index=parent.childCount.minus(1)] < @View[clickable=true] < View < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
             '[name*="Image"][index=parent.childCount.minus(1)] < @View[clickable=true] < View < View < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
@@ -142,24 +178,6 @@ export default defineGkdApp({
           ],
           activityIds: [
             'com.nantian.iBank.ui.activity.container.ProgramSingleWindowActivity',
-          ],
-        },
-      ],
-    },
-    {
-      key: 15,
-      name: '惠消费 开好礼',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: [
-            '@TextView[clickable=true] -n [text^="您还有1次开奖机会"] <n View < View <n View <n View < [id="app"] < View < WebView < WebView < [vid="web_container"]',
-          ],
-          activityIds: [
-            'com.ccb.framework.ui.widget.webview.CcbWebViewActivity',
           ],
         },
       ],
