@@ -7,7 +7,7 @@ export default defineGkdApp({
     //任务中心
     {
       key: 9,
-      name: '任务中心-签到有礼',
+      name: '稍后再来',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
