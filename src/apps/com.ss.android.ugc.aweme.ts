@@ -225,7 +225,7 @@ export default defineGkdApp({
           },
           actionMaximum: 1,
           matches: [
-            '@ImageView[width=height] -n ImageView - ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@ImageView -n ImageView - ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             'ViewGroup <n @ViewGroup < ViewGroup <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
@@ -999,22 +999,42 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
+          preKeys: [0,1],
           key: 1,
+          swipeArg: {
+            start: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.75',
+            },
+            end: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.25',
+            },
+            duration: 1000,
+          },
+          actionCd: 1000,
+          actionDelay: 2000,
+          matches: [
+            'ViewGroup - ScrollView - ScrollView - ViewGroup < FrameLayout - FrameLayout[width=height] < FrameLayout < LinearLayout < LinearLayout < @RecyclerView',
+          ],
+        },
+        {
+          preKeys: [0,1],
+          key: 2,
           matches: [
             'ViewGroup - ViewGroup - @ViewGroup - ViewGroup - [desc="12期免息按钮"] < FrameLayout - FrameLayout[width=height] < FrameLayout < LinearLayout < LinearLayout <n RecyclerView',
           ],
         },
         {
-          preKeys: [1],
-          key: 2,
+          preKeys: [2],
+          key: 3,
           matches: [
             '@Image - Image < View < View <n View <n View < View <n [id="root"] < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [1, 2],
-          key: 3,
+          preKeys: [2, 3],
+          key: 4,
           anyMatches: [
             '@[desc="关闭页面"][clickable=true] <n View <n [id="nav-bar"] < [id="root"] < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
             '@[desc="关闭页面"][clickable=true] <n View <n [id="nav-bar"] < View < [id="root"] < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
@@ -1022,14 +1042,14 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 4],
-          key: 4,
+          preKeys: [4, 5],
+          key: 5,
           matches: [
             '@[desc="返回"][clickable=true] < FrameLayout <n RelativeLayout <n RelativeLayout < LinearLayout <n FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 5,
+          key: 6,
           matches: [
             '@[text="领取奖励"][clickable=true] -n [text="完成"] < View <n View <n View <n View < View < [id="root"]',
           ],
