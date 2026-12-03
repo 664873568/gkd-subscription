@@ -916,7 +916,7 @@ export default defineGkdApp({
     //看视频-com.byazt.ff.Stub_Standard_Portrait_Activity
     {
       key: 20,
-      name: '看视频-跳过',
+      name: '看视频-跳过-byazt',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -1175,7 +1175,7 @@ export default defineGkdApp({
     },
     {
       key: 31,
-      name: '看视频-跳过-×',
+      name: '看视频-跳过-×-byazt',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
@@ -1191,7 +1191,7 @@ export default defineGkdApp({
     },
     {
       key: 32,
-      name: '看视频-反馈-×',
+      name: '看视频-反馈-×-byazt',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
@@ -1746,7 +1746,7 @@ export default defineGkdApp({
     //看视频-com.sigmob.sdk.base.common.PortraitAdActivity
     {
       key: 90,
-      name: '看视频-跳过-sigmob',
+      name: '看视频-跳过-×-sigmob',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -1860,7 +1860,7 @@ export default defineGkdApp({
     },
     {
       key: 91,
-      name: '看视频-跳过-点击领取奖励',
+      name: '看视频-跳过-点击领取奖励-sigmob',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
