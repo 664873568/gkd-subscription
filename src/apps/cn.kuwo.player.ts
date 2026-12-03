@@ -391,10 +391,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        'com.qq.e.tg.ADActivity',
-        'com.qq.e.tg.PortraitADActivity',
-      ],
+      activityIds: ['com.qq.e.tg.ADActivity', 'com.qq.e.tg.PortraitADActivity'],
       rules: [
         {
           preKeys: [10],
