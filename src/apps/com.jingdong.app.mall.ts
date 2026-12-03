@@ -2398,6 +2398,7 @@ export default defineGkdApp({
             top: 'height * 0.59',
           },
           actionDelay: 2000,
+          actionMaximum: 2,
           anyMatches: [
             '@[text="去搜索>"][clickable=true] < View <n View <n View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '[text="00831de058a8f558"] < View < @View[clickable=true] <n View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
