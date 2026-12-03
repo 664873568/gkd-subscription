@@ -149,7 +149,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [50, 60, 100, 110,200],
+          preKeys: [50, 60, 100, 110, 200],
           key: 6,
           name: '看视频',
           action: 'back',
@@ -187,7 +187,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [70,200],
+          preKeys: [70, 200],
           key: 10,
           actionDelay: 6000,
           anyMatches: [
@@ -684,7 +684,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1, 2],
+          preKeys: [0, 1, 2],
           key: 3,
           action: 'back',
           actionDelay: 3000,
@@ -2486,10 +2486,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        '.WebActivity',
-        '.personel.FloatViewActivity',
-      ],
+      activityIds: ['.WebActivity', '.personel.FloatViewActivity'],
       rules: [
         {
           key: 0,
