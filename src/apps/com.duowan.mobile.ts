@@ -240,6 +240,7 @@ export default defineGkdApp({
         {
           actionDelay: 1000,
           anyMatches: [
+            '@[id$="activity_entrance_close"][clickable=true] - [id$="popupImgBgLayout"] < ViewGroup < [id="android:id/content"]',
             '@[id$="scene_gift_pager_close"][clickable=true] - [id$="scene_gift_viewpager"] < RelativeLayout < RelativeLayout < [id="android:id/content"]',
             '@[text="close.e2d3031e"][clickable=true] <n [id="emp-root"] < WebView < WebView < ViewGroup < RecyclerView < ViewGroup < [id="android:id/content"]',
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] - View < View - View < [id="root"] < WebView < WebView < FrameLayout <n ViewGroup - [vid="status_layout"]',
