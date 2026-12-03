@@ -28,8 +28,9 @@ export default defineGkdApp({
           key: 1,
           name: '三餐奖励',
           action: 'clickCenter',
-          matches: [
+          anyMatches: [
             '@FrameLayout[clickable=true] > [text~="今日.*餐奖励"] - FrameLayout > [text="必得"]',
+            '@FrameLayout[clickable=true] >n [text~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
           ],
         },
       ],
@@ -40,22 +41,24 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
+      activityIds: [
+        '.NovaMainActivity',
+        'com.dianping.nova.picasso.DPPicassoBoxActivity',
+      ],
       rules: [
         {
           key: 0,
           action: 'clickCenter',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
             '@FrameLayout[clickable=true] > [text!~="今日.*餐奖励"] - FrameLayout > [text="必得"]',
+            '@FrameLayout[clickable=true] >n [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
           ],
           excludeMatches: [
-            '@ImageView[clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
+            '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
             'FrameLayout[clickable=true] > FrameLayout[clickable=true] + @FrameLayout[clickable=true] >n [text="立即签到"]',
             '@FrameLayout[clickable=true] > [text!~="今日.*餐奖励"] - FrameLayout > [text="可领"]',
-          ],
-          activityIds: [
-            '.NovaMainActivity',
-            'com.dianping.nova.picasso.DPPicassoBoxActivity',
+            '@FrameLayout[clickable=true] >n [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得"]',
           ],
         },
         {
@@ -76,15 +79,12 @@ export default defineGkdApp({
           key: 2,
           action: 'clickCenter',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
             '@FrameLayout[clickable=true] > [text!~="今日.*餐奖励"] - FrameLayout > [text="可领"]',
+            '@FrameLayout[clickable=true] >n [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="可领"]',
           ],
           excludeMatches: [
-            '@ImageView[clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
-          ],
-          activityIds: [
-            '.NovaMainActivity',
-            'com.dianping.nova.picasso.DPPicassoBoxActivity',
+            '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
         },
       ],
@@ -95,6 +95,10 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
+      activityIds: [
+        '.NovaMainActivity',
+        'com.dianping.nova.picasso.DPPicassoBoxActivity',
+      ],
       rules: [
         {
           key: 0,
@@ -106,10 +110,6 @@ export default defineGkdApp({
           excludeMatches: [
             '[text="立即领"] <n @FrameLayout[clickable=true] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup <n RecyclerView <n FrameLayout <n FrameLayout < FrameLayout <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
-          activityIds: [
-            '.NovaMainActivity',
-            'com.dianping.nova.picasso.DPPicassoBoxActivity',
-          ],
         },
         {
           preKeys: [0],
@@ -131,24 +131,16 @@ export default defineGkdApp({
           matches: [
             '[text="立即领"] <n @FrameLayout[clickable=true] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup <n RecyclerView <n FrameLayout <n FrameLayout < FrameLayout <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
-          activityIds: [
-            '.NovaMainActivity',
-            'com.dianping.nova.picasso.DPPicassoBoxActivity',
-          ],
         },
         {
           key: 3,
           actionDelay: 5000,
           matches: [
-            '@ImageView[clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
+            '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
           excludeMatches: [
             '@[text="浏览页面"] <n FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
             '[text~="去完成|立即领"] <n @FrameLayout[clickable=true] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup <n RecyclerView <n FrameLayout <n FrameLayout < FrameLayout <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
-          ],
-          activityIds: [
-            '.NovaMainActivity',
-            'com.dianping.nova.picasso.DPPicassoBoxActivity',
           ],
         },
       ],
@@ -174,7 +166,8 @@ export default defineGkdApp({
           excludeMatches: [
             'FrameLayout[clickable=true] > FrameLayout[clickable=true] + @FrameLayout[clickable=true] >n [text="立即签到"]',
             '@FrameLayout[clickable=true] > [text!~="今日.*餐奖励"] - FrameLayout > [text="必得" || text="可领"]',
-            '@ImageView[clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
+            '@FrameLayout[clickable=true] >n [text!~="今日.*餐奖励"] < FrameLayout - FrameLayout > FrameLayout > [text="必得" || text="可领"]',
+            '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
           ],
         },
       ],
