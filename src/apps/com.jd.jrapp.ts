@@ -1862,8 +1862,17 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 15],
+          preKeys: [0,15],
           key: 2,
+          name: '限时奖励已开启-×',
+          actionDelay: 1000,
+          matches: [
+            '@ImageView[width=height][clickable=true] - ViewGroup > ViewGroup > ViewGroup > [text="去浏览精选得"]',
+          ],
+        },
+        {
+          preKeys: [0, 1,2, 15],
+          key: 3,
           name: '做任务赚京豆',
           actionDelay: 1000,
           matches: [
