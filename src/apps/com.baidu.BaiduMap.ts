@@ -721,7 +721,7 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           matches: [
-            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去低碳星球做任务|玩游戏送金币"] < @View < [id~="J-task-item.*"] <n [id~="J-task-list.*"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去低碳星球做任务|玩游戏送金币|到饭点领饭补|睡觉赚金币"] < @View < [id~="J-task-item.*"] <n [id~="J-task-list.*"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
             '[text^="0"] - TextView < View < @View <n ListView <n [id="J-flip-card-v2"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -756,13 +756,13 @@ export default defineGkdApp({
           name: '领取夜宵饭补*金币',
           actionDelay: 2000,
           anyMatches: [
-            '@[text="领取夜宵饭补54金币"][clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '[text="夜宵已领，点击看视频赚更多"] < @View[clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@[text~="领取.*饭补.*金币"][clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '[text~=".*已领，点击看视频赚更多"] < @View[clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
             '@[text~=".*待补签"][clickable=true] <n View <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] < View < View - TextView < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)][clickable=true] < View < View - TextView < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -774,7 +774,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] < View < View - TextView < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)][clickable=true] < View < View - TextView < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -795,7 +795,7 @@ export default defineGkdApp({
           key: 4,
           name: '恭喜获得*金币-×',
           matches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] < View < View - TextView < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)][clickable=true] < View < View - TextView < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -809,10 +809,10 @@ export default defineGkdApp({
           excludeMatches: [
             '[text="开始睡觉"] < @View[clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '@[text~=".*待补签"][clickable=true] <n View <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@[text="领取夜宵饭补54金币"][clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '[text="夜宵已领，点击看视频赚更多"] < @View[clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@[text~="领取.*饭补.*金币"][clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '[text~=".*已领，点击看视频赚更多"] < @View[clickable=true] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] < View < View - TextView < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)][clickable=true] < View < View - TextView < View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
