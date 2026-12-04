@@ -30,6 +30,13 @@ export default defineGkdApp({
             '[text="正在打开支付宝应用"] < WebView < * <n WebView <n [vid="trip_pull_container"] <n * [text=""] < FrameLayout < @LinearLayout[clickable=true] < LinearLayout < FrameLayout < [vid="fliggyx_navigation_bar_left"]',
           ],
         },
+        {
+          key: 2,
+          actionDelay: 5000,
+          matches: [
+            '@[text=""][clickable=true] - [text=""] < View < View < View < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+          ],
+        },
       ],
     },
     //22.06.21-27.09.30 天天集能量-.splash.ui.ImageSplashActivity
@@ -180,6 +187,7 @@ export default defineGkdApp({
         {
           key: 0,
           actionDelay: 3000,
+          actionMaximum: 3,
           matches: [
             '@Button[text!~=".*逛中国移动|.*许愿星|.*抽奖券|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
