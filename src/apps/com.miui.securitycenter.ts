@@ -10,13 +10,14 @@ export default defineGkdApp({
       name: '请用指纹解锁',
       forcedTime: 60000,
       matchRoot: true,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       activityIds: ['com.miui.applicationlock.AppLockActivity'],
       rules: [
         {
           key: 0,
           action: 'back',
-          actionDelay: 11000,
+          actionDelay: 10000,
+          matchDelay: 1000,
           matchTime: 20000,
           matches: [
             '@[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
@@ -48,7 +49,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       matchTime: 1000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       activityIds: ['com.miui.applicationlock.AppLockActivity'],
       rules: [
         {
@@ -85,7 +86,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       matchTime: 20000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           actionDelay: 10000,
@@ -103,7 +104,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       matchTime: 2000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           matches: [
@@ -120,7 +121,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       matchTime: 2000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           matches: [
@@ -137,7 +138,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       matchTime: 5000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           actionDelay: 3000,
@@ -155,7 +156,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       matchTime: 10000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           actionDelay: 7000,
@@ -173,7 +174,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       matchTime: 10000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           actionDelay: 3000,
@@ -192,7 +193,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       matchTime: 5000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           actionDelay: 3000,
@@ -210,7 +211,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       matchTime: 5000,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           actionDelay: 3000,
@@ -228,7 +229,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           matches: [
@@ -248,7 +249,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           matches: [
@@ -268,7 +269,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           matches: [
