@@ -955,6 +955,7 @@ export default defineGkdApp({
         },
       ],
     },
+    //看视频-com.meishu.sdk.activity.MsRewardVideoPlayerActivity
     //看视频-com.meishu.sdk.activity.MeishuRewardVideoPlayerActivity
     {
       key: 110,
@@ -963,7 +964,10 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.meishu.sdk.activity.MeishuRewardVideoPlayerActivity'],
+      activityIds: [
+        'com.meishu.sdk.activity.MsRewardVideoPlayerActivity',
+        'com.meishu.sdk.activity.MeishuRewardVideoPlayerActivity',
+      ],
       rules: [
         {
           key: 0,
