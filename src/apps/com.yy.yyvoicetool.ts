@@ -447,7 +447,7 @@ export default defineGkdApp({
     //看视频-com.noah.adn.huichuan.view.rewardvideo.HCRewardVideoActivity
     {
       key: 30,
-      name: '看视频-×noah',
+      name: '看视频-×-noah',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -490,8 +490,7 @@ export default defineGkdApp({
           key: 3,
           name: '完成两个任务，立即领奖-立即打开',
           matches: [
-            '[text~="点击或下载后体验.*秒立即领奖"] < @LinearLayout[clickable=true] <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
-            '@[text="立即打开"][vid="noah_multi_task_ad1_cta"][clickable=true] <n RelativeLayout <n LinearLayout <n LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text="立即打开"][clickable=true] <n RelativeLayout <n LinearLayout - [text!~="恭喜完成此次任务"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[vid="noah_component_30_task_finish"] < LinearLayout < LinearLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
@@ -512,6 +511,9 @@ export default defineGkdApp({
           name: '×-奖励已发放|恭喜获得奖励',
           matches: [
             '@[vid="noah_hc_close_button"][clickable=true] <n LinearLayout <n FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~="点击或下载后体验.*秒立即领奖"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
