@@ -63,7 +63,10 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['fliggyx.android.unicorn.ActWebviewActivity'],
+      activityIds: [
+        'fliggyx.android.unicorn.ActWebviewActivity',
+        'com.qq.e.ads.DialogActivity',
+      ],
       rules: [
         {
           key: 0,
