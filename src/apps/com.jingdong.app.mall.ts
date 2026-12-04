@@ -346,13 +346,13 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [19, 130, 200],
+          preKeys: [19, 70,130, 200],
           key: 3,
           action: 'back',
           actionDelay: 6000,
           anyMatches: [
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
-            '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < FrameLayout <n RelativeLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < * <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
@@ -376,7 +376,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [10, 19, 30, 40, 60, 61, 70, 100, 110, 120, 130, 200],
+      scopeKeys: [1,10, 19, 30, 40, 60, 61, 70, 100, 110, 120, 130, 200],
       key: 5,
       name: '通用-返回-活动会场页J_babelOptPage',
       forcedTime: 60000,
@@ -407,7 +407,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 19, 30, 40, 60, 70, 100],
+          preKeys: [0, 19, 30, 40, 60, 70, 100],
           key: 1,
           name: '频道页6s<',
           action: 'back',
@@ -422,7 +422,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 70],
+          preKeys: [0, 70],
           key: 2,
           name: '频道页6s<<',
           action: 'back',
@@ -437,7 +437,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 110],
+          preKeys: [110],
           key: 3,
           name: '频道页8s<',
           action: 'back',
