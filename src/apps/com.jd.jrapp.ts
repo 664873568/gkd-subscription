@@ -1862,7 +1862,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,15],
+          preKeys: [0, 15],
           key: 2,
           name: '限时奖励已开启-×',
           actionDelay: 1000,
@@ -1871,7 +1871,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1,2, 15],
+          preKeys: [0, 1, 2, 15],
           key: 3,
           name: '做任务赚京豆',
           actionDelay: 1000,
