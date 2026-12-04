@@ -346,7 +346,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [19, 70,130, 200],
+          preKeys: [19, 70, 130, 200],
           key: 3,
           action: 'back',
           actionDelay: 6000,
@@ -376,7 +376,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [1,10, 19, 30, 40, 60, 61, 70, 100, 110, 120, 130, 200],
+      scopeKeys: [1, 10, 19, 30, 40, 60, 61, 70, 100, 110, 120, 130, 200],
       key: 5,
       name: '通用-返回-活动会场页J_babelOptPage',
       forcedTime: 60000,
