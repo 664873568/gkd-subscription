@@ -578,6 +578,26 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 24,
+      name: '看视频-已观看视频*秒，可获得奖励｜退出',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.tencentmusic.ad.tmead.core.activity.TMECoreActivity'],
+      rules: [
+        {
+          key: 1,
+          name: '已观看视频*秒，可获得奖励｜退出',
+          actionDelay: 15000,
+          matches: [
+            '@[text~="已观看视频.*秒，可获得奖励｜退出"][vid="tme_ad_tv_top_tips"] <n LinearLayout <n ViewGroup <n ViewGroup < [id="android:id/content"]',
+            '@[desc="关闭广告"][vid="tme_ad_endcard_skip_button"][clickable=true] <n ViewGroup <n ViewGroup < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
     //功能应用类
     {
       key: 40,
