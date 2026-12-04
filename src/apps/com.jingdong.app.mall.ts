@@ -2508,6 +2508,8 @@ export default defineGkdApp({
             '[id="newJoy"] - @[name*="Image"][clickable=true] <n View <n [id="root"] < View < WebView < *',
           ],
           excludeMatches: [
+            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
             '@[text="close"][clickable=true] <n View < View <n View <n [id="root"] < View < WebView < *',
           ],
         },
