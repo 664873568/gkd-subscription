@@ -166,6 +166,24 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 15,
+      name: '启动应用-拒绝-京东',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      matchTime: 10000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          actionDelay: 3000,
+          matches: [
+            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="京东.*想要打开.*"][vid="event_title"]',
+          ],
+          activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
+        },
+      ],
+    },
     //启动应用-本次允许
     {
       key: 20,
