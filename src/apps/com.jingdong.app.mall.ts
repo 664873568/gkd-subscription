@@ -582,7 +582,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 2, 200],
           key: 2,
-          actionDelay: 30000,
+          actionDelay: 510000,
           matches: [
             '@[desc="关闭"][clickable=true] - [desc="更多"] < LinearLayout <n LinearLayout < LinearLayout <n RelativeLayout <n LinearLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
