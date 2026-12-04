@@ -1904,14 +1904,14 @@ export default defineGkdApp({
           excludeMatches: [
             '@TextView[width=height][clickable=true] <n Dialog <n WebView < * < [vid="webview"]',
             '@TextView[width=height][clickable=true] <n View < AlertDialog <n WebView < * < [vid="webview"]',
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n View < View < WebView < * < [vid="webview"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
           ],
         },
         {
           key: 11,
           name: '任务已完成|任务未完成-×',
           matches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n View < View < WebView < * < [vid="webview"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
           ],
         },
         {
