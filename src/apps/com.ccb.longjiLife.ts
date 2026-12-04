@@ -4,7 +4,7 @@ export default defineGkdApp({
   id: 'com.ccb.longjiLife',
   name: '建行生活',
   groups: [
-    //26.09.16-26.11.22 点亮城市
+    //26.12.02-26.12.31 点亮城市
     {
       key: 0,
       name: '点亮城市-去完成',
@@ -30,7 +30,7 @@ export default defineGkdApp({
           preKeys: [0, 1],
           key: 1,
           matches: [
-            '@ImageButton[clickable=true] - [text="6"] <n View < View <n AlertDialog <n [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
+            '@ImageButton[clickable=true] - [text~="[0-9]{1,2}"] <n View < View <n AlertDialog <n [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
           ],
         },
         {
