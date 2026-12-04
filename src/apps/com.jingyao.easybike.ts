@@ -40,6 +40,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       activityIds: [
         'com.alipay.mobile.nebulacore.ui.H5Activity',
+        'com.hellobike.bundlelibrary.web.WebActivity',
         'com.hellobike.atlas.business.portal.PortalActivity',
       ],
       rules: [
@@ -54,7 +55,7 @@ export default defineGkdApp({
           key: 1,
           name: '立即签到-×',
           matches: [
-            'ViewGroup - @ImageView[clickable=true] - ViewGroup - ImageView < ViewGroup - ImageView < ViewGroup < ViewGroup < LinearLayout[vid="magicBoxSignIn"] < ViewGroup < [id="android:id/content"]',
+            'ViewGroup - @ImageView[width=height][clickable=true] - ViewGroup - ImageView < ViewGroup <n ViewGroup < ViewGroup < LinearLayout[vid="magicBoxSignIn"] < ViewGroup < [id="android:id/content"]',
           ],
           excludeMatches: [
             '[text~="点一下广告最高领.*"][vid="tvSignInClickWithAds"] <n @LinearLayout <n LinearLayout < FrameLayout <n ViewGroup < [id="android:id/content"]',
