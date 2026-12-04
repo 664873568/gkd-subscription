@@ -27,7 +27,7 @@ export default defineGkdApp({
             '@[text="去抽奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
           excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
             '@[text="领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
             'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
@@ -63,7 +63,7 @@ export default defineGkdApp({
             '@[text="领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
           excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
           ],
         },
@@ -74,7 +74,7 @@ export default defineGkdApp({
             '@[text="可领取"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
           excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
             '@[text="领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
@@ -86,7 +86,7 @@ export default defineGkdApp({
             'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
           excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
             '@[text="领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
             '@[text="可领取"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
