@@ -406,6 +406,7 @@ export default defineGkdApp({
           preKeys: [10],
           key: 0,
           name: '立即下载|安装',
+          actionDelay: 2000,
           anyMatches: [
             '@[text~=".*下载.*|安装.*"] < View <n [id="root"] <n WebView < WebView <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text~=".*下载.*|安装.*"] < View < View < View <n [id="root"] <n WebView < WebView <n FrameLayout < FrameLayout < [id="android:id/content"]',
