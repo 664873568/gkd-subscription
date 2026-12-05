@@ -42,7 +42,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
-      actionMaximum: 6,
+      actionMaximum: 2,
       resetMatch: 'activity',
       rules: [
         {
@@ -82,14 +82,6 @@ export default defineGkdApp({
             '@View[clickable=true] - [getChild(0).text="今日推荐"] < View <n ScrollView < View < View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
-        {
-          preKeys: [11],
-          key: 12,
-          actionDelay: 5000,
-          matches: [
-            '[desc="领积分"] < @View[clickable=true] < View <n View < View <n View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
-          ],
-        },
       ],
     },
     {
@@ -106,8 +98,9 @@ export default defineGkdApp({
           preKeys: [1],
           key: 11,
           actionDelay: 1000,
-          matches: [
+          anyMatches: [
             '@View[clickable=true] < View < View <n View < View < View < View < ComposeView < [id="android:id/content"]',
+            '@View[clickable=true] < View < View < View <n View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
         {
@@ -124,14 +117,6 @@ export default defineGkdApp({
           actionDelay: 1000,
           matches: [
             '[desc="发送"] < @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [13],
-          key: 14,
-          actionDelay: 5000,
-          matches: [
-            '[desc="领积分"] < @View[clickable=true] < View <n View < View <n View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
       ],
@@ -185,7 +170,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 9,
+      key: 8,
       name: '你希望我帮你做什么-跳过',
       forcedTime: 60000,
       matchRoot: true,
@@ -199,12 +184,22 @@ export default defineGkdApp({
           ],
           activityIds: ['.MainActivity'],
         },
+      ],
+    },
+    {
+      key: 9,
+      name: '签-领积分',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
         {
-          preKeys: [0],
-          key: 1,
+          actionDelay: 5000,
           matches: [
             '[desc="领积分"] < @View[clickable=true] < View <n View < View <n View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
+          activityIds: ['.MainActivity'],
         },
       ],
     },
