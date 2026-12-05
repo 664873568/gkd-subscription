@@ -25,6 +25,7 @@ export default defineGkdApp({
             '@[text="提现次数用光"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="确认提现"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -37,6 +38,7 @@ export default defineGkdApp({
             '@[text="提现次数用光"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="确认提现"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -47,6 +49,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
       ],
@@ -70,6 +73,7 @@ export default defineGkdApp({
             '@[text="提现次数用光"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="确认提现"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -82,6 +86,7 @@ export default defineGkdApp({
             '@[text="提现次数用光"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="确认提现"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -92,6 +97,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
       ],
@@ -115,6 +121,7 @@ export default defineGkdApp({
             '@[text="提现次数用光"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="确认提现"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -127,6 +134,7 @@ export default defineGkdApp({
             '@[text="提现次数用光"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="确认提现"] -n [text="金币提现"] <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
         {
@@ -137,6 +145,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
           ],
         },
       ],
