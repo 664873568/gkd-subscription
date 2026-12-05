@@ -95,7 +95,7 @@ export default defineGkdApp({
             '[text="去浏览"] - [getChild(2).text~=".*[2-9][0-9]*"] <n @View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -111,7 +111,7 @@ export default defineGkdApp({
             '[text="领任务"] - [getChild(2).text~=".*[2-9][0-9]*"] <n @View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -126,7 +126,7 @@ export default defineGkdApp({
             '[text="领奖励"] <n @View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -155,12 +155,11 @@ export default defineGkdApp({
             '@[text="去浏览"][vid="btnTaskAction"] <n FrameLayout <n RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '立即下载|下载游戏-×',
           actionDelay: 11000,
@@ -170,7 +169,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 2,
           name: '二级广告页-×',
           actionDelay: 11000,
@@ -243,7 +241,7 @@ export default defineGkdApp({
             '@[text="看视频"][clickable=true] -n [text="看视频赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -271,7 +269,7 @@ export default defineGkdApp({
             '[text="去浏览"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -284,11 +282,11 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           anyMatches: [
-            '[text="去完成"] - [getChild(0).text!~="点一点.*|花.*|.*订单|电商.*"] <n @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '[text="去完成"] - [getChild(0).text!~="点一点.*|花.*|.*订单|电商.*"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '[text="去完成"] - [getChild(0).text!~="点一点.*|花.*|.*订单|电商.*"] <n @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -305,7 +303,7 @@ export default defineGkdApp({
             '[text="领任务"] - [getChild(0).text!~="点一点.*|花.*|.*订单|电商.*"] <n @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -353,7 +351,7 @@ export default defineGkdApp({
           name: '花2分钱，得400奖励金',
           actionDelay: 5000,
           matches: [
-            '@TextView[clickable=true] < View < View <n [id="mf-app"] < WebView < WebView < [vid="web_layout"]',
+            '@TextView < View < View <n [id="mf-app"] < WebView < WebView < [vid="web_layout"]',
           ],
           activityIds: ['com.hellobike.bundlelibrary.web.WebActivity'],
         },
@@ -366,7 +364,7 @@ export default defineGkdApp({
             '[text~="去领取|领奖励"] <n View <n @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -546,7 +544,7 @@ export default defineGkdApp({
           name: '点击领',
           actionDelay: 2000,
           matches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
             '[text="今日签到"] <n View < @View[clickable=true] < View < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -576,6 +574,19 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '看视频最高再领10000币',
+          actionDelay: 5000,
+          matches: [
+            '[text="看视频最高再领10000币"] <n @View[clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+          excludeMatches: [
+            'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="点一点.*|花.*|.*订单|电商.*"] <n @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="点一点.*|花.*|.*订单|电商.*"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
       ],
@@ -617,17 +628,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 2,
-          name: '立即下载-×',
-          actionDelay: 11000,
-          matches: [
-            '[text="立即下载"] <n @FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-            'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          key: 3,
           name: '领奖成功，已到账-×',
           anyMatches: [
             '@[vid="ivClose"][clickable=true] <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
@@ -662,7 +663,7 @@ export default defineGkdApp({
             '[text="玩游戏"] - [getChild(0).text!~="点一点.*|花.*|.*订单|电商.*"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            'Image[index=parent.childCount.minus(1)] < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -874,9 +875,31 @@ export default defineGkdApp({
         },
       ],
     },
+    //看视频-com.alipay.mobile.nebulacore.ui.H5Activity
+    //看视频-com.hellobike.homepage.dialog.welfare.flow.RewardProxyActivity
+    {
+      key: 40,
+      name: '看视频-×hellobike',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.alipay.mobile.nebulacore.ui.H5Activity',
+        'com.hellobike.homepage.dialog.welfare.flow.RewardProxyActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          matches: [
+            'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
     //看视频-com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity
     {
-      key: 30,
+      key: 50,
       name: '看视频-关闭',
       forcedTime: 60000,
       matchRoot: true,
@@ -924,29 +947,9 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.hellobike.homepage.dialog.welfare.flow.RewardProxyActivity
-    {
-      key: 40,
-      name: '看视频-×hellobike',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.hellobike.homepage.dialog.welfare.flow.RewardProxyActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          matches: [
-            'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
     //看视频-com.qq.e.ads.PortraitADActivity
     {
-      key: 50,
+      key: 60,
       name: '看视频-微信-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -981,7 +984,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 51,
+      key: 61,
       name: '看视频-微信-阅读小说 可获得奖励',
       forcedTime: 60000,
       matchRoot: true,
@@ -1036,7 +1039,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 52,
+      key: 62,
       name: '看视频-×-qq',
       forcedTime: 60000,
       matchRoot: true,
@@ -1165,6 +1168,13 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '[text="秒后即可获得奖励"] - [text~="[0-9]+"] - [text="浏览页面"] < @LinearLayout <n LinearLayout < RelativeLayout < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 11,
+          name: '半屏广告',
+          matches: [
+            '@ImageView[width=height][index=parent.childCount.minus(1)] < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
