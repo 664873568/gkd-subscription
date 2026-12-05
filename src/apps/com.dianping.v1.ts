@@ -19,6 +19,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '立即签到',
           action: 'clickCenter',
           matches: [
             'FrameLayout[clickable=true] > FrameLayout[clickable=true] + @FrameLayout[clickable=true] >n [text="立即签到"]',
@@ -48,6 +49,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '必得',
           action: 'clickCenter',
           actionDelay: 2000,
           anyMatches: [
@@ -63,9 +65,10 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
-          action: 'clickCenter',
+          name: '浏览完成',
+          action: 'back',
           matches: [
-            '@FrameLayout[clickable=true] > ImageView + ImageView + [text="浏览完成"]',
+            '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
           ],
           activityIds: [
             'com.dianping.base.web.ui.NovaTitansActivity', //随Visa探英伦风情
@@ -76,6 +79,7 @@ export default defineGkdApp({
         },
         {
           key: 2,
+          name: '可领',
           action: 'clickCenter',
           actionDelay: 2000,
           anyMatches: [
@@ -101,6 +105,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去完成',
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
@@ -113,9 +118,10 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
-          action: 'clickCenter',
+          name: '浏览完成',
+          action: 'back',
           matches: [
-            '@FrameLayout[clickable=true] > ImageView + ImageView + [text="浏览完成"]',
+            '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
           ],
           activityIds: [
             'com.dianping.base.web.ui.NovaTitansActivity', //随Visa探英伦风情
@@ -126,6 +132,7 @@ export default defineGkdApp({
         },
         {
           key: 2,
+          name: '立即领',
           action: 'clickCenter',
           matches: [
             '[text="立即领"] <n @FrameLayout[clickable=true] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup <n RecyclerView <n FrameLayout <n FrameLayout < FrameLayout <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
@@ -133,6 +140,7 @@ export default defineGkdApp({
         },
         {
           key: 3,
+          name: '×',
           actionDelay: 5000,
           matches: [
             '@ImageView[width=height][clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
@@ -157,7 +165,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          action: 'clickCenter',
+          action: 'back',
           actionDelay: 5000,
           matches: [
             '[desc="back"] < @FrameLayout[clickable=true] <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
