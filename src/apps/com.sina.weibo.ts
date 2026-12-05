@@ -46,14 +46,14 @@ export default defineGkdApp({
             '[id="android:id/tabcontent"] < @[vid="tabhost_right"] - [vid="tabhost_left"] < [vid="main_tab_view_pager"] < [id="android:id/content"] < LinearLayout < [parent=null]',
           ],
           excludeMatches: [
-            '@[text="任务完成\\n获取更多奖励" || text="浏览微博\\n完成任务"][vid="bt_text"] <n RelativeLayout < RelativeLayout < FrameLayout <n TabHost <n ViewPager < [id="android:id/content"]',
+            '@[text="任务完成\\n获取更多奖励"][vid="bt_text"] <n RelativeLayout < RelativeLayout < FrameLayout <n TabHost <n ViewPager < [id="android:id/content"]',
           ],
         },
         {
           key: 1,
           action: 'back',
           matches: [
-            '@[text="任务完成\\n获取更多奖励" || text="浏览微博\\n完成任务"][vid="bt_text"] <n RelativeLayout < RelativeLayout < FrameLayout <n TabHost <n ViewPager < [id="android:id/content"]',
+            '@[text="任务完成\\n获取更多奖励"][vid="bt_text"] <n RelativeLayout < RelativeLayout < FrameLayout <n TabHost <n ViewPager < [id="android:id/content"]',
           ],
         },
       ],
