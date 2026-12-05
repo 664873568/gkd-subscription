@@ -166,6 +166,7 @@ export default defineGkdApp({
         {
           key: 2,
           actionDelay: 2000,
+          action: 'back',
           matches: [
             '[desc="去首页逛逛"] <n View < [name$="View"] < View - ImageView[desc="￼"] - ImageView[desc="￼"]',
           ],
@@ -173,6 +174,7 @@ export default defineGkdApp({
         {
           key: 3,
           name: '现金抽抽乐',
+          action: 'back',
           actionDelay: 2000,
           matches: [
             '@[desc="关闭"][clickable=true] <n ViewGroup < FrameLayout < FrameLayout < ViewGroup <n * [text="现金抽抽乐"]',
@@ -181,6 +183,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 1, 2, 3, 4],
           key: 4,
+          action: 'back',
           actionDelay: 2000,
           matches: [
             '@[desc="关闭"][clickable=true] <n ViewGroup < FrameLayout < FrameLayout < ViewGroup <n FrameLayout <n FrameLayout < [id="android:id/content"]',
@@ -255,6 +258,7 @@ export default defineGkdApp({
         {
           key: 2,
           name: '签到',
+          actionDelay: 2000,
           matches: [
             '@[text="签到"] < View <n View <n View - [text="获得更多抽奖次数"]',
           ],
