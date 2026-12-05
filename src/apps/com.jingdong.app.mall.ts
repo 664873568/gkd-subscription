@@ -65,7 +65,7 @@ export default defineGkdApp({
     {
       scopeKeys: [
         5, 20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 100, 110, 120, 130,
-        140, 199,200,
+        140, 199, 200,
       ],
       key: 11,
       name: '通用-返回-scopeKeys',
@@ -97,8 +97,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 1, 20, 40, 50, 60, 70, 71, 80, 81, 90, 94, 100, 110, 120, 140, 199,
-            200,
+            0, 1, 20, 40, 50, 60, 70, 71, 80, 81, 90, 94, 100, 110, 120, 140,
+            199, 200,
           ],
           key: 1,
           name: '已完成 点击立即返回',
@@ -440,7 +440,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1,2],
+          preKeys: [1, 2],
           key: 3,
           name: '直接离开',
           matches: [
@@ -2608,9 +2608,7 @@ export default defineGkdApp({
         {
           key: 1,
           name: '恭喜获得水滴-我知道了-××',
-          matches: [
-            '@View[childCount=1] <n [id^="bab_aid"] < WebView < *',
-          ],
+          matches: ['@View[childCount=1] <n [id^="bab_aid"] < WebView < *'],
           excludeMatches: [
             '@[text="关闭"][clickable=true] <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
