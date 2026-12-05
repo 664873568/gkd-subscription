@@ -49,6 +49,7 @@ export default defineGkdApp({
         {
           key: 5,
           matches: [
+            '@[vid="like_icon"][visibleToUser=true] - [desc^="未点赞"] < [vid="like_button"] <n LinearLayout -n [vid="top_shadow"]',
             '@[vid="like_icon"][visibleToUser=true] - [desc^="未点赞"] < [vid="like_button"] <n LinearLayout <n [vid="slide_v2_content_layout"] <n [vid="root"]',
           ],
           excludeMatches: [
