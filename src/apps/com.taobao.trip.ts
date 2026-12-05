@@ -155,6 +155,7 @@ export default defineGkdApp({
           anyMatches: [
             '@ImageView[id$="dp_close_iv"][width=height][clickable=true] < LinearLayout < RelativeLayout < [id="android:id/content"]',
             'View - TextView - @View[clickable=true] - View < RelativeLayout < LinearLayout < RelativeLayout < [id="android:id/content"]',
+            '@ImageView[width=height][clickable=true] - RelativeLayout <n RelativeLayout < RelativeLayout < LinearLayout < RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'com.beizi.ad.v2.activity.BZDpActivity',
@@ -959,7 +960,7 @@ export default defineGkdApp({
     //看视频-com.meishu.sdk.activity.MeishuRewardVideoPlayerActivity
     {
       key: 110,
-      name: '看视频-广告-×meishu',
+      name: '看视频-×-meishu',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -971,8 +972,32 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '点击后浏览*秒可获得奖励哦',
           matches: [
-            'ImageView < @RelativeLayout[clickable=true] < LinearLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+            '[text~="点击浏览.*秒"][id="time-tips"] <n @View < [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '[text="恭喜已获得奖励"][id="app-tips"] <n @View < [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '去浏览*秒免看此广告',
+          matches: [
+            '@[text="我要加速"][id="btn-text"] < [id="main-button"] <n View < View < View <n [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="恭喜提前获得奖励"][id="state-message"] <n View < View < View <n [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 2,
+          name: '×',
+          matches: [
+            'ImageView[width=height][index=parent.childCount.minus(1)] < @RelativeLayout[clickable=true] < LinearLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '[text~="点击浏览.*秒"][id="time-tips"] <n @View < [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
