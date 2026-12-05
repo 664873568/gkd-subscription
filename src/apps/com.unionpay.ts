@@ -5,7 +5,7 @@ export default defineGkdApp({
   name: '云闪付',
   groups: [
     {
-      key: 1,
+      key: 0,
       name: '玩转中心',
       forcedTime: 60000,
       matchRoot: true,
@@ -16,6 +16,7 @@ export default defineGkdApp({
         {
           key: 0,
           name: '天天签到-签到成功|去抽奖',
+          actionDelay: 2000,
           matches: [
             '@[text~="签到成功|去抽奖"][clickable=true] <n View <n View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
@@ -23,20 +24,21 @@ export default defineGkdApp({
         {
           key: 1,
           name: '达标有礼-去抽奖',
+          actionDelay: 1000,
           matches: [
             '@[text="去抽奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
           excludeMatches: [
             '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
-            '@[text="领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-            'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-            '@[text="可领取"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
+            '@[text~="领奖|可领取|去领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',//达标有礼-领奖|本地有礼-可领取|会员有礼-去领奖
+            'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',//本地有礼-领取
           ],
         },
         {
           key: 2,
           name: '天天签到/达标有礼-点击抽奖',
+          actionDelay: 2000,
           matches: [
             '@[text~="剩余 [1-9]次 抽奖机会"][clickable=true] <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
@@ -49,8 +51,8 @@ export default defineGkdApp({
           name: '返回-<',
           actionDelay: 2000,
           matches: [
-            '@[desc="返回"][clickable=true] < [vid="view_title_left"] <n [vid="rootView"] < [id="android:id/content"]',
             '@[text~="剩余 0次 抽奖机会"][clickable=true] <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
+            '@[desc="返回"][clickable=true] < [vid="view_title_left"] <n [vid="rootView"] < [id="android:id/content"]',
           ],
           excludeMatches: [
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
@@ -58,9 +60,11 @@ export default defineGkdApp({
         },
         {
           key: 4,
-          name: '达标有礼-领奖',
-          matches: [
-            '@[text="领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
+          name: '领奖',
+          actionDelay: 2000,
+          anyMatches: [
+            '@[text~="领奖|可领取|去领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',//达标有礼-领奖|本地有礼-可领取|会员有礼-去领奖
+            'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',//本地有礼-领取
           ],
           excludeMatches: [
             '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
@@ -69,32 +73,8 @@ export default defineGkdApp({
         },
         {
           key: 5,
-          name: '本地有礼-可领取',
-          matches: [
-            '@[text="可领取"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-          ],
-          excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-            'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
-            '@[text="领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-          ],
-        },
-        {
-          key: 6,
-          name: '本地有礼-领取',
-          matches: [
-            'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-          ],
-          excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-            'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
-            '@[text="领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-            '@[text="可领取"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
-          ],
-        },
-        {
-          key: 7,
           name: '弹窗-×',
+          actionDelay: 1000,
           matches: [
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
           ],
