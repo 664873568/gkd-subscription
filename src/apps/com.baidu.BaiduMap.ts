@@ -25,7 +25,7 @@ export default defineGkdApp({
           key: 1,
           name: '去逛逛-×',
           matches: [
-            '@TextView[clickable=true] < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -1358,7 +1358,10 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.meishu.sdk.activity.MeishuRewardVideoPlayerActivity'],
+      activityIds: [
+        'com.meishu.sdk.activity.MsRewardVideoPlayerActivity',
+        'com.meishu.sdk.activity.MeishuRewardVideoPlayerActivity',
+      ],
       rules: [
         {
           key: 0,
@@ -1384,17 +1387,14 @@ export default defineGkdApp({
           key: 2,
           name: '×',
           matches: [
-            '[vid="ms_reward_close_button"] < @[vid="ms_reward_close_button_parent"][clickable=true] < LinearLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '[text~="点击浏览.*秒"][id="time-tips"] <n @View < [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+            'ImageView[width=height][index=parent.childCount.minus(1)] < @RelativeLayout[clickable=true] < LinearLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
     },
     //看视频-com.meishu.sdk.activity.SdkInterstitialActivity
     {
-      key: 63,
+      key: 61,
       name: '看视频-×meishu',
       forcedTime: 60000,
       matchRoot: true,
@@ -1775,6 +1775,7 @@ export default defineGkdApp({
         {
           key: 1,
           name: '点击体验 立刻获取奖励',
+          actionDelay: 1000,
           matches: [
             '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < [id="ad_area"] < [id="app"] < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@TextView[index=parent.childCount.minus(1)][clickable=true] <n View <n View <n View <n View < [id="app"] < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
@@ -2042,9 +2043,26 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.ubix.ssp.open.comm.UBiXVideoActivity
+    //看视频-com.smartdigimkt.sdk.basead.ui.ATPortraitActivity
     {
       key: 100,
+      name: '看视频-跳过*s-smartdigimkt',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@ImageView[vid="sdm_myoffer_btn_close_id"][clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.smartdigimkt.sdk.basead.ui.ATPortraitActivity'],
+        },
+      ],
+    },
+    //看视频-com.ubix.ssp.open.comm.UBiXVideoActivity
+    {
+      key: 110,
       name: '看视频-×-点击广告并停留*秒*获取奖励',
       forcedTime: 60000,
       matchRoot: true,
@@ -2059,8 +2077,9 @@ export default defineGkdApp({
           key: 0,
           name: '*拿奖励',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
             '[text~=".*广告"] - @TextView[clickable=true] -n [text~="点击广告并停留.*秒.*获取奖励"] - [text~=".*奖励"] < RelativeLayout < LinearLayout < [id="android:id/content"]',
+            '[text~=".*广告"] - @TextView[clickable=true] -n [text~="点击广告并停留.*秒.*获取奖励"] - [text~=".*奖励"] < RelativeLayout < RelativeLayout <n RelativeLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -2072,9 +2091,9 @@ export default defineGkdApp({
         },
         {
           key: 2,
-          name: '恭喜获得奖励-关闭广告|继续看广告',
+          name: '恭喜获得奖励-关闭|继续看广告',
           matches: [
-            '@[text~="关闭广告|继续看广告"] -n [text="恭喜获得奖励"] < RelativeLayout < LinearLayout < [id="android:id/content"]',
+            '@[text~=".*广告"] -n [text="恭喜获得奖励"] < RelativeLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -2091,7 +2110,7 @@ export default defineGkdApp({
     },
     //看视频-com.windmill.sdk.widget.InterstitialView_401200*
     {
-      key: 110,
+      key: 120,
       name: '看视频-跳过*s-关闭',
       forcedTime: 60000,
       matchRoot: true,
