@@ -1349,34 +1349,47 @@ export default defineGkdApp({
     //看视频-com.ubix.ssp.open.comm.UBiXVideoActivity
     {
       key: 150,
-      name: '看视频-点击广告并跳转获取奖励',
+      name: '看视频-×-点击广告并停留*秒*获取奖励',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.ubix.ssp.open.comm.UBiXVideoActivity'],
+      activityIds: [
+        'com.ubix.ssp.open.comm.UBiXVideoActivity',
+        'com.ubix.ssp.open.comm.UBiXWebViewActivity',
+      ],
       rules: [
         {
           key: 0,
-          matches: [
-            '@[text="立即下载"][clickable=true] <<n * -n [text="点击广告并跳转获取奖励"]',
+          name: '*拿奖励',
+          actionDelay: 2000,
+          anyMatches: [
+            '[text~=".*广告"] - @TextView[clickable=true] -n [text~="点击广告并停留.*秒.*获取奖励"] - [text~=".*奖励"] < RelativeLayout < LinearLayout < [id="android:id/content"]',
+            '[text~=".*广告"] - @TextView[clickable=true] -n [text~="点击广告并停留.*秒.*获取奖励"] - [text~=".*奖励"] < RelativeLayout < RelativeLayout <n RelativeLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 1,
+          name: '二级广告页< ×',
           matches: [
-            '@[text$="广告"] -n [text="恭喜获得奖励"] < RelativeLayout < LinearLayout < [id="android:id/content"]',
+            'TextView - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 2,
-          matches: ['@ImageView[clickable=true] - [text="恭喜获得奖励"]'],
+          name: '恭喜获得奖励-关闭|继续看广告',
+          matches: [
+            '@[text~=".*广告"] -n [text="恭喜获得奖励"] < RelativeLayout < LinearLayout < [id="android:id/content"]',
+          ],
         },
         {
           key: 3,
-          action: 'none',
+          name: '恭喜获得奖励-×',
           matches: [
-            '@ImageView[clickable=true] - [text$="秒后获取奖励"] < RelativeLayout < LinearLayout < [id="android:id/content"]',
+            '@ImageView[clickable=true] - [text="恭喜获得奖励"] <n RelativeLayout < LinearLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~="点击广告并停留.*秒.*获取奖励"] <n RelativeLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
       ],
