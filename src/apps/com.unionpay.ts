@@ -31,8 +31,8 @@ export default defineGkdApp({
           excludeMatches: [
             '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
-            '@[text~="领奖|可领取|去领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',//达标有礼-领奖|本地有礼-可领取|会员有礼-去领奖
-            'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',//本地有礼-领取
+            '@[text~="领奖|可领取|去领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]', //达标有礼-领奖|本地有礼-可领取|会员有礼-去领奖
+            'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]', //本地有礼-领取
           ],
         },
         {
@@ -63,8 +63,8 @@ export default defineGkdApp({
           name: '领奖',
           actionDelay: 2000,
           anyMatches: [
-            '@[text~="领奖|可领取|去领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',//达标有礼-领奖|本地有礼-可领取|会员有礼-去领奖
-            'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',//本地有礼-领取
+            '@[text~="领奖|可领取|去领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]', //达标有礼-领奖|本地有礼-可领取|会员有礼-去领奖
+            'Image[index=parent.childCount.minus(1)] < @View < View <n View <n View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]', //本地有礼-领取
           ],
           excludeMatches: [
             '@TextView[width=height][index=parent.childCount.minus(1)] <n View - Image < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
