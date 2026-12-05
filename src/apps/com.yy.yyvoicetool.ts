@@ -123,7 +123,6 @@ export default defineGkdApp({
         {
           key: 14,
           name: '领奖励',
-          actionDelay: 1000,
           matches: [
             '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -137,7 +136,6 @@ export default defineGkdApp({
         {
           key: 15,
           name: '恭喜获得-×',
-          actionDelay: 1000,
           matches: [
             '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -173,7 +171,7 @@ export default defineGkdApp({
           preKeys: [0],
           key: 1,
           name: '收藏',
-          actionDelay: 1000,
+          actionDelay: 2000,
           matches: [
             '[text="收藏"] < @View[clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -219,7 +217,6 @@ export default defineGkdApp({
           preKeys: [10],
           key: 1,
           name: '提示-确定跳转至新频道-确定',
-          actionDelay: 1000,
           matches: [
             '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -317,7 +314,7 @@ export default defineGkdApp({
           preKeys: [0],
           key: 1,
           name: '应用详情-取消×',
-          actionDelay: 1000,
+          actionDelay: 2000,
           matches: [
             '@[text="取消"][vid="noah_adn_dialog_download_cancel"][clickable=true] -n [text="应用详情"][vid="adn_dialog_download_title"] < RelativeLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -327,7 +324,7 @@ export default defineGkdApp({
           key: 2,
           name: '二级广告页-< ×',
           action: 'back',
-          actionDelay: 1000,
+          actionDelay: 2000,
           matches: [
             '@[vid="noah_close_icon"][clickable=true] - [vid="noah_titleView"] - [vid="noah_back_icon"] < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -335,7 +332,6 @@ export default defineGkdApp({
         {
           key: 3,
           name: '领奖励',
-          actionDelay: 1000,
           matches: [
             '@[text="领奖励"] <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < ViewFactoryHolder <n View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -370,7 +366,6 @@ export default defineGkdApp({
         {
           key: 1,
           name: '领金币',
-          actionDelay: 1000,
           matches: [
             '@[text="领金币"][clickable=true] <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
@@ -383,7 +378,6 @@ export default defineGkdApp({
           preKeys: [1],
           key: 2,
           name: '恭喜获得-×',
-          actionDelay: 1000,
           matches: [
             '@TextView[width=height][clickable=true] < View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
