@@ -470,51 +470,6 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity
-    {
-      key: 40,
-      name: '看视频-下滑-<',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.byazt.dg.Stub_Standard_Portrait_Activity',
-        'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
-      ],
-      rules: [
-        {
-          key: 1,
-          swipeArg: {
-            start: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.75',
-            },
-            end: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.25',
-            },
-            duration: 1000,
-          },
-          actionCd: 3000,
-          matches: [
-            '[text~=".*:.*"] <n View - @View <n [id="app"] < [id="root"] + [text="需要下滑浏览更多才能领取奖励哦"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '@[text="我知道了"] <n View < View <n [id="app"] < [id="root"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          key: 2,
-          matches: [
-            'View - @[text="svg%3e"] < View <n View < [id="app"] < [id="root"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '[text~=".*:.*"] <n View - @View <n [id="app"] < [id="root"] < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
     {
       key: 21,
       name: '看视频-下滑-已发放-*秒',
@@ -1142,12 +1097,45 @@ export default defineGkdApp({
           matches: [
             '@[text="去完成"] <n View <n View -n [text="每日打卡领好礼"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
           ],
+          excludeMatches: [
+            '@ImageButton[text="low-version-close"][clickable=true] < View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 204,
+      name: '每日打卡领好礼-去补卡',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          name: '去补卡',
+          actionDelay: 1000,
+          matches: [
+            '@[text="去补卡"] -n [text="每日打卡领好礼"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 204,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] -n ImageButton[text="low-version-close"] < View < View <n WebView < * < [vid="content_webview"]',
+          ],
         },
       ],
     },
     //成长值任务
     {
-      key: 204,
+      key: 205,
       name: '成长值任务-会员频道',
       forcedTime: 60000,
       matchRoot: true,
@@ -1176,7 +1164,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 205,
+      key: 206,
       name: '成长值任务-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -1188,7 +1176,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 205,
+          key: 206,
           name: '去完成',
           actionDelay: 2000,
           matches: [
@@ -1201,7 +1189,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [205],
+          preKeys: [206],
           key: 11,
           name: '领取奖励/任务已完成 点击去领奖',
           anyMatches: [
@@ -1252,8 +1240,8 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [205],
-      key: 206,
+      scopeKeys: [206],
+      key: 207,
       name: '成长值任务-去完成-每日答题',
       forcedTime: 60000,
       matchRoot: true,
@@ -1265,7 +1253,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [205],
+          preKeys: [206],
           key: 0,
           matches: [
             '@[text="是"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
@@ -1282,7 +1270,7 @@ export default defineGkdApp({
     },
     //会员福利日
     {
-      key: 207,
+      key: 208,
       name: '会员福利日-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -1328,22 +1316,6 @@ export default defineGkdApp({
           matches: [
             '@View[clickable=true] - View > ImageButton[clickable=true]',
           ],
-        },
-      ],
-    },
-    {
-      key: 208,
-      name: '已安装完成，是否立即打开-取消',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: [
-            '@[text="取消"][clickable=true] < LinearLayout < ScrollView -n * [id="android:id/message"]',
-          ],
-          activityIds: ['null'],
         },
       ],
     },
