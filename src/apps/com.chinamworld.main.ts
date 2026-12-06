@@ -57,13 +57,14 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][desc="关闭 按钮"][width=height] < View < View < View <n View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
           key: 3,
           name: '恭喜获得连签奖励-立即使用-×',
           matches: [
-            '@[desc="关闭 按钮"][clickable=true] < View < View < View <n View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][desc="关闭 按钮"][width=height] < View < View < View <n View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
       ],
