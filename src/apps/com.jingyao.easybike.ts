@@ -352,6 +352,7 @@ export default defineGkdApp({
           actionDelay: 5000,
           matches: [
             '@TextView < View < View <n [id="mf-app"] < WebView < WebView < [vid="web_layout"]',
+            '[vid="top_center_llt"] - @[vid="left_img"][clickable=true] < [vid="main_rlt"] < [vid="top_bar"] < [vid="rl_bar"]',
           ],
           activityIds: ['com.hellobike.bundlelibrary.web.WebActivity'],
         },
@@ -660,7 +661,7 @@ export default defineGkdApp({
           name: '玩游戏',
           actionDelay: 2000,
           matches: [
-            '[text="玩游戏"] - [getChild(0).text!~="点一点.*|花.*|.*订单|电商.*"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '[text="玩游戏"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
             'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < [id="app"] <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
@@ -878,7 +879,7 @@ export default defineGkdApp({
     //看视频-com.alipay.mobile.nebulacore.ui.H5Activity
     //看视频-com.hellobike.homepage.dialog.welfare.flow.RewardProxyActivity
     {
-      key: 40,
+      key: 30,
       name: '看视频-×hellobike',
       forcedTime: 60000,
       matchRoot: true,
@@ -897,15 +898,19 @@ export default defineGkdApp({
         },
       ],
     },
+    //看视频-com.beizi.ad.v2.activity.BeiZiLandingPageActivity
     //看视频-com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity
     {
-      key: 50,
+      key: 40,
       name: '看视频-关闭',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity'],
+      activityIds: [
+        'com.beizi.ad.v2.activity.BeiZiLandingPageActivity',
+        'com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity',
+      ],
       rules: [
         {
           key: 0,
@@ -918,6 +923,14 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '二级广告页-<',
+          actionDelay: 6000,
+          matches: [
+            '@ImageView[vid="lp_close_iv"][width=height][clickable=true] < LinearLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 2,
           name: '残忍离开',
           actionDelay: 5000,
           matches: [
@@ -925,7 +938,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 2,
+          key: 3,
           name: '关闭广告',
           actionDelay: 2000,
           matches: [
@@ -933,7 +946,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 3,
+          key: 4,
           name: '关闭',
           actionDelay: 2000,
           anyMatches: [
@@ -949,7 +962,7 @@ export default defineGkdApp({
     },
     //看视频-com.qq.e.ads.PortraitADActivity
     {
-      key: 60,
+      key: 50,
       name: '看视频-微信-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -984,7 +997,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 61,
+      key: 51,
       name: '看视频-微信-阅读小说 可获得奖励',
       forcedTime: 60000,
       matchRoot: true,
@@ -1039,7 +1052,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 62,
+      key: 52,
       name: '看视频-×-qq',
       forcedTime: 60000,
       matchRoot: true,
@@ -1181,7 +1194,7 @@ export default defineGkdApp({
     },
     //看视频-com.windmill.sdk.widget.InterstitialView_401200*
     {
-      key: 100,
+      key: 60,
       name: '看视频-广告-关闭',
       forcedTime: 60000,
       matchRoot: true,
