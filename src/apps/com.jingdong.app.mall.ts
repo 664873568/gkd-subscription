@@ -232,7 +232,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 30,40, 50, 60, 70, 71, 80, 81, 90, 100, 110, 120, 140, 160, 199, 200,
+        20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 100, 110, 120, 140, 160, 199,
+        200,
       ],
       key: 13,
       name: '通用-返回-商品页',
@@ -406,7 +407,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1, 30, 50, 60, 80, 90, 120],
+          preKeys: [0, 1, 30, 50, 60, 80, 90, 120],
           key: 1,
           name: '频道页6s<',
           action: 'back',
@@ -453,7 +454,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 2,3],
+          preKeys: [1, 2, 3],
           key: 4,
           name: '直接离开',
           matches: [
