@@ -2629,20 +2629,6 @@ export default defineGkdApp({
             '@Button[width=height][clickable=true] <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
-        {
-          key: 1,
-          name: '恭喜获得水滴-我知道了-×加载',
-          position: {
-            left: 'width * 0.5',
-            top: 'height * 0.606',
-          },
-          matches: [
-            '@View[childCount<3] -n [id="babelFeedsTab"] <n [id^="bab_aid"] < WebView < *',
-          ],
-          excludeMatches: [
-            '@Button[width=height][clickable=true] <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
-          ],
-        },
       ],
     },
     //京东笔笔返
