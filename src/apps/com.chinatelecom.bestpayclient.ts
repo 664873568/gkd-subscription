@@ -531,8 +531,13 @@ export default defineGkdApp({
             'TextView < View < @View < View - TextView < View <n View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
             'TextView < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
             'TextView - Image < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]', //订购屏安宝-立即查看
+            '@[vid="iv_dialog_close_one"][clickable=true] <n LinearLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
+          activityIds: [
+            'null',
+            '.ui.MainActivity',
+            'com.mpaas.mriver.integration.MriverActivityBase$Main',
+          ],
         },
       ],
     },
