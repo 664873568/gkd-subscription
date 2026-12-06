@@ -147,7 +147,7 @@ export default defineGkdApp({
             left: 'width * 0.868',
             top: 'height * 0.131',
           },
-          actionDelay: 5000,
+          actionDelay: 2000,
           matches: [
             'View[childCount=1] - [id="page"] - [id="page-hd"] < View < [text="搜有红包 - 百度"]',
           ],
