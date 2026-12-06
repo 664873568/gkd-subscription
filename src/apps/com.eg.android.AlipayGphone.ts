@@ -5,7 +5,7 @@ export default defineGkdApp({
   name: '支付宝',
   groups: [
     {
-      scopeKeys: [10,18, 20, 30, 40, 50, 52, 61, 70, 100],
+      scopeKeys: [10, 18, 20, 30, 40, 50, 52, 61, 70, 100],
       key: 1,
       name: '通用-返回-scopeKeys',
       forcedTime: 60000,
