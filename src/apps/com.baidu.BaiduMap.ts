@@ -2046,24 +2046,37 @@ export default defineGkdApp({
     //看视频-com.smartdigimkt.sdk.basead.ui.ATPortraitActivity
     {
       key: 100,
-      name: '看视频-跳过*s-smartdigimkt',
+      name: '看视频-×-smartdigimkt',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
+      activityIds: ['com.smartdigimkt.sdk.basead.ui.ATPortraitActivity'],
       rules: [
         {
+          key: 0,
+          name: '剩余*s-免看本次广告-×',
           matches: [
-            '@ImageView[vid="sdm_myoffer_btn_close_id"][clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="免看本次广告"][vid="sdm_myoffer_inctask_cta"][clickable=true] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+            '@[vid="sdm_myoffer_inctask_close_view"][clickable=true] < RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.smartdigimkt.sdk.basead.ui.ATPortraitActivity'],
+        },
+        {
+          key: 1,
+          name: '×',
+          matches: [
+            '@ImageView[vid="sdm_myoffer_btn_close_id"][clickable=true] <n LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~="剩余.*s"][vid="sdm_myoffer_tv_reward_tips_id"] <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
         },
       ],
     },
     //看视频-com.ubix.ssp.open.comm.UBiXVideoActivity
     {
       key: 110,
-      name: '看视频-×-点击广告并停留*秒*获取奖励',
+      name: '看视频-×-ssp',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -2085,6 +2098,7 @@ export default defineGkdApp({
         {
           key: 1,
           name: '二级广告页< ×',
+          actionDelay: 5000,
           matches: [
             'TextView - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
