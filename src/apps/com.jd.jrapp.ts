@@ -406,8 +406,8 @@ export default defineGkdApp({
           key: 0,
           name: '猪猪长到*年期啦-立即领取',
           anyMatches: [
-            '@[text="立即领取"][clickable=true] <n View <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
-            '@[text="立即领取"][clickable=true] <n View <n View <n View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[text="立即领取"][clickable=true] <n View -n [text~="猪猪长到.*年期啦"] < View <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[text="立即领取"][clickable=true] <n View -n [text~="猪猪长到.*年期啦"] < View <n View < View <n View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -1837,7 +1837,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 15],
+          preKeys: [15],
           key: 2,
           name: '限时奖励已开启-×',
           actionDelay: 1000,
