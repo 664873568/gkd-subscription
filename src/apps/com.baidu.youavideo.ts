@@ -344,7 +344,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [6,7],
+          preKeys: [6, 7],
           key: 8,
           actionDelay: 2000,
           matches: [
@@ -437,7 +437,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [4,5],
+          preKeys: [4, 5],
           key: 6,
           actionDelay: 2000,
           matches: [
