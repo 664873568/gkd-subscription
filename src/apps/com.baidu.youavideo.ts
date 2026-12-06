@@ -334,8 +334,18 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [6],
+          preKeys: [5],
           key: 7,
+          matches: [
+            '@[vid="iv_loading_close"][clickable=true] <n ViewGroup < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: [
+            '.selectmedia.ui.view.BeatMatchingVideoSelectMediaActivity',
+          ],
+        },
+        {
+          preKeys: [6,7],
+          key: 8,
           actionDelay: 2000,
           matches: [
             '@[vid="title_bar_right_img"][clickable=true] <n ViewGroup <  LinearLayout < LinearLayout < FrameLayout < FrameLayout < ViewGroup < [id="android:id/content"]',
@@ -343,8 +353,8 @@ export default defineGkdApp({
           activityIds: ['.imageedit.ui.view.activity.ImageEditShareActivity'],
         },
         {
-          preKeys: [7],
-          key: 8,
+          preKeys: [8],
+          key: 9,
           matches: [
             '@[vid="title_bar_left_img"][clickable=true] < ViewGroup < LinearLayout < LinearLayout < FrameLayout < FrameLayout < ViewGroup < [id="android:id/content"]',
           ],
@@ -353,8 +363,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [7, 8],
-          key: 9,
+          preKeys: [8, 9],
+          key: 10,
           matches: [
             '@[vid="detail_back"][clickable=true] < ViewGroup < [id="android:id/content"]',
           ],
@@ -417,8 +427,18 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [4],
+          preKeys: [3],
           key: 5,
+          matches: [
+            '@[vid="iv_loading_close"][clickable=true] <n ViewGroup < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: [
+            '.selectmedia.ui.view.BeatMatchingVideoSelectMediaActivity',
+          ],
+        },
+        {
+          preKeys: [4,5],
+          key: 6,
           actionDelay: 2000,
           matches: [
             '@[vid="title_bar_right_img"][clickable=true] <n ViewGroup <  LinearLayout < LinearLayout < FrameLayout < FrameLayout < ViewGroup < [id="android:id/content"]',
@@ -426,8 +446,8 @@ export default defineGkdApp({
           activityIds: ['.imageedit.ui.view.activity.ImageEditShareActivity'],
         },
         {
-          preKeys: [5],
-          key: 6,
+          preKeys: [6],
+          key: 7,
           matches: [
             '@[vid="title_bar_left_img"][clickable=true] < ViewGroup < LinearLayout < LinearLayout < FrameLayout < FrameLayout < ViewGroup < [id="android:id/content"]',
           ],
