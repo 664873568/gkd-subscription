@@ -289,7 +289,7 @@ export default defineGkdApp({
         {
           key: 2,
           matches: [
-            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*奖励"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
             '[text~="立即领取|再试一次"] < @View[clickable=true] - [text~=".*[0-9]{3,} 金币.*"] <n View < View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
@@ -345,7 +345,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '[text~="免费抽奖|抽奖中"] < View < @View[clickable=true] <n View <n [id="J-lucky-draw"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*奖励"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
             '[text="恭喜翻出"] +n @[getChild(0).text~="继续翻十位领取|继续翻百位|立即收下"][clickable=true] + TextView',
             '@TextView[clickable=true] - View > [id="lottieDom"] > View > [text="恭喜获得收益翻倍卡"] + [text="明天再来可翻倍今日收益"] +n View > [text="明日来翻倍"]',
             '@View[clickable=true] > [text~="立即翻倍|立即收下"]',
@@ -395,11 +395,11 @@ export default defineGkdApp({
           name: '翻',
           actionDelay: 2000,
           matches: [
-            '[text^="0"] - TextView < View < @View <n ListView <n [id="J-flip-card-v2"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '[text!~=".*已放弃"] - TextView < View < @View <n ListView <n [id="J-flip-card-v2"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
             '[text~="免费抽奖|抽奖中"] < View < @View[clickable=true] <n View <n [id="J-lucky-draw"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*奖励"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
             '@TextView[index=parent.childCount.minus(1)][clickable=true] <n View <n View - AlertDialog <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
@@ -724,8 +724,8 @@ export default defineGkdApp({
             '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去低碳星球做任务|玩游戏送金币|到饭点领饭补|睡觉赚金币"] < @View < [id~="J-task-item.*"] <n [id~="J-task-list.*"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '[text^="0"] - TextView < View < @View <n ListView <n [id="J-flip-card-v2"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*奖励"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '[text!~=".*已放弃"] - TextView < View < @View <n ListView <n [id="J-flip-card-v2"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)][clickable=true] - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
             '@TextView[index=parent.childCount.minus(1)][clickable=true] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
             '@TextView[index=parent.childCount.minus(1)][clickable=true] <n View <n View - AlertDialog <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -835,7 +835,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '[text^="0"] - TextView < View < @View <n ListView <n [id="J-flip-card-v2"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*奖励"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
             '@TextView[index=parent.childCount.minus(1)][clickable=true] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
             '@TextView[index=parent.childCount.minus(1)][clickable=true] <n View <n View - AlertDialog <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
