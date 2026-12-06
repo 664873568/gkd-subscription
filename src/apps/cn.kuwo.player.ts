@@ -163,7 +163,7 @@ export default defineGkdApp({
           key: 0,
           actionMaximum: 1,
           matches: [
-            '[text="去领取"] <n @[id="surpriseAdNew_surprise"] - [text="惊喜任务"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
+            '@[text~="领取|听小说|去收藏"] <n [id="dailyTask"] <n View <n View <n View < [id="root"] < View < WebView < WebView < [vid="pull_to_fresh"]',
             '[text="赚钱"][vid="tab_title"] <n ViewGroup < @[desc="赚钱"][clickable=true] <n LinearLayout < FrameLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
@@ -437,9 +437,9 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [13, 16],
+      scopeKeys: [13,16],
       key: 21,
-      name: '看视频-点击后，看15秒可获得奖励',
+      name: '看视频-点击后，看*秒可获得奖励',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -447,7 +447,7 @@ export default defineGkdApp({
       activityIds: ['com.tencentmusic.ad.tmead.core.activity.TMECoreActivity'],
       rules: [
         {
-          preKeys: [13, 16],
+          preKeys: [13,16],
           key: 0,
           name: '查看详情',
           matches: [
@@ -455,9 +455,9 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [13, 16],
+          preKeys: [13,16],
           key: 1,
-          name: '点击后，看15秒可获得奖励',
+          name: '点击后，看*秒可获得奖励',
           actionDelay: 1000,
           matches: [
             'View < @ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
@@ -467,7 +467,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [13, 16],
+          preKeys: [13,16],
           key: 2,
           name: '去微信看看',
           actionDelay: 1000,
@@ -484,7 +484,7 @@ export default defineGkdApp({
           name: '点击*浏览',
           actionDelay: 1000,
           matches: [
-            'View < @ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
+            'ViewGroup[index=parent.childCount.minus(1)] - @ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
           ],
         },
         {
@@ -498,9 +498,9 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [21],
+      scopeKeys: [13,16],
       key: 22,
-      name: '看视频-点击广告浏览15秒可获得奖励',
+      name: '看视频-点击广告*秒可获得奖励',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -512,46 +512,48 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0, 1, 2, 3],
-          key: 11,
-          name: '点击商品打开京东再得100金币',
-          actionDelay: 1000,
-          anyMatches: [
-            'TextView - Image < View < View < @View[clickable=true] < View < View < View <n [id="feature-wrapper"] < View <n View < [id="app"] < WebView < WebView - LinearLayout > [text="点击商品打开京东再得100金币"]',
-            'TextView - Image < View < View < @View[clickable=true] < View < View < View <n [id="feature-wrapper"] < View <n View < [id="app"] < View < WebView < WebView - LinearLayout > [text="点击商品打开京东再得100金币"]',
+          preKeys: [13,16],
+          key: 0,
+          name: '点击后浏览*秒可获得奖励哦-点击浏览*秒',
+          matches: [
+            'View < @ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
+          ],
+          excludeMatches: [
+            'ViewGroup[index=parent.childCount.minus(1)] - @ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
           ],
         },
         {
-          key: 12,
+          key: 1,
+          name: '点击商品打开京东再得*金币',
+          anyMatches: [
+            '@View[clickable=true] < View <n View < View <n View < [id="app"] < WebView < WebView <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@View[clickable=true] < View <n View < View <n View < [id="app"] < View < WebView < WebView <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~="恭喜已获得.*金币"] <n LinearLayout < LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 2,
           name: '立即打开/打开京东APP',
-          actionDelay: 1000,
           anyMatches: [
             '@[text="立即打开"][clickable=true] <n View < View < View < View < View < View < View < WebView < WebView <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             '[text="打开京东APP"] <n View < @[id="imk2FixedBottomBtn"][clickable=true] <n View <n View < WebView < WebView <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@[text="恭喜已获得100金币"] <n LinearLayout < LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text~="恭喜已获得.*金币"] <n LinearLayout < LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 13,
+          key: 3,
           name: '返回-< ×',
           actionDelay: 6000,
           matches: [
-            '@[text="恭喜已获得100金币"] <n LinearLayout < LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text~="恭喜已获得.*金币"] <n LinearLayout < LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             'ImageView - View - TextView - @ImageView[clickable=true] - View < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@[text="点击商品打开京东再得100金币"] <n LinearLayout < LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [0, 1, 2, 3],
-          key: 14,
-          name: '返回-< ××',
-          actionDelay: 15000,
-          matches: [
-            'ImageView - View - TextView - @ImageView[clickable=true] - View < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text~="点击商品打开京东再得.*金币"] <n LinearLayout < LinearLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
