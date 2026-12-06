@@ -557,7 +557,7 @@ export default defineGkdApp({
         {
           key: 51,
           name: '次日礼包-恭喜获得*芝麻粒',
-          anyMatches: 
+          anyMatches: [
             'TextView <n @View -n TextView[width=height] < View - [text="次日礼包"] < View < View <n View < Dialog < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             'TextView <n @View -n TextView[width=height] < View - [text="次日礼包"] < View < View <n View < Dialog < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
