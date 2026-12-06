@@ -26,6 +26,7 @@ export default defineGkdApp({
           preKeys: [0, 1],
           key: 1,
           action: 'back',
+          macheTime: 1000,
           matches: ['[id="android:id/content"]'],
           activityIds: ['com.miui.applicationlock.AppLockActivity'],
         },
