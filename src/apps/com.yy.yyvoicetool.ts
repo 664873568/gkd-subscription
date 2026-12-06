@@ -478,7 +478,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '看视频-点击跳转后停留*秒|跳转并领取优惠券立即获奖',
+          name: '看视频-.*跳转.*立即获奖',
           matches: [
             '[vid="noah_reward_click_tips_v2_countdown"] < @[vid="noah_reward_click_tips_v2_container"][clickable=true]',
           ],
@@ -490,7 +490,7 @@ export default defineGkdApp({
         {
           key: 2,
           name: '立即点击领取|领奖|继续体验',
-          matches: [
+          anyMatches: [
             '[vid="noah_reward_tips_v3_cta_button"] < @FrameLayout[clickable=true] <n LinearLayout <n FrameLayout <n FrameLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[vid="noah_dialog_rewardvideo_v3_btn_continue"][clickable=true] <n LinearLayout <n FrameLayout < LinearLayout < RelativeLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -526,8 +526,8 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text~="奖励将于.*秒后发放"][vid="noah_hc_countdown_view"] < LinearLayout < FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
-            '@[text~="点击或下载后体验.*秒立即领奖"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
-            '@[text~="点击跳转后停留.*秒立即获奖"][vid="noah_reward_tips_v3_subtitle"] < LinearLayout <n FrameLayout <n FrameLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text~="点击或下载后体验.*秒立即领奖"][vid="noah_reward_tips_v3_subtitle"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text~=".*跳转.*立即获奖"][vid="noah_reward_tips_v3_subtitle"] < LinearLayout <n FrameLayout <n FrameLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
