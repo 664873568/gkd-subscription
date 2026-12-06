@@ -12,7 +12,10 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
-      activityIds: ['.operate.ui.view.activity.OperatePointWithdrawActivity'],
+      activityIds: [
+        '.operate.ui.view.activity.OperatePointWithdrawActivity',
+        '.operate.ui.view.activity.OperateWithdrawProgressActivity',
+      ],
       rules: [
         {
           key: 0,
