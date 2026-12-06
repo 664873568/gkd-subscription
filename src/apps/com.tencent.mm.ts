@@ -100,6 +100,7 @@ export default defineGkdApp({
           key: 1,
           name: '签到',
           actionDelay: 2000,
+          actionMaximum: 1,
           matches: [
             '@Image[index=parent.childCount.minus(1)] - View < View < View - [text~=".*套餐"]',
           ],
