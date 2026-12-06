@@ -177,7 +177,7 @@ export default defineGkdApp({
           action: 'back',
           actionDelay: 2000,
           matches: [
-            '@[desc="关闭"][clickable=true] <n ViewGroup < FrameLayout < FrameLayout < ViewGroup <n * [text="现金抽抽乐"]',
+            '@[desc="返回"][clickable=true] < LinearLayout + [text="现金抽抽乐"]',
           ],
         },
         {
@@ -194,7 +194,7 @@ export default defineGkdApp({
           key: 5,
           action: 'back',
           matches: [
-            '[text="微信"][vid="icon_tv"] <n LinearLayout < RelativeLayout < LinearLayout < RelativeLayout <n FrameLayout < FrameLayout < @[id="android:id/content"]',
+            '@[text="微信"][vid="icon_tv"] <n LinearLayout < RelativeLayout < LinearLayout < RelativeLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: ['.ui.LauncherUI'],
         },
