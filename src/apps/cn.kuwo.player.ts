@@ -437,7 +437,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [13,16],
+      scopeKeys: [13, 16],
       key: 21,
       name: '看视频-点击后，看*秒可获得奖励',
       forcedTime: 60000,
@@ -447,7 +447,7 @@ export default defineGkdApp({
       activityIds: ['com.tencentmusic.ad.tmead.core.activity.TMECoreActivity'],
       rules: [
         {
-          preKeys: [13,16],
+          preKeys: [13, 16],
           key: 0,
           name: '查看详情',
           matches: [
@@ -455,7 +455,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [13,16],
+          preKeys: [13, 16],
           key: 1,
           name: '点击后，看*秒可获得奖励',
           actionDelay: 1000,
@@ -467,7 +467,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [13,16],
+          preKeys: [13, 16],
           key: 2,
           name: '去微信看看',
           actionDelay: 1000,
@@ -498,7 +498,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [13,16],
+      scopeKeys: [13, 16],
       key: 22,
       name: '看视频-点击广告*秒可获得奖励',
       forcedTime: 60000,
@@ -512,7 +512,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [13,16],
+          preKeys: [13, 16],
           key: 0,
           name: '点击后浏览*秒可获得奖励哦-点击浏览*秒',
           matches: [
