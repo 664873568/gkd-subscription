@@ -8,6 +8,7 @@ export default defineGkdApp({
     {
       key: 50,
       name: '首页广告-跳过',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       matchTime: 10000,
@@ -15,7 +16,24 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text~="[0-9]s跳过"][vid="btn_skip"][clickable=true] - [vid="iv_launch_ad"]',
+            '@[text$="跳过"][vid="btn_skip"][clickable=true] - [vid="iv_launch_ad"]',
+          ],
+          activityIds: ['.modules.main.SlidingTabActivity'],
+        },
+      ],
+    },
+    {
+      key: 51,
+      name: '弹窗广告-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      matchTime: 10000,
+      resetMatch: 'app',
+      rules: [
+        {
+          matches: [
+            '@ImageView[vid="popup_close_imgid"][clickable=true] <<n RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['.modules.main.SlidingTabActivity'],
         },
