@@ -42,7 +42,7 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
-      actionMaximum: 2,
+      actionMaximum: 4,
       resetMatch: 'activity',
       rules: [
         {
