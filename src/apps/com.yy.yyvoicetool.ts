@@ -375,11 +375,10 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1],
           key: 2,
           name: '恭喜获得-×',
           matches: [
-            '@TextView[width=height][clickable=true] < View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '[text~="恭喜获得.*金币"] - @TextView[width=height][clickable=true] < View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -401,7 +400,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 19,
+      key: 18,
       name: '进频道-立即领取',
       forcedTime: 60000,
       matchRoot: true,
@@ -415,6 +414,24 @@ export default defineGkdApp({
             '[text="full.1aa72883"] <n @View[clickable=true] <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
           activityIds: ['.MainActivity', 'null'],
+        },
+      ],
+    },
+    //看视频-.MainActivity
+    {
+      key: 19,
+      name: '进频道-已获得奖励',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          name: '已获得奖励-关闭',
+          matches: [
+            '@[text="关闭"][clickable=true] -n [text="已获得奖励"] <n View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.MainActivity'],
         },
       ],
     },
@@ -508,6 +525,7 @@ export default defineGkdApp({
             '@[vid="noah_hc_close_button"][clickable=true] <n LinearLayout <n FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
+            '@[text~="奖励将于.*秒后发放"][vid="noah_hc_countdown_view"] < LinearLayout < FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
             '@[text~="点击或下载后体验.*秒立即领奖"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
             '@[text~="点击跳转后停留.*秒立即获奖"][vid="noah_reward_tips_v3_subtitle"] < LinearLayout <n FrameLayout <n FrameLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
