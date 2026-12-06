@@ -342,7 +342,7 @@ export default defineGkdApp({
     },
     //看视频-com.baidu.mobads.sdk.api.MobRewardVideoActivity
     {
-      key: 19,
+      key: 20,
       name: '看视频-跳过-去体验*秒可立即领奖bms',
       forcedTime: 60000,
       matchRoot: true,
@@ -371,17 +371,21 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.byazt.gd.Stub_Standard_Portrait_Activity
+    //看视频-com.byazt.*.Stub_Standard_Portrait_Activity
     {
-      key: 20,
+      key: 30,
       name: '看视频-跳过',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        'com.byazt.dg.Stub_Standard_Portrait_Activity',
+        'com.byazt.dg.Stub_Standard_Activity',
         'com.byazt.ff.Stub_Standard_Portrait_Activity',
         'com.byazt.ff.Stub_Standard_Activity',
+        'com.byazt.gd.Stub_Standard_Portrait_Activity',
+        'com.byazt.gd.Stub_Standard_Activity',
         'com.bytedance.sdk.openadsdk.core.component.reward.activity.TTRewardVideoActivity',
         'com.bytedance.sdk.openadsdk.core.activity.base.TTWebPageActivity',
       ],
@@ -470,124 +474,12 @@ export default defineGkdApp({
         },
       ],
     },
-    {
-      key: 21,
-      name: '看视频-下滑-已发放-*秒',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['com.byazt.gd.Stub_Standard_Portrait_Activity'],
-      rules: [
-        {
-          key: 0,
-          anyMatches: [
-            '@[text="icon-close.e3e3211b"] -n [getChild(0).text="限时领取"]', //恭喜获得优惠券
-            '@[getChild(0).text="1301a2d542c5e480"] < * + [text="倒计时后将放弃优惠券"]',
-            '@[getChild(0).text="7b144c81c2cb181f"] -n [getChild(0).text="限时领取"]', //恭喜获得奖励-恭喜获得*元红包
-          ],
-        },
-        {
-          key: 1,
-          swipeArg: {
-            start: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.75',
-            },
-            end: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.25',
-            },
-            duration: 1000,
-          },
-          matches: [
-            '[text="需要下滑浏览更多才能领取奖励哦"] - [id="root"] > @[id="app"]',
-          ],
-        },
-        {
-          key: 2,
-          anyMatches: [
-            '@[text="svg%3e"] <<n * +n * [text="已发放"]',
-            '@RelativeLayout[clickable=true] <<n * + * [text="已发放"]',
-            '[id="root"] > [id="app"] >n @[text="svg%3e"] +n [text="搜索"]',
-            '[id="root"] > [id="app"] > [id="home-scroll-container"][index=parent.childCount.minus(1)] - View > View > @[text="svg%3e"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 22,
-      name: '看视频-礼包-跳过-*s后可领取奖励',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['com.byazt.gd.Stub_Standard_Portrait_Activity'],
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '@[text="立即体"] <<n * - * [text="跳过"] < * -n * ImageView + [text~="[0-9]+s后可领取奖励"]',
-            //'@[text="立即体验"] <<n * - * [text="跳过"] < * -n * ImageView + [text~="[0-9]+s后可领取奖励"]',
-          ],
-        },
-        {
-          key: 1,
-          anyMatches: [
-            'ImageView < @LinearLayout[clickable=true] -n LinearLayout > [text="领取成功"]',
-            'TextView[text="跳过"] < @LinearLayout[clickable=true] -n LinearLayout > [text="领取成功"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 28,
-      name: '看视频-跳过-*秒',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '[text~="试玩[0-9]+秒获得奖励|看[0-9]+秒/安装应用立即领奖"] +n @[text="跳过"]',
-          ],
-          activityIds: ['com.byazt.ff.Stub_Standard_Portrait_Activity'],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '[desc="button_container"] > [text="继续试玩"] + @[text="残忍离开"][clickable=true]',
-          ],
-          activityIds: ['com.byazt.ff.Stub_Standard_Portrait_Activity'],
-        },
-      ],
-    },
-    //看视频-com.byazt.ff.Stub_Standard_Portrait_Activity
-    {
-      key: 30,
-      name: '看视频-广告-×',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: ['@Image < [id="694d63"] < [id="ef6da1"]'],
-          activityIds: ['com.byazt.ff.Stub_Standard_Portrait_Activity'],
-        },
-      ],
-    },
     //看视频-com.kwad.sdk.api.proxy.app.AdWebViewActivity
     //看视频-com.kwad.sdk.api.proxy.app.FeedDownloadActivity
     //看视频-com.kwad.sdk.api.proxy.app.KsRewardVideoActivity
     //看视频-com.kwad.sdk.api.proxy.app.KSRewardLandScapeVideoActivity
     {
-      key: 50,
+      key: 40,
       name: '看视频-跳过-礼包-kwad',
       forcedTime: 60000,
       matchRoot: true,
@@ -696,7 +588,7 @@ export default defineGkdApp({
     },
     //看视频-com.qq.e.ads.PortraitADActivity-微信
     {
-      key: 60,
+      key: 50,
       name: '看视频-×-微信',
       forcedTime: 60000,
       matchRoot: true,
@@ -730,7 +622,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 61,
+      key: 51,
       name: '看视频-微信-阅读小说 可获得奖励',
       forcedTime: 60000,
       matchRoot: true,
@@ -785,7 +677,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 62,
+      key: 52,
       name: '看视频-×-qq',
       forcedTime: 60000,
       matchRoot: true,
@@ -926,7 +818,7 @@ export default defineGkdApp({
     },
     //看视频-.platform.business.incentive.advertise.ui.AdvertiseActivity
     {
-      key: 100,
+      key: 60,
       name: '看视频-关闭广告',
       forcedTime: 60000,
       matchRoot: true,
