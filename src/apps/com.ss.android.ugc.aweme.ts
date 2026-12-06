@@ -168,6 +168,7 @@ export default defineGkdApp({
             left: 'width * 0.85',
             top: 'height * 0.25',
           },
+          actionDelay: 2000,
           actionMaximum: 1,
           matches: [
             'ImageView[width=height] < @ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView',
@@ -186,6 +187,7 @@ export default defineGkdApp({
             left: 'width * 0.5',
             top: 'height * 0.8',
           },
+          actionDelay: 2000,
           matches: [
             'ViewGroup < @ViewGroup < ViewGroup <n ViewGroup < ViewGroup - ScrollView',
           ],
@@ -212,6 +214,7 @@ export default defineGkdApp({
             left: 'width * 0.5',
             top: 'height * 0.8',
           },
+          actionDelay: 2000,
           matches: [
             'ImageView[height<0] <n @ViewGroup < ViewGroup <n ViewGroup <n FrameLayout < FrameLayout',
           ],
@@ -223,6 +226,7 @@ export default defineGkdApp({
             left: 'width * 0',
             top: 'height * 0',
           },
+          actionDelay: 2000,
           actionMaximum: 1,
           matches: [
             '@ImageView -n ImageView - ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
@@ -242,7 +246,7 @@ export default defineGkdApp({
             left: 'width * 0.5',
             top: 'height * 0.8',
           },
-          actionDelay: 2000,
+          actionDelay: 1000,
           matches: [
             'ViewGroup <n @ViewGroup < ViewGroup <n ViewGroup -n ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -307,6 +311,7 @@ export default defineGkdApp({
             left: 'width * 0.5',
             top: 'height * 0.8',
           },
+          actionDelay: 1000,
           matches: [
             'ImageView[height>0] < @ViewGroup < ViewGroup - ViewGroup < ViewGroup - ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -339,6 +344,7 @@ export default defineGkdApp({
             left: 'width * 0.5',
             top: 'height * 0.8',
           },
+          actionDelay: 1000,
           matches: [
             'ImageView[height>0] < @ViewGroup < ViewGroup - ViewGroup < ViewGroup - ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
