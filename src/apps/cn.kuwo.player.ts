@@ -449,7 +449,7 @@ export default defineGkdApp({
     {
       scopeKeys: [13, 16],
       key: 21,
-      name: '看视频-点击后，看*秒可获得奖励',
+      name: '看视频-点击后，*看*秒可获得奖励',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -467,7 +467,7 @@ export default defineGkdApp({
         {
           preKeys: [13, 16],
           key: 1,
-          name: '点击后，看*秒可获得奖励',
+          name: '*去看*秒可获得奖励',
           actionDelay: 1000,
           matches: [
             'View < @ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
@@ -486,7 +486,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             'View < @ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
-            'View < @ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
+            'ViewGroup[index=parent.childCount.minus(1)] -(1,2) @ViewGroup[childCount=1] <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
           ],
         },
         {
@@ -494,7 +494,7 @@ export default defineGkdApp({
           name: '点击*浏览',
           actionDelay: 1000,
           matches: [
-            'ViewGroup[index=parent.childCount.minus(1)] - @ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
+            'ViewGroup[index=parent.childCount.minus(1)] -(1,2) @ViewGroup[childCount=1] <n ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n [vid="tme_ad_container"]',
           ],
         },
         {
