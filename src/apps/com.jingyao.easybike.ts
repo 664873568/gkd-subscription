@@ -1198,13 +1198,12 @@ export default defineGkdApp({
       name: '看视频-广告-关闭',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 20000,
+      matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
           matches: [
-            '@[vid="tobid_interstitial_skip_ll"][clickable=true] > [text="关闭"][vid="tobid_interstitial_skip_text"]',
+            '[text="关闭"][vid="tobid_interstitial_skip_text"] < @[vid="tobid_interstitial_skip_ll"][clickable=true]',
           ],
           activityIds: ['com.windmill.sdk.widget.InterstitialView_401200'],
         },
