@@ -2615,6 +2615,38 @@ export default defineGkdApp({
     },
     {
       key: 211,
+      name: '东东农场-签到领红包',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '点击领奖',
+          actionDelay: 2000,
+          matches: [
+            '@[desc="农场礼包，点击领奖，最快三天收获"][id="signIn-float-wrapper"][clickable=true] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@Button[width=height][clickable=true] <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
+            '[name~=".*Button|TextView"][clickable=true] - @[name*="Image"][clickable=true] < View <n View <n [id^="bab_aid"] < WebView < *',
+            '@Button[text~=".*京豆"][clickable=true] < View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@TextView[clickable=true] < View < View < View < View < View < View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 1,
+          name: '成功领取礼包奖励-开心收下',
+          matches: [
+            '@[text="开心收下"][clickable=true] <n View <n View < View < View < View < View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
+          ],
+        },
+      ],
+    },
+    {
+      key: 212,
       name: '东东农场-弹窗-×',
       forcedTime: 60000,
       matchRoot: true,
