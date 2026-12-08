@@ -368,44 +368,6 @@ export default defineGkdApp({
         },
       ],
     },
-    {
-      key: 21,
-      name: '天天集能量-广告-礼包-剩余*s-×',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['com.smartdigimkt.sdk.basead.ui.ATPortraitActivity'],
-      rules: [
-        {
-          key: 0,
-          name: '免看本次广告',
-          matches: [
-            '@[text="免看本次广告"][vid="sdm_myoffer_inctask_cta"] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          key: 1,
-          name: '点此领取奖励',
-          matches: [
-            '@[text="点此领取奖励"][vid="sdm_myoffer_inctask_cta"][clickable=true] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          key: 2,
-          name: '放弃下载',
-          matches: [
-            '@[text="放弃下载"][vid="sdm_confirm_dialog_give_up"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          key: 3,
-          matches: [
-            '@[vid="sdm_myoffer_btn_countdown_close_id"][clickable=true] < LinearLayout - * [text="已获得奖励"][vid="sdm_myoffer_tv_reward_tips_id"]',
-          ],
-        },
-      ],
-    },
     //看视频-com.anythink.basead.ui.ATPortraitActivity
     {
       key: 30,
@@ -1328,18 +1290,61 @@ export default defineGkdApp({
         },
       ],
     },
+    //看视频-com.smartdigimkt.sdk.basead.ui.ATPortraitActivity
     //看视频-com.smartdigimkt.sdk.basead.ui.web.WebLandPageActivity
+    //看视频-com.smartdigimkt.dlopt.activity.ApkConfirmDialogActivit
     {
       key: 140,
-      name: '看视频-完成APP下载-即可领取奖励',
+      name: '看视频-剩余*s-×-smartdigimkt',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.smartdigimkt.sdk.basead.ui.web.WebLandPageActivity'],
+      activityIds: [
+        'com.smartdigimkt.sdk.basead.ui.ATPortraitActivity',
+        'com.smartdigimkt.sdk.basead.ui.web.WebLandPageActivity',
+        'com.smartdigimkt.dlopt.activity.ApkConfirmDialogActivity',
+      ],
       rules: [
         {
-          name: '二级广告页',
+          key: 0,
+          name: '打开并体验下方内容.*秒-免看本次广告',
+          matches: [
+            '@[text~="打开并体验下方内容.*秒"][vid="sdm_myoffer_inctask_title"] < LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="免看本次广告"][vid="sdm_myoffer_inctask_cta"][clickable=true] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="已获得奖励"][vid="sdm_myoffer_tv_reward_tips_id"] <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '任务完成！-点此领取奖励',
+          matches: [
+            '@[text="任务完成！"][vid="sdm_myoffer_inctask_title"] < LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="点此领取奖励"][vid="sdm_myoffer_inctask_cta"][clickable=true] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 2,
+          name: '放弃下载',
+          matches: [
+            '@[text="放弃下载"][vid="sdm_confirm_dialog_give_up"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '×',
+          matches: [
+            '@ImageView[width=height][index=parent.childCount.minus(1)][clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~="剩余.*s"][vid="sdm_myoffer_tv_reward_tips_id"] <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 4,
+          name: '完成APP下载-即可领取奖励',
           matches: [
             'TextView - @ImageView[width=height][clickable=true] - ImageView < LinearLayout < RelativeLayout < [id="android:id/content"]',
           ],
