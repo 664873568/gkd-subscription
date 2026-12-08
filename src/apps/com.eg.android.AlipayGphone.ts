@@ -29,12 +29,13 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 20],
+          preKeys: [0, 1, 20,100],
           key: 1,
           name: '任务完成 返回领奖>',
           action: 'back',
-          matches: [
+          anyMatches: [
             'TextView - View <n @View < View < View < [text="Smallfish App"] < WebView <n [desc*="180020570000060569"] < FrameLayout <n [id="android:id/content"]',
+            '[text="返回领奖>"] - [text="任务完成"] < View <n @View < View < View < [text="Smallfish App"] < WebView <n [desc*="180020570000060569"] < FrameLayout <n [id="android:id/content"]',
           ],
         },
         {
@@ -56,17 +57,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [4,100],
+          preKeys: [4, 70],
           key: 4,
-          name: '任务完成 返回领奖>',
-          action: 'back',
-          matches: [
-            '[text="返回领奖>"] - [text="任务完成"] < View <n @View < View < View < [text="Smallfish App"] < WebView <n [desc*="180020570000060569"] < FrameLayout <n [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [5, 70],
-          key: 5,
           action: 'back',
           matches: [
             '@TextView[clickable=true] < View <n [text="悬浮球模版"] < WebView <n [desc*="180020570000041693"] < FrameLayout <n [id="android:id/content"]',
@@ -74,7 +66,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [10,30, 40, 50, 51, 52, 61, 70, 100],
-          key: 6,
+          key: 5,
           name: '返回>',
           action: 'back',
           actionDelay: 5000,
@@ -89,7 +81,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [10],
-          key: 7,
+          key: 6,
           action: 'back',
           actionDelay: 5000,
           matches: [
