@@ -11,6 +11,7 @@ export default defineGkdApp({
       name: '金币提现-8.8元',
       forcedTime: 60000,
       matchRoot: true,
+      matchDelay: 200,
       resetMatch: 'activity',
       activityIds: ['.activities.MainActivity'],
       rules: [
@@ -51,6 +52,14 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '绑定手机-<',
+          action: 'back',
+          matches: [
+            '[text=""][vid="title_left_iconfont"] < @[desc="返回"][vid="title_left_panel"][clickable=true] + [vid="title_panel"] > LinearLayout > [text="绑定手机"][vid="main_title"]',
           ],
         },
       ],
@@ -60,6 +69,7 @@ export default defineGkdApp({
       name: '金币提现-2元',
       forcedTime: 60000,
       matchRoot: true,
+      matchDelay: 200,
       resetMatch: 'activity',
       activityIds: ['.activities.MainActivity'],
       rules: [
@@ -100,6 +110,14 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '绑定手机-<',
+          action: 'back',
+          matches: [
+            '[text=""][vid="title_left_iconfont"] < @[desc="返回"][vid="title_left_panel"][clickable=true] + [vid="title_panel"] > LinearLayout > [text="绑定手机"][vid="main_title"]',
           ],
         },
       ],
@@ -109,6 +127,7 @@ export default defineGkdApp({
       name: '金币提现-1元',
       forcedTime: 60000,
       matchRoot: true,
+      matchDelay: 200,
       resetMatch: 'activity',
       activityIds: ['.activities.MainActivity'],
       rules: [
@@ -149,6 +168,14 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][width=height][index=parent.childCount.minus(1)] - View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
             '@[text="关闭"] <n View < View <n View < WebView < WebView < [vid="pull_to_fresh"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '绑定手机-<',
+          action: 'back',
+          matches: [
+            '[text=""][vid="title_left_iconfont"] < @[desc="返回"][vid="title_left_panel"][clickable=true] + [vid="title_panel"] > LinearLayout > [text="绑定手机"][vid="main_title"]',
           ],
         },
       ],
