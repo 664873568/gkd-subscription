@@ -42,7 +42,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '签到成功-立即使用-×',
           matches: [
@@ -255,11 +254,17 @@ export default defineGkdApp({
         {
           key: 0,
           matches: [
-            '@[name*="Image"][index=parent.childCount.minus(1)] - View < View <n View <n View < WebView < WebView < [vid="web_container"]',
+            '@TextView - [text="公告"] < View < View <n View < [id="app"] < View < WebView < WebView < [vid="web_container"]',
           ],
         },
         {
           key: 1,
+          matches: [
+            '@[name*="Image"][index=parent.childCount.minus(1)] - View < View <n View <n View < WebView < WebView < [vid="web_container"]',
+          ],
+        },
+        {
+          key: 2,
           matches: [
             '@TextView[index=parent.childCount.minus(1)] - View < View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="web_container"]',
           ],
