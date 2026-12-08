@@ -90,6 +90,31 @@ export default defineGkdApp({
       ],
     },
     {
+      key: 3,
+      name: '赚钱中心-每日轻松赚',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.meituan.android.knb.core.StandardKnbActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '连签-×',
+          matches: [
+            'ImageView < @ViewGroup[clickable=true] < ViewGroup -n [text="连签"] < ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup - ViewGroup >n [text="我的金币"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '领奖成功-×',
+          matches: [
+            'ImageView < @ViewGroup[clickable=true] +n [text~="领奖成功！明天从桌面再领.*金币"] <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup - ViewGroup >n [text="我的金币"]',
+          ],
+        },
+      ],
+    },
+    {
       key: 9,
       name: '赚钱中心-开宝箱',
       forcedTime: 60000,
@@ -104,7 +129,9 @@ export default defineGkdApp({
             '[text~="点我领.*金币"] < ViewGroup <n ViewGroup <n @ViewGroup[clickable=true] - ScrollView >n [text="我的金币"]',
           ],
           excludeMatches: [
-            'ImageView < @ViewGroup[clickable=true] < ViewGroup -n [text="金币"] -n [text="连签"]',
+            'ImageView < @ViewGroup[clickable=true] < ViewGroup -n [text="连签"] < ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup - ViewGroup >n [text="我的金币"]',
+            'ImageView < @ViewGroup[clickable=true] +n [text~="领奖成功！明天从桌面再领.*金币"] <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup - ViewGroup >n [text="我的金币"]',
+            'ImageView < @ViewGroup[clickable=true] -n [text~="今日宝箱奖励.*万金币"] < ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup - ViewGroup >n [text="我的金币"]',
             '[text~=".*后 得.*"] < ViewGroup <n ViewGroup <n @ViewGroup[clickable=true] - ScrollView >n [text="我的金币"]',
           ],
         },
@@ -134,16 +161,17 @@ export default defineGkdApp({
             '[text="去完成"] < ViewGroup <n ViewGroup  < @ViewGroup[clickable=true] < ViewGroup - ViewGroup > [text="点击合作任务赚金币"]',
           ],
           excludeMatches: [
-            'ImageView < @ViewGroup[clickable=true] < ViewGroup -n [text="金币"] -n [text="连签"]',
+            'ImageView < @ViewGroup[clickable=true] < ViewGroup -n [text="连签"] < ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup - ViewGroup >n [text="我的金币"]',
+            'ImageView < @ViewGroup[clickable=true] +n [text~="领奖成功！明天从桌面再领.*金币"] <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup - ViewGroup >n [text="我的金币"]',
             'ImageView < @ViewGroup[clickable=true] -n [text~="今日宝箱奖励.*万金币"] < ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup - ViewGroup >n [text="我的金币"]',
-            'ScrollView - @ImageView - [text="更多金币"] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup - ViewGroup >n [text="我的金币"][text="我的金币"]',
+            'ScrollView - @ImageView - [text="更多金币"] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup - ViewGroup >n [text="我的金币"]',
           ],
         },
         {
           key: 1,
           name: '更多金币-×',
           matches: [
-            'ScrollView - @ImageView - [text="更多金币"] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup - ViewGroup >n [text="我的金币"][text="我的金币"]',
+            'ScrollView - @ImageView - [text="更多金币"] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup - ViewGroup >n [text="我的金币"]',
           ],
         },
         {
@@ -583,12 +611,12 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
+      activityIds: ['.msv.page.activity.MSVPageActivity'],
       rules: [
         {
           key: 0,
           action: 'back',
           matches: ['@[vid="toast_container"] > [text="任务已完成"]'],
-          activityIds: ['.msv.page.activity.MSVPageActivity'],
         },
         {
           key: 1,
@@ -616,9 +644,7 @@ export default defineGkdApp({
           excludeMatches: [
             '@[desc^="签到得现金 点击即到账"] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
           ],
-          activityIds: [
-            'com.meituan.android.novel.library.page.reader.ReaderActivity',
-          ],
+          activityIds: ['com.meituan.android.novel.library.page.reader.ReaderActivity'],
         },
         {
           preKeys: [2],
@@ -636,37 +662,43 @@ export default defineGkdApp({
           matches: [
             '[text="搜索"] <n View < View - @Image <<n [vid="container"] < [vid="msc_root"]',
           ],
-          activityIds: [
-            'com.meituan.android.novel.library.page.video.stream.NovelVideoActivity',
-          ],
+          activityIds: ['com.meituan.android.novel.library.page.video.stream.NovelVideoActivity'],
         },
         {
           key: 5,
           matches: [
             '@[vid="msv_back"][clickable=true] < RelativeLayout < RelativeLayout - * ImageView < @ViewGroup[clickable=true]  + [text="连续签到"]',
           ],
-          activityIds: ['.msv.page.activity.MSVPageActivity'],
         },
         {
           key: 6,
           matches: [
             'ImageView < @ViewGroup[clickable=true] + ImageView + [text="无套路 一次性到账"] + ViewGroup + ViewGroup > [text="选一个免费拿"]',
           ],
-          activityIds: ['.msv.page.activity.MSVPageActivity'],
         },
         {
-          preKeys: [0, 4, 5, 6, 7],
           key: 7,
           action: 'back',
-          matches: ['@[vid="msv_back"][clickable=true] +n [vid="msv_search"]'],
-          activityIds: ['.msv.page.activity.MSVPageActivity'],
+          matches: [
+            'ImageView < @ViewGroup[clickable=true] - ViewGroup >n [text="立即追剧"]',
+            '@[vid="msv_back"][clickable=true] < RelativeLayout < RelativeLayout <n FrameLayout < ViewPager <n FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
         },
         {
+          preKeys: [0, 4, 5, 6, 7,8],
           key: 8,
           action: 'back',
+          matches: [
+            '[vid="msv_search"] -n @[vid="msv_back"][clickable=true] < RelativeLayout < RelativeLayout <n FrameLayout < ViewPager <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 9,
+          action: 'back',
           actionDelay: 10000,
-          matches: ['@[vid="msv_back"][clickable=true] +n [vid="msv_search"]'],
-          activityIds: ['.msv.page.activity.MSVPageActivity'],
+          matches: [
+            '[vid="msv_search"] -n @[vid="msv_back"][clickable=true] < RelativeLayout < RelativeLayout <n FrameLayout < ViewPager <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
         },
       ],
     },
