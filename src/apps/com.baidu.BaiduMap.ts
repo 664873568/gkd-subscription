@@ -80,7 +80,7 @@ export default defineGkdApp({
     //做任务攒金币[id="task-loader"]
     {
       key: 2,
-      name: '金币任务中心-浏览App-去完成',
+      name: '金币任务中心-做任务攒金币',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -89,6 +89,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去完成',
           actionDelay: 2000,
           anyMatches: [
             '[text="去完成"] -2 [text~="[0-9]{3,}"] -2 [text!~="去中国移动领话费流量"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -113,7 +114,7 @@ export default defineGkdApp({
         {
           key: 2,
           name: '浏览APP返回页<',
-          actionDelay: 3000,
+          actionDelay: 5000,
           anyMatches: [
             '@[desc="返回"][vid="title_btn_left"][clickable=true] <n RelativeLayout <n LinearLayout < LinearLayout + [vid="frameLayout1"]',
             '@[desc="返回"][vid="iv_first_back"][clickable=true] < ViewGroup < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < FrameLayout <n [vid="fragment_container"]',
@@ -217,11 +218,19 @@ export default defineGkdApp({
           name: '今日打卡任务',
           actionDelay: 2000,
           matches: [
-            '@[text~="去签到|去完成"][clickable=true] -2 [text!~="去支付宝点商品赚现金.*"] -n [text="今日打卡任务"] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@[text~="去签到|去完成"][clickable=true] -2 View[text!~="去支付宝点商品赚现金.*"] -n [text="今日打卡任务"] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 4,
+          name: '任务换一换',
+          actionDelay: 2000,
+          matches: [
+            '@[text="任务换一换"][clickable=true] -2 View[text~="去支付宝点商品赚现金.*"] -n [text="今日打卡任务"] < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 5,
           name: '任务已完成-<',
           actionDelay: 3000,
           matches: [
@@ -229,14 +238,14 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 5,
+          key: 6,
           name: '打卡成功-×',
           matches: [
             '@[desc="关闭"][clickable=true] < View < View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
-          key: 6,
+          key: 7,
           name: '返回-<',
           actionDelay: 5000,
           matches: [
@@ -249,7 +258,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 7,
+          key: 8,
           name: '仍要离开',
           matches: [
             '@[text="仍要离开"][clickable=true] < View <n View <n View < View < View <n WebView < WebView < [vid="frameLayout1"]',
@@ -915,9 +924,8 @@ export default defineGkdApp({
         {
           key: 2,
           matches: [
-            '@[text="上滑/点击了解更多内容"] < LinearLayout < LinearLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
-            '@[text="下载或打开第三方应用"] <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
-            '@ImageView[index=parent.childCount.minus(1)] < FrameLayout - FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="查看详情"] <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@ImageView[index=parent.childCount.minus(1)] < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -1549,6 +1557,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '[text~=".*秒后点击广告.*，即可.*得奖.*"] < @FrameLayout < FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
+            '[text="恭喜获得奖励"] < @FrameLayout < FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -1559,6 +1568,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '[text="恭喜获得奖励"] < @FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
+            '[text="恭喜获得奖励"] < @FrameLayout < FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -1809,9 +1819,10 @@ export default defineGkdApp({
           key: 4,
           name: '恭喜获得奖励-×',
           matches: [
-            '@[id="close_btn"][clickable=true] <n View <n [id="ad_area"] < [id="app"] < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[id="close_btn"][clickable=true] <n View <n [id="ad_area"] < [id="app"] <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
+            '@[text~=".*s后获取奖励"][clickable=true] <n View < [id="ad_area"] < [id="app"] <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < [id="ad_area"] < [id="app"] < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]', //点击体验 立刻获取奖励
           ],
         },
@@ -1865,6 +1876,13 @@ export default defineGkdApp({
           name: '立即下载|立即查看-×',
           matches: [
             '@TextView[clickable=true] - [text="反馈"] <n [id="app"] < View < WebView < WebView < FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 11,
+          name: '*s后获取奖励',
+          matches: [
+            '[text="直达试玩免看视频"] <n @View[clickable=true] < [id="close_btn"] <n View < [id="ad_area"] < [id="app"] <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -2046,7 +2064,7 @@ export default defineGkdApp({
     //看视频-com.smartdigimkt.sdk.basead.ui.ATPortraitActivity
     {
       key: 100,
-      name: '看视频-×-smartdigimkt',
+      name: '看视频-剩余*s-smartdigimkt',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -2055,17 +2073,25 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '剩余*s-免看本次广告-×',
+          name: '打开并体验下方内容.*秒-免看本次广告',
           matches: [
+            '@[text~="打开并体验下方内容.*秒"][vid="sdm_myoffer_inctask_title"] < LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
             '@[text="免看本次广告"][vid="sdm_myoffer_inctask_cta"][clickable=true] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
-            '@[vid="sdm_myoffer_inctask_close_view"][clickable=true] < RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 1,
+          name: '任务完成！-点此领取奖励',
+          matches: [
+            '@[text="任务完成！"][vid="sdm_myoffer_inctask_title"] < LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="点此领取奖励"][vid="sdm_myoffer_inctask_cta"][clickable=true] < RelativeLayout <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 2,
           name: '×',
           matches: [
-            '@ImageView[vid="sdm_myoffer_btn_close_id"][clickable=true] <n LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+            '@ImageView[width=height][clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text~="剩余.*s"][vid="sdm_myoffer_tv_reward_tips_id"] <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
@@ -2094,6 +2120,9 @@ export default defineGkdApp({
             '[text~=".*广告"] - @TextView[clickable=true] -n [text~="点击广告并停留.*秒.*获取奖励"] - [text~=".*奖励"] < RelativeLayout < LinearLayout < [id="android:id/content"]',
             '[text~=".*广告"] - @TextView[clickable=true] -n [text~="点击广告并停留.*秒.*获取奖励"] - [text~=".*奖励"] < RelativeLayout < RelativeLayout <n RelativeLayout < LinearLayout < [id="android:id/content"]',
           ],
+          excludeMatches: [
+            '@[text="立即下载"][clickable=true] <n RelativeLayout < RelativeLayout -n [text~="点击广告并停留.*秒.*获取奖励"] <n RelativeLayout < LinearLayout < [id="android:id/content"]',
+          ],
         },
         {
           key: 1,
@@ -2114,10 +2143,10 @@ export default defineGkdApp({
           key: 3,
           name: '恭喜获得奖励-×',
           matches: [
-            '@ImageView[clickable=true] - [text="恭喜获得奖励"] <n RelativeLayout < LinearLayout < [id="android:id/content"]',
+            '@ImageView[width=height][clickable=true] - TextView <n RelativeLayout < LinearLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@[text~="点击广告并停留.*秒.*获取奖励"] <n RelativeLayout < LinearLayout < [id="android:id/content"]',
+            '@[text!~="立即下载"][index=parent.childCount.minus(1)][clickable=true] <n RelativeLayout < RelativeLayout -n [text~="点击广告并停留.*秒.*获取奖励"] <n RelativeLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
       ],
