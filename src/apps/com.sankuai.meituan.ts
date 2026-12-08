@@ -644,7 +644,9 @@ export default defineGkdApp({
           excludeMatches: [
             '@[desc^="签到得现金 点击即到账"] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.meituan.android.novel.library.page.reader.ReaderActivity'],
+          activityIds: [
+            'com.meituan.android.novel.library.page.reader.ReaderActivity',
+          ],
         },
         {
           preKeys: [2],
@@ -662,7 +664,9 @@ export default defineGkdApp({
           matches: [
             '[text="搜索"] <n View < View - @Image <<n [vid="container"] < [vid="msc_root"]',
           ],
-          activityIds: ['com.meituan.android.novel.library.page.video.stream.NovelVideoActivity'],
+          activityIds: [
+            'com.meituan.android.novel.library.page.video.stream.NovelVideoActivity',
+          ],
         },
         {
           key: 5,
@@ -685,7 +689,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 4, 5, 6, 7,8],
+          preKeys: [0, 4, 5, 6, 7, 8],
           key: 8,
           action: 'back',
           matches: [
