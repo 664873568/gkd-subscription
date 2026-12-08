@@ -509,8 +509,15 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2, 3],
           key: 4,
+          name: '抓住奖励机会',
+          matches: [
+            '@[text="抓住奖励机会"][vid="noah_dialog_rewardvideo_btn_continue"][clickable=true] <n LinearLayout < FrameLayout < RelativeLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [2, 3],
+          key: 5,
           name: '二级广告页-< ×',
           action: 'back',
           actionDelay: 7000,
@@ -519,14 +526,14 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 5,
+          key: 6,
           name: '×-奖励已发放|恭喜获得奖励',
           matches: [
             '@[vid="noah_hc_close_button"][clickable=true] <n LinearLayout <n FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text~="奖励将于.*秒后发放"][vid="noah_hc_countdown_view"] < LinearLayout < FrameLayout < FrameLayout < RelativeLayout <n FrameLayout < [id="android:id/content"]',
-            '@[text~="点击或下载后体验.*秒立即领奖"][vid="noah_reward_tips_v3_subtitle"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[text~="点击或下载后体验.*秒立即领奖"] < LinearLayout <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
             '@[text~=".*跳转.*立即获奖"][vid="noah_reward_tips_v3_subtitle"] < LinearLayout <n FrameLayout <n FrameLayout <n LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
