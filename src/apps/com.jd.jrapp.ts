@@ -1256,8 +1256,8 @@ export default defineGkdApp({
             '@View[index=parent.childCount.minus(1)][clickable=true] - View < View < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '@[desc~="领奖|去完成"][clickable=true] <n [getChild(1).text!~="打.*|.*体验.*|完成.*|去.*|通过.*|添加.*"] <n View < View < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
-            '@[desc~="领奖|去完成"][clickable=true] <n [getChild(1).text!~="打.*|.*体验.*|完成.*|去.*|通过.*|添加.*"] <n View < View < View < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[desc~="领奖|去完成"][clickable=true] <n [getChild(1).text!~="打.*|体验.*|完成.*|通过.*|去看.*|购券.*|添加.*"] <n View < View < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[desc~="领奖|去完成"][clickable=true] <n [getChild(1).text!~="打.*|体验.*|完成.*|通过.*|去看.*|购券.*|添加.*"] <n View < View < View < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
