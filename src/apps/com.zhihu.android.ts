@@ -134,7 +134,7 @@ export default defineGkdApp({
         },
         {
           key: 5,
-          name: '回金币中心领取',
+          name: '领取*金币',
           matches: [
             '@[text~="领取.*金币"][clickable=true] <n View < View <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
           ],
