@@ -1474,6 +1474,7 @@ export default defineGkdApp({
       activityIds: ['.cjpay.hostimpl.container.CJLiveDummyActivity'],
       rules: [
         {
+          key: 0,
           name: '放心借限时福利-一键领取',
           position: {
             left: 'width*0.5',
@@ -1482,6 +1483,13 @@ export default defineGkdApp({
           actionDelay: 1000,
           matches: [
             'ImageView[index=parent.childCount.minus(1)] < @ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '抖音支付-开心收下-×',
+          matches: [
+            '@ImageView[width=height] <n ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView < ViewGroup < FrameLayout < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
