@@ -18,12 +18,14 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '话费10元充值券',
           matches: [
             '[text="兑换"] -n [text="话费10元充值券"] <n @View[clickable=true] <n View <n View <n View < [id="app"] < WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
         {
           key: 1,
+          name: '兑换',
           matches: [
             '@[text="兑换"][clickable=true] < View -n [text="话费10元充值券"] <n View < [id="app"] < WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
@@ -889,8 +891,9 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          matches: [
+          anyMatches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
