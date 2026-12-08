@@ -437,6 +437,13 @@ export default defineGkdApp({
         },
         {
           key: 3,
+          name: '阶段奖励-去喂食-×',
+          matches: [
+            '@TextView[width=height][clickable=true] - [text="去喂食"] <n View < View < View <n View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
+        {
+          key: 4,
           name: '养成奖励-可领取',
           matches: [
             '[text="可领取"] -n @View < View[clickable=true] <n View <n View <n View < View < View < WebView < * < [vid="webview"]',
@@ -444,10 +451,11 @@ export default defineGkdApp({
           excludeMatches: [
             '@TextView[width=height][clickable=true] <n View < View <n View < View <n View < View < View < WebView < * < [vid="webview"]',
             '@TextView[width=height][clickable=true] <n View <n View < View <n View < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@TextView[width=height][clickable=true] -n [getChild(1).text=" 阶段奖励 "] < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
-          key: 4,
+          key: 5,
           name: '养成奖励-确认兑换',
           anyMatches: [
             '@[text="确认兑换"][clickable=true] <n View <n View < View <n View < View <n View < View < View < WebView < * < [vid="webview"]',
@@ -455,14 +463,14 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 5,
+          key: 6,
           name: '养成奖励-兑换成功',
           matches: [
             '@TextView[clickable=true] < View - [text="兑换成功"] <n View < View <n View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
-          key: 6,
+          key: 7,
           name: '选奖励-鸡蛋10枚-就选这个',
           matches: [
             '@[text="就选这个"][clickable=true] - [text="鸡蛋10枚"] <n View <n View < View <n View < View < View < WebView < * < [vid="webview"]',
