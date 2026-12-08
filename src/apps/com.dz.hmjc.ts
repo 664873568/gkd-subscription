@@ -8,7 +8,7 @@ export default defineGkdApp({
     {
       key: 0,
       name: '福利中心-立即签到',
-      forcedTime: 600000,
+      forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
@@ -28,7 +28,7 @@ export default defineGkdApp({
     {
       key: 40,
       name: '欢迎使用河马剧场-同意',
-      forcedTime: 600000,
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       resetMatch: 'activity',
@@ -44,7 +44,7 @@ export default defineGkdApp({
     {
       key: 41,
       name: '是否允许发送通知-拒绝',
-      forcedTime: 600000,
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       resetMatch: 'activity',
@@ -60,7 +60,7 @@ export default defineGkdApp({
     {
       key: 42,
       name: '青少年模式-我知道了',
-      forcedTime: 600000,
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       resetMatch: 'activity',
@@ -77,15 +77,14 @@ export default defineGkdApp({
     {
       key: 50,
       name: '首页广告-跳过',
-      forcedTime: 600000,
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       resetMatch: 'activity',
       rules: [
         {
-          anyMatches: [
-            '@[text^="跳过"][vid="mh_skip_view"]',
-            '@FrameLayout > View + [text="跳过"]',
+          matches: [
+            '@[text="跳过"] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < ViewGroup < FrameLayout +n [id="android:id/navigationBarBackground"]',
           ],
           activityIds: [
             'com.dz.business.main.ui.MainActivity',
@@ -97,7 +96,7 @@ export default defineGkdApp({
     {
       key: 51,
       name: '弹窗广告-×',
-      forcedTime: 600000,
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       resetMatch: 'activity',
