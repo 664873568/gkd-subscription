@@ -166,19 +166,20 @@ export default defineGkdApp({
         },
         {
           key: 2,
-          actionDelay: 2000,
+          name: '现金抽抽乐',
           action: 'back',
-          matches: [
+          actionDelay: 2000,
+          anyMatches: [
+            '@[desc="返回"][clickable=true] < LinearLayout + [text="现金抽抽乐"]',
             '[desc="去首页逛逛"] <n View < [name$="View"] < View - ImageView[desc="￼"] - ImageView[desc="￼"]',
           ],
         },
         {
           key: 3,
-          name: '现金抽抽乐',
-          action: 'back',
           actionDelay: 2000,
+          action: 'back',
           matches: [
-            '@[desc="返回"][clickable=true] < LinearLayout + [text="现金抽抽乐"]',
+            '@[desc="关闭"][clickable=true] <n ViewGroup < FrameLayout < FrameLayout < ViewGroup - * [text="限时优惠大放送"] - [text="优惠"]',
           ],
         },
         {
