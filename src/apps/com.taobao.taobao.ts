@@ -176,7 +176,6 @@ export default defineGkdApp({
           matches: [
             '@[text~=".*点.*【领取】.*按钮.*"][clickable=true] < LinearLayout < ScrollView <n LinearLayout < [id="android:id/content"]',
           ],
-          
         },
         {
           preKeys: [0],
@@ -209,7 +208,9 @@ export default defineGkdApp({
           matches: [
             '[vid="fl_tt_detail_inside_container"] <n LinearLayout <n FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.taobao.android.tbabilitykit.pop.StdPopActivityGroup'],
+          activityIds: [
+            'com.taobao.android.tbabilitykit.pop.StdPopActivityGroup',
+          ],
         },
         {
           preKeys: [3],

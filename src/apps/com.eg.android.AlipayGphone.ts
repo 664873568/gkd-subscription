@@ -29,7 +29,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 20,100],
+          preKeys: [0, 1, 20, 100],
           key: 1,
           name: '任务完成 返回领奖>',
           action: 'back',
@@ -65,7 +65,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [10,30, 40, 50, 51, 52, 61, 70, 100],
+          preKeys: [10, 30, 40, 50, 51, 52, 61, 70, 100],
           key: 5,
           name: '返回>',
           action: 'back',
