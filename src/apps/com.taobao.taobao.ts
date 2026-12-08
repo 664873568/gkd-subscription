@@ -162,6 +162,75 @@ export default defineGkdApp({
       ],
     },
     {
+      key: 48,
+      name: '百度地图-点商品',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.alibaba.triver.container.TriverMainActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '任务指引',
+          matches: [
+            '@[text~=".*点.*【领取】.*按钮.*"][clickable=true] < LinearLayout < ScrollView <n LinearLayout < [id="android:id/content"]',
+          ],
+          
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '弹窗-×',
+          actionDelay: 1000,
+          matches: [
+            '@TextView - [id="J_red_dlg_wrap"] <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+          ],
+        },
+        {
+          preKeys: [1],
+          key: 2,
+          name: '领取|一键领取优惠',
+          actionDelay: 2000,
+          anyMatches: [
+            '@[text="领取"] <n View < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+            '@TextView - [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+          ],
+          excludeMatches: [
+            '@TextView - [id="J_red_dlg_wrap"] <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+            '@[text="正在跳转详情页..."] -n [text="恭喜你, 获得优惠"] <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+          ],
+        },
+        {
+          preKeys: [2],
+          key: 3,
+          name: '商品弹窗',
+          action: 'back',
+          matches: [
+            '[vid="fl_tt_detail_inside_container"] <n LinearLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.taobao.android.tbabilitykit.pop.StdPopActivityGroup'],
+        },
+        {
+          preKeys: [3],
+          key: 4,
+          name: '返回-<',
+          action: 'back',
+          matches: [
+            '[text="返回"] < @View[clickable=true] < View < View < View <n [id="app"] < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+          ],
+          activityIds: ['com.taobao.themis.container.app.TMSActivity'],
+        },
+        {
+          key: 5,
+          name: '任务已完成',
+          matches: [
+            '@[text="返回"][clickable=true] <n LinearLayout < ScrollView <n LinearLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
       key: 49,
       name: '一淘-跳过',
       forcedTime: 60000,
@@ -171,6 +240,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去百亿补贴完成任务',
           matches: [
             '@[text^="去百亿补贴完成任务"][clickable=true] <n View < View < View < [id="root"] < View < WebView < * <n WebView < RelativeLayout - [vid="tms_title_bar"]',
           ],
@@ -179,6 +249,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 1],
           key: 1,
+          name: '淘宝首页-百亿补贴-活动横幅',
           matches: [
             'FrameLayout - @FrameLayout - FrameLayout < FrameLayout < FrameLayout < FrameLayout <n RecyclerView < FrameLayout <n ViewPager <n ViewGroup < LinearLayout < FrameLayout < ViewPager < FrameLayout <n [vid="home_swipe_refresh"]',
           ],
@@ -187,6 +258,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 2,
+          name: '淘宝首页-百亿补贴',
           matches: [
             '[desc="百亿补贴"] < LinearLayout <n @[desc="百亿补贴"][clickable=true] < [desc="百亿补贴"]',
           ],
