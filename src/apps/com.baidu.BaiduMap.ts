@@ -924,7 +924,7 @@ export default defineGkdApp({
         {
           key: 2,
           matches: [
-            '@[text="查看详情"] <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text~="查看详情|立即打开"] <n LinearLayout < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@ImageView[index=parent.childCount.minus(1)] < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
