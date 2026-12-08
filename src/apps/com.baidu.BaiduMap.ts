@@ -2091,7 +2091,7 @@ export default defineGkdApp({
           key: 2,
           name: '×',
           matches: [
-            '@ImageView[width=height][clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
+            '@ImageView[width=height][index=parent.childCount.minus(1)][clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text~="剩余.*s"][vid="sdm_myoffer_tv_reward_tips_id"] <n LinearLayout <n LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
