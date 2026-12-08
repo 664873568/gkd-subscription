@@ -101,8 +101,8 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           anyMatches: [
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|.*相册|天天.*"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|.*相册|天天.*"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|.*相册|天天.*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|.*相册|天天.*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           excludeMatches: [
             '@TextView[clickable=true] < View < View <n WebView < WebView < [vid="fl_web_view"]',
@@ -134,12 +134,12 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           anyMatches: [
-            '[text="去完成"] -n [text="分享一个相册"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text="分享一个相册"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout <  [vid="fl_web_view"]',
+            '[text="去完成"] -n [text="分享一个相册"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text="分享一个相册"] < @View < View <n WebView < WebView < FrameLayout <  [vid="fl_web_view"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|.*相册|天天.*"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|.*相册|天天.*"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|.*相册|天天.*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|.*相册|天天.*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           activityIds: ['.operate.ui.view.activity.TaskCenterActivity'],
         },
@@ -204,12 +204,12 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           anyMatches: [
-            '[text="去完成"] -n [text="创建一个新相册"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text="创建一个新相册"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text="创建一个新相册"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text="创建一个新相册"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|创建.*|天天.*"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|创建.*|天天.*"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|创建.*|天天.*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|创建.*|天天.*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           activityIds: ['.operate.ui.view.activity.TaskCenterActivity'],
         },
@@ -534,12 +534,12 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           anyMatches: [
-            '[text="去完成"] -n [text="天天看激励视频"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text="天天看激励视频"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout <  [vid="fl_web_view"]',
+            '[text="去完成"] -n [text="天天看激励视频"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text="天天看激励视频"] < @View < View <n WebView < WebView < FrameLayout <  [vid="fl_web_view"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|天天.*"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|天天.*"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|天天.*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|天天.*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
         },
         {
@@ -560,12 +560,12 @@ export default defineGkdApp({
         {
           actionDelay: 2000,
           anyMatches: [
-            '[text="看广告赚积分"] - [desc="礼盒"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="看广告赚积分"] - [desc="礼盒"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="看广告赚积分"] - [desc="礼盒"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="看广告赚积分"] - [desc="礼盒"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|天天.*"] < @View[clickable=true] < View <n WebView < WebView < [vid="fl_web_view"]',
-            '[text="去完成"] -n [text!~="邀请.*|购买.*|天天.*"] < @View[clickable=true] < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|天天.*"] < @View < View <n WebView < WebView < [vid="fl_web_view"]',
+            '[text="去完成"] -n [text!~="邀请.*|购买.*|天天.*"] < @View < View <n WebView < WebView < FrameLayout < [vid="fl_web_view"]',
           ],
           activityIds: ['.operate.ui.view.activity.TaskCenterActivity'],
         },
