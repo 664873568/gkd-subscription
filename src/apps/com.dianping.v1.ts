@@ -87,6 +87,7 @@ export default defineGkdApp({
             '@FrameLayout[childCount=1][index=parent.childCount.minus(1)] - [vid="root_view"] < [id="android:id/content"]',
           ],
           excludeMatches: [
+            '[text="浏览页面"] <n @FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
             '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
           ],
           activityIds: [
@@ -157,6 +158,7 @@ export default defineGkdApp({
             '@FrameLayout[childCount=1][index=parent.childCount.minus(1)] - [vid="root_view"] < [id="android:id/content"]',
           ],
           excludeMatches: [
+            '[text="浏览页面"] <n @FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
             '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
           ],
           activityIds: [
