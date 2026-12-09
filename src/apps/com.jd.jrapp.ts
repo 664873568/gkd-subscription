@@ -105,7 +105,7 @@ export default defineGkdApp({
           action: 'back',
           actionDelay: 5000,
           matches: [
-            '[text="正在跳转......"] - [id="loader"] < View < WebView < * < [vid="webview"] < [vid="web_all"] <n * @Button[clickable=true] < [vid="common_webview_navbar_left"] + [text="正在跳转..."]',
+            '@Button[clickable=true] < [vid="common_webview_navbar_left"] + [text="正在跳转..."]',
           ],
         },
         {
