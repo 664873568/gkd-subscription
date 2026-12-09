@@ -1326,6 +1326,17 @@ export default defineGkdApp({
           ],
         },
         {
+          key: 2,
+          name: '<攒金叶子',
+          actionDelay: 5000,
+          matches: [
+            'TextView[index=parent.childCount.minus(1)] - View - @TextView[clickable=true] < View <n View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          ],
+          excludeMatches: [
+            '[text="+50"] <n @View <n View <n View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          ],
+        },
+        {
           key: 100,
           name: '去完成',
           actionDelay: 2000,
@@ -1343,7 +1354,7 @@ export default defineGkdApp({
           key: 11,
           name: '完成任务得奖励-立即体验',
           matches: [
-            '[text="任务"] < @View[clickable=true] < View < [text="Smallfish App"] < WebView <n [desc*="180020570000048741"] < FrameLayout <n * Image < View < @View[clickable=true] < View <n View < View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+            '[text="任务"] < @View[clickable=true] < View < [text="Smallfish App"] < WebView <n [desc*="180020570000048741"] < FrameLayout <n * Image < View < @View[clickable=true] <n View <n View < View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
         },
         {
