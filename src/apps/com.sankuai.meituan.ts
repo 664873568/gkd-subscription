@@ -96,7 +96,10 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.meituan.android.knb.core.StandardKnbActivity'],
+      activityIds: [
+        'com.meituan.android.knb.core.StandardKnbActivity',
+        'com.meituan.android.mrn.container.MRNStandardActivity',
+      ],
       rules: [
         {
           key: 0,
