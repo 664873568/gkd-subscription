@@ -246,7 +246,7 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           matches: [
-            '[text="去完成"] < @View[clickable=true] <n View < View[index=2] <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
+            '[text="去完成"] < @View[clickable=true] <n View < View[index<4] <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
         },
         {
@@ -270,10 +270,10 @@ export default defineGkdApp({
         {
           actionDelay: 2000,
           matches: [
-            '[text="去完成"] < @View[clickable=true] <n View < View[index=3] <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
+            '[text="去完成"] < @View[clickable=true] <n View < View[index<5] <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
           excludeMatches: [
-            '[text="去完成"] < @View[clickable=true] <n View < View[index=2] <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
+            '[text="去完成"] < @View[clickable=true] <n View < View[index<4] <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
         },
       ],
