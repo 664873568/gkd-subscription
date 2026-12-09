@@ -205,8 +205,9 @@ export default defineGkdApp({
           key: 3,
           name: '商品弹窗',
           action: 'back',
+          actionDelay: 2000,
           matches: [
-            '[vid="fl_tt_detail_inside_container"] <n LinearLayout <n FrameLayout < [id="android:id/content"]',
+            '@[vid="fl_tt_detail_inside_container"] <n LinearLayout <n FrameLayout < FrameLayout < LinearLayout <n FrameLayout < LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'com.taobao.android.tbabilitykit.pop.StdPopActivityGroup',
@@ -218,7 +219,7 @@ export default defineGkdApp({
           name: '返回-<',
           action: 'back',
           matches: [
-            '[text="返回"] < @View[clickable=true] < View < View < View <n [id="app"] < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+            '[text="返回"] < @View[clickable=true] < View < View < View <n View <n WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
           activityIds: ['com.taobao.themis.container.app.TMSActivity'],
         },
