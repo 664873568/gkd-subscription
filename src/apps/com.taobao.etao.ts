@@ -12,6 +12,7 @@ export default defineGkdApp({
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        '.maintab.MainTabActivity',
         'com.taobao.sns.tms.CommonTMSActivity',
         'com.taobao.sns.activity.ISWebViewActivity',
       ],
