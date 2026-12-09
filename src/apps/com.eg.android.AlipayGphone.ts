@@ -5,7 +5,7 @@ export default defineGkdApp({
   name: '支付宝',
   groups: [
     {
-      scopeKeys: [10, 18, 20, 30, 40, 50, 51, 52, 61, 70,91,92, 100],
+      scopeKeys: [10, 18, 20, 30, 40, 50, 51, 52, 61, 70, 91, 92, 100],
       key: 1,
       name: '通用-返回-scopeKeys',
       forcedTime: 60000,
@@ -65,7 +65,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [10, 30, 40, 50, 51, 52, 61, 70,91, 100],
+          preKeys: [10, 30, 40, 50, 51, 52, 61, 70, 91, 100],
           key: 5,
           name: '返回-<',
           action: 'back',
@@ -1491,7 +1491,7 @@ export default defineGkdApp({
     },
     {
       key: 296,
-      name: '广告-浏览或查看商品*秒得奖励',//百度地图-去支付宝小程序浏览领奖
+      name: '广告-浏览或查看商品*秒得奖励', //百度地图-去支付宝小程序浏览领奖
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
