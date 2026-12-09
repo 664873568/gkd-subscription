@@ -235,8 +235,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 1, 2],
           key: 3,
-          name: '返回',
-          action: 'back',
+          name: '麦克风按钮',
           actionDelay: 2000,
           matches: [
             '@[desc="麦克风按钮"][clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
