@@ -377,16 +377,73 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: 0,
+          preKeys: [0],
           key: 1,
           actionDelay: 30000,
           matches: ['@[text="关闭"] <<n * [text="已获得奖励"]'],
         },
       ],
     },
-    //功能应用类
     {
       key: 40,
+      name: '飞猪旅行-去微信阅读文章领奖励',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          key: 0,
+          name: '领取奖励任务',
+          actionDelay: 2000,
+          matches: [
+            '@[text="领取奖励任务"][clickable=true] < View < View < WebView < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < FrameLayout <n RelativeLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.plugin.appbrand.ui.AppBrandUI'],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '临时入口',
+          matches: [
+            '[text*="临时入口"] < LinearLayout <n LinearLayout < LinearLayout < [vid="root_view"]',
+          ],
+          activityIds: ['.ui.chatting.AppBrandServiceChattingUI'],
+        },
+        {
+          preKeys: [1],
+          key: 2,
+          name: '继续访问',
+          matches: [
+            '@[text="继续访问"][clickable=true] <n WebView < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout <n FrameLayout <n LinearLayout < RelativeLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.plugin.webview.ui.tools.MMWebViewUI'],
+        },
+        {
+          preKeys: [3],
+          key: 4,
+          name: '开始',
+          matches: [
+            '@[text="开始"][clickable=true] <n View <n WebView < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout <n FrameLayout <n LinearLayout < RelativeLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.plugin.webview.ui.tools.MMWebViewUI'],
+        },
+        {
+          preKeys: [4,5],
+          key: 5,
+          name: '阅读返回<',
+          actionDelay: 7000,
+          actionMaximum: 8,
+          matches: [
+            '@[vid="actionbar_up_indicator"][clickable=true] <n RelativeLayout < ViewGroup < FrameLayout - [id="android:id/content"]',
+          ],
+          activityIds: ['.plugin.webview.ui.tools.MMWebViewUI'],
+        },
+      ],
+    },
+    //功能应用类
+    {
+      key: 400,
       name: '权限申请-取消',
       forcedTime: 60000,
       matchRoot: true,
