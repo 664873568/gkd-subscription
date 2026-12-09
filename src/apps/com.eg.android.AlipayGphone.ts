@@ -1227,6 +1227,7 @@ export default defineGkdApp({
         {
           key: 91,
           name: '去完成',
+          action: 'clickCenter',
           actionDelay: 3000,
           matches: [
             '[text="去完成"] -n [text!~="查看.*|.*话费.*|.*一笔.*|.*下单.*|.*办理.*|.*完成.*|添加.*|点击.*|天天领.*|.*订.*|成功.*"] - View < @View <n View < [id="task"] < View <n View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
@@ -1237,7 +1238,30 @@ export default defineGkdApp({
         },
         {
           key: 11,
+          name: '上滑',
+          swipeArg: {
+            start: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.75',
+            },
+            end: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.25',
+            },
+            duration: 100,
+          },
+          actionMaximum: 1,
+          matches: [
+            '[text="换一换"] <n View < [id="task"] < View <n @View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          ],
+          excludeMatches: [
+            '[text="去完成"] -n [text!~="查看.*|.*话费.*|.*一笔.*|.*下单.*|.*办理.*|.*完成.*|添加.*|点击.*|天天领.*|.*订.*|成功.*"] - View < @View <n View < [id="task"] < View <n View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          ],
+        },
+        {
+          key: 12,
           name: '换一换',
+          action: 'clickCenter',
           actionDelay: 1000,
           actionMaximum: 4,
           matches: [
@@ -1261,6 +1285,7 @@ export default defineGkdApp({
         {
           key: 92,
           name: '去完成',
+          action: 'clickCenter',
           actionDelay: 3000,
           matches: [
             '[text="去完成"] -n [text~="点击.*个店铺领奖励|天天领出行券包"] - View < @View <n View < [id="task"] < View <n View < WebView < WebView <n FrameLayout < [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
