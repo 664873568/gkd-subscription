@@ -429,7 +429,7 @@ export default defineGkdApp({
           activityIds: ['.plugin.webview.ui.tools.MMWebViewUI'],
         },
         {
-          preKeys: [4,5],
+          preKeys: [4, 5],
           key: 5,
           name: '阅读返回<',
           actionDelay: 7000,
