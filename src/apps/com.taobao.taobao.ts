@@ -57,44 +57,64 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.taobao.themis.container.app.TMSActivity'],
+      activityIds: [
+        'com.taobao.tao.welcome.Welcome',
+        'com.taobao.themis.container.app.TMSActivity',
+      ],
       rules: [
         {
           key: 0,
+          name: '待领',
           matches: [
-            '[text="薅羊毛 赚话费"] >n @[text="O1CN01VQmkCg23mXLrMyROe_!!6000000007298-2-tps-144-144"]',
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+          ],
+          excludeMatches: [
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '每日签到-立即领取',
+          matches: [
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
         {
           key: 2,
+          name: '签到奖励',
           matches: [
-            '[text="薅羊毛 赚话费"] >n @View[clickable=true] > [text="装满啦"]',
+            '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+          ],
+          excludeMatches: [
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
         {
           key: 3,
+          name: '产粮机',
           matches: [
-            '[text="薅羊毛 赚话费"] >n @[id="feedBubble"][clickable=true] > View > [text="签到奖励"]',
+            '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
           excludeMatches: [
-            '[text="薅羊毛 赚话费"] >n [getChild(1).text="薅羊毛赚话费"] +n @[text="立即领取"][clickable=true]',
-            '[text="薅羊毛 赚话费"] >n @View[clickable=true] > [text="装满啦"]',
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
         {
           key: 4,
+          name: '商品点击',
+          action: 'clickCenter',
+          actionDelay: 2000,
           matches: [
-            '[text="薅羊毛 赚话费"] >n @View[clickable=true] > View > [text="商品点击"]',
+            '[text="商品点击"] <n View < @View[clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
           excludeMatches: [
-            '[text="薅羊毛 赚话费"] >n @[id="feedBubble"][clickable=true] > View > [text="签到奖励"]',
-          ],
-        },
-        {
-          preKeys: [4],
-          key: 5,
-          matches: [
-            '[text="薅羊毛 赚话费"] >n [getChild(1).text="薅羊毛赚话费"] +n @[text="立即领取"][clickable=true]',
+            'TextView < @View[clickable=true] - TextView - TextView < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '@[text="立即领取"][clickable=true] <n View < View <n View <n View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="签到奖励"] <n View[index=parent.childCount.minus(1)] < @[id="feedBubble"][clickable=true] <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+            '[text="装满啦"] <n @View[clickable=true] < View <n View <n View < View < WebView < * <n WebView < FrameLayout < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
       ],
