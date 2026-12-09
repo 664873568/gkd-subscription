@@ -1227,7 +1227,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1],
           key: 1,
           name: '看*秒领预约奖励',
           swipeArg: {
@@ -1250,7 +1249,6 @@ export default defineGkdApp({
           activityIds: ['.main.MainActivity'],
         },
         {
-          preKeys: [1],
           key: 2,
           name: '点击领预约奖励',
           action: 'clickCenter',
@@ -1261,19 +1259,24 @@ export default defineGkdApp({
           activityIds: ['.main.MainActivity'],
         },
         {
-          preKeys: [2],
           key: 3,
-          name: '领取金币',
+          name: '一键领取',
           matches: [
-            'HorizontalScrollView > LinearLayout > ViewGroup > ViewGroup > @[desc="领取金币"]',
+            '@[desc="一键领取"][index=parent.childCount.minus(1)] < ViewGroup <n ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
+          ],
+          excludeMatches: [
+            'ImageView < ViewGroup < ViewGroup - @ViewGroup < LinearLayout < HorizontalScrollView < ScrollView - ScrollView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
           ],
         },
         {
-          preKeys: [3],
           key: 4,
-          name: '开心收下',
+          name: '金币领取成功-开心收下',
+          position: {
+            left: 'width * 0.5',
+            top: 'height * 0.675',
+          },
           matches: [
-            '[getChild(0).desc="金币领取成功"] +n ViewGroup > @[desc="开心收下"]',
+            'ImageView < ViewGroup < ViewGroup - @ViewGroup < LinearLayout < HorizontalScrollView < ScrollView - ScrollView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
           ],
         },
         {
@@ -1294,7 +1297,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [5, 6],
           key: 7,
           name: '恭喜预约成功',
           matches: [
@@ -1302,7 +1304,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [5, 6],
           key: 8,
           name: '恭喜预约成功-×',
           position: {
@@ -1315,20 +1316,20 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [7, 8],
           key: 9,
-          name: '恭喜获得惊喜奖励',
+          name: '恭喜获得惊喜奖励-×',
+          action: 'clickCenter',
           matches: [
-            'ViewGroup - @ImageView[width=height] < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
+            'ViewGroup - ViewGroup - @ImageView[width=height] < ViewGroup - ViewGroup < LinearLayout < HorizontalScrollView < ScrollView - ScrollView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
           ],
         },
         {
-          preKeys: [9],
           key: 10,
           name: '返回',
           action: 'back',
-          matches: [
+          anyMatches: [
             '[desc="直接领"] -n [getChild(0).desc="看视频"] - @ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
+            'ViewGroup[index=parent.childCount.minus(1)] - @[desc="一键领取"] < ViewGroup <n ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
           ],
         },
       ],
