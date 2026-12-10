@@ -16,6 +16,7 @@ export default defineGkdApp({
         {
           key: 0,
           name: '天天签到-签到成功|去抽奖',
+          action: 'clickCenter',
           actionDelay: 2000,
           matches: [
             '@[text~="签到成功|去抽奖"][clickable=true] <n View <n View < View < View <n View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
@@ -24,6 +25,7 @@ export default defineGkdApp({
         {
           key: 1,
           name: '达标有礼-去抽奖',
+          action: 'clickCenter',
           actionDelay: 1000,
           matches: [
             '@[text="去抽奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
@@ -38,6 +40,7 @@ export default defineGkdApp({
         {
           key: 2,
           name: '天天签到/达标有礼-点击抽奖',
+          action: 'clickCenter',
           actionDelay: 2000,
           matches: [
             '@[text~="剩余 [1-9]次 抽奖机会"][clickable=true] <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
@@ -61,6 +64,7 @@ export default defineGkdApp({
         {
           key: 4,
           name: '领奖',
+          action: 'clickCenter',
           actionDelay: 2000,
           anyMatches: [
             '@[text~="领奖|可领取|去领奖"][clickable=true] < View <n View < View <n View <n View < View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]', //达标有礼-领奖|本地有礼-可领取|会员有礼-去领奖
@@ -77,6 +81,25 @@ export default defineGkdApp({
           actionDelay: 1000,
           matches: [
             'Image[index=parent.childCount.minus(1)] < @View <n View < View <n View < WebView < WebView < [vid="view_content_container"]',
+          ],
+        },
+        {
+          key: 6,
+          name: '上滑',
+          swipeArg: {
+            start: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.75',
+            },
+            end: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.25',
+            },
+            duration: 100,
+          },
+          actionMaximum: 1,
+          matches: [
+            '[text="去抽奖"][clickable=true] < View <n View < View <n View <n View < @View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
         },
       ],
