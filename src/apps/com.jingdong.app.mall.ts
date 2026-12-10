@@ -2918,7 +2918,7 @@ export default defineGkdApp({
     //功能应用类
     {
       key: 400,
-      name: '开启定位服务-×',
+      name: '京东隐私政策协议-同意并继续',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
