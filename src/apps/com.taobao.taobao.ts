@@ -194,11 +194,10 @@ export default defineGkdApp({
           key: 0,
           name: '任务指引',
           matches: [
-            '@[text~=".*点.*【领取】.*按钮.*"][clickable=true] < LinearLayout < ScrollView <n LinearLayout < [id="android:id/content"]',
+            '@[text~=".*领取.*"][clickable=true] < LinearLayout < ScrollView <n LinearLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '弹窗-×',
           actionDelay: 1000,
@@ -207,13 +206,13 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1],
           key: 2,
-          name: '领取|一键领取优惠',
+          name: '一键领取优惠|领取',
           actionDelay: 2000,
           anyMatches: [
-            '@[text="领取"] <n View < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
             '@TextView - [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+            '@TextView < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+            '@[text="领取"] <n View < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
           ],
           excludeMatches: [
             '@TextView - [id="J_red_dlg_wrap"] <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
@@ -244,7 +243,16 @@ export default defineGkdApp({
           activityIds: ['com.taobao.themis.container.app.TMSActivity'],
         },
         {
+          preKeys: [2],
           key: 5,
+          name: '商品页-<',
+          matches: [
+            '@[desc="返回，按钮"][clickable=true] < FrameLayout < LinearLayout < FrameLayout < LinearLayout < [vid="actionbar_layout"]',
+          ],
+          activityIds: ['com.taobao.themis.container.app.TMSActivity'],
+        },
+        {
+          key: 6,
           name: '任务已完成',
           matches: [
             '@[text="返回"][clickable=true] <n LinearLayout < ScrollView <n LinearLayout < [id="android:id/content"]',
