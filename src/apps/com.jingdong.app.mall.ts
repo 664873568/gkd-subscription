@@ -526,7 +526,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [60,80, 120, 130, 140,200],
+      scopeKeys: [60, 80, 120, 130, 140, 200],
       key: 16,
       name: '通用-返回-看直播',
       forcedTime: 60000,
@@ -539,7 +539,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [60,80, 120, 130, 140,200],
+          preKeys: [60, 80, 120, 130, 140, 200],
           key: 0,
           name: '建议开启边看边听-暂不开启',
           matches: [
@@ -551,7 +551,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 60,80, 120, 140,200],
+          preKeys: [0, 1, 60, 80, 120, 140, 200],
           key: 1,
           action: 'back',
           actionDelay: 6000,
