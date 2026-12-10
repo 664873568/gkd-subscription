@@ -116,6 +116,7 @@ export default defineGkdApp({
             '@[text^="跳过"][clickable=true] <n RelativeLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[text="跳过"] < ViewGroup < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@View[width=height][index=parent.childCount.minus(1)] < RelativeLayout <n RelativeLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="跳过"] < View <n View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout < RelativeLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: ['.commercialization.splash.GeneralAdSplashActivity'],
         },
