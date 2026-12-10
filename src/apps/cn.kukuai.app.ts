@@ -42,15 +42,14 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
-      actionMaximum: 4,
+      actionMaximum: 6,
       resetMatch: 'activity',
       rules: [
         {
           key: 1,
           actionDelay: 2000,
-          anyMatches: [
-            '@Image[clickable=false] -n [text!~="邀请.*"] < View <n ListView <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
-            '@ImageButton[clickable=true] -n [text!~="邀请.*"] < View <n ListView <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
+          matches: [
+            '@[name*="Image"] -n [text!~="邀请.*"] < View <n ListView <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text="立即签到"][clickable=true] <n View < View <n View < WebView < WebView < ViewFactoryHolder < View < View < View < ComposeView < [id="android:id/content"]',
@@ -79,7 +78,8 @@ export default defineGkdApp({
           actionDelay: 2000,
           anyMatches: [
             '[desc="发送"] < @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
-            '@View[clickable=true] - [getChild(0).text="今日推荐"] < View <n ScrollView < View < View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
+            '[desc="发送"] < @View[clickable=true] <n View < View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
+            '@View[clickable=true] - [getChild(0).text~=".*推荐"] < View <n ScrollView < View < View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
       ],
