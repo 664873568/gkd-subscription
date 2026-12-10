@@ -475,7 +475,7 @@ export default defineGkdApp({
           matches: [
             '@[text="取消"][clickable=true] < LinearLayout -n [text="温馨提示"]',
           ],
-          activityIds: ['.ui.MainActivity'],
+          activityIds: ['.ui.MainActivity', 'null'],
         },
       ],
     },
@@ -522,16 +522,9 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          position: {
-            left: 'width * 0.5',
-            top: 'height * 0.96',
-          },
-          actionDelay: 1000,
           anyMatches: [
-            'TextView < View < @View < View - TextView < View <n View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
-            'TextView < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
-            'TextView - Image < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]', //订购屏安宝-立即查看
             '@[vid="iv_dialog_close_one"][clickable=true] <n LinearLayout < [id="android:id/content"]',
+            '@[vid="ivVerticalClose"][clickable=true] <n LinearLayout < RelativeLayout < FrameLayout <n FrameLayout < FrameLayout < ViewGroup < [id="android:id/content"]',
           ],
           activityIds: [
             'null',
@@ -543,15 +536,28 @@ export default defineGkdApp({
     },
     {
       key: 52,
-      name: '广告-×',
+      name: '弹窗广告-×-加载',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
-          matches: ['[getChild(1).name$="Image"] + @TextView[clickable=true]'],
-          activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
+          position: {
+            left: 'width * 0.5',
+            top: 'height * 0.96',
+          },
+          actionDelay: 1000,
+          anyMatches: [
+            'TextView[index=parent.childCount.minus(1)] < View < @View < View - TextView < View <n View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
+            'TextView[index=parent.childCount.minus(1)] < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
+            'TextView[index=parent.childCount.minus(1)] - Image < View < @View < View - TextView < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]', //订购屏安宝-立即查看
+          ],
+          activityIds: [
+            'null',
+            '.ui.MainActivity',
+            'com.mpaas.mriver.integration.MriverActivityBase$Main',
+          ],
         },
       ],
     },
@@ -565,11 +571,11 @@ export default defineGkdApp({
       rules: [
         {
           position: {
-            left: 'width * 0.094',
-            top: 'height * 0.302',
+            left: 'width * 0.093',
+            top: 'height * 0.305',
           },
           matches: [
-            'View > @View > View > [text="开启系统通知，优惠券活动不错过"] + [text="立即开启"]',
+            '[text="立即开启"] - [text="开启系统通知，优惠券活动不错过"] < @View < View < View <n View < View < WebView < WebView <n FrameLayout < [vid="mr_pc_container"]',
           ],
           activityIds: ['com.mpaas.mriver.integration.MriverActivityBase$Main'],
         },
