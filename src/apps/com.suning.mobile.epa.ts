@@ -35,6 +35,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '去完成',
           actionDelay: 2000,
           matches: [
             '[getChild(0).text="去完成"] - [getChild(0).getChild(0).text!~="去中国移动领话费|去星选商城下.*单"] < View < @View[clickable=true] <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
@@ -52,6 +53,7 @@ export default defineGkdApp({
         },
         {
           key: 2,
+          name: '<',
           actionDelay: 5000,
           matches: [
             '[text~="今日头条.*|UC.*|百度|快手|飞猪|番茄畅听|同程旅行|YY.*|.*APP.*|.*领.*|淘宝.*|.*苏.*|.*酷.*|闲鱼.*|美团|QQ音乐|微博.*|.*任务.*|.*虎牙|一刻相册.*"][vid="title"] -n @[vid="imageView_backToPreviousPage"][clickable=true] < [vid="layout_header"] < [vid="h5_base_layout"]',
@@ -75,6 +77,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 11,
+          name: '签到领大额红包',
           matches: [
             '[text~="签到领[0-9]+(积分|元红包)"] < @View[clickable=true] <n View <n View < [id="mainViewWrapper"] <n View < View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
@@ -82,7 +85,9 @@ export default defineGkdApp({
         {
           preKeys: [11],
           key: 12,
+          name: '<',
           action: 'back',
+          actionDelay: 5000,
           matches: [
             '@[name~=".*ImageButton|.*TextView"][clickable=true] < View < View < View <n View < View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
           ],
@@ -103,6 +108,7 @@ export default defineGkdApp({
       rules: [
         {
           preKeys: [0],
+          name: '星选商城-<',
           actionDelay: 6000,
           matches: [
             '@ImageButton[clickable=true] < View < View < View < [id="home-page"] < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
@@ -120,6 +126,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
+          name: '一键领取',
           actionDelay: 5000,
           matches: [
             '[text~="[0-9]+金币"] -n @ImageButton[clickable=true] <n View <n View <n View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
@@ -144,6 +151,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '天天领现金-<',
           actionDelay: 5000,
           matches: [
             '[text="天天领现金"] - @ImageButton[clickable=true] < View < View < View < View <n View < [id="app"] < View < WebView < WebView < FrameLayout < [vid="h5_base_layout"]',
@@ -157,6 +165,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          name: '视频',
           matches: [
             '[vid="tab_name"] <n [vid="normal_tab"] < @[vid="tab4"][clickable=true] <n [vid="tab_container"] < [vid="home_tab_layout"] <n [vid="layout_base"]',
           ],
@@ -164,6 +173,7 @@ export default defineGkdApp({
         },
         {
           key: 2,
+          name: '领现金',
           actionDelay: 5000,
           matches: [
             '[text="领现金"][vid="item_text"] <n LinearLayout < @ViewGroup[clickable=true] <n LinearLayout <n FrameLayout < LinearLayout < [vid="pull_content_layout"]',
