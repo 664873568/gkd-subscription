@@ -526,7 +526,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [60, 120, 130, 140],
+      scopeKeys: [60,80, 120, 130, 140,200],
       key: 16,
       name: '通用-返回-看直播',
       forcedTime: 60000,
@@ -539,11 +539,11 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [60, 120, 130, 140],
+          preKeys: [60,80, 120, 130, 140,200],
           key: 0,
           name: '建议开启边看边听-暂不开启',
           matches: [
-            '@[text="暂不开启"][vid="jd_dialog_pos_button"][clickable=true] < [vid="ll_btns"] -n [text="建议开启边看边听"][vid="jd_dialog_title"]',
+            '@[text="暂不开启"][clickable=true] < LinearLayout -n [text="建议开启边看边听"] < LinearLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'com.jd.lib.mylive.view.activity.VideoLiveRoomActivity',
@@ -551,7 +551,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 60, 120, 140],
+          preKeys: [0, 1, 60,80, 120, 140,200],
           key: 1,
           action: 'back',
           actionDelay: 6000,
@@ -935,10 +935,9 @@ export default defineGkdApp({
       rules: [
         {
           anyMatches: [
-            '[text="趣尝鲜五谷鲜鸡蛋15枚"] +n @[text="领券抢"][clickable=true] <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '[text="15枚鲜蛋"] <n View + @[text="领券抢"][clickable=true] <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '[text="4.90"] <n View <n View + @[text="领券抢购"][clickable=true] <n View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '[text="4.90"] <n View <n View + @[text="领券抢购"][clickable=true] <n View < View < View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="领券抢购"] < View -n [text="趣尝鲜五谷鲜鸡蛋15枚"] < View <n View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '[text="4.90"] <n View <n View + @[text="领券抢购"] <n View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '[text="4.90"] <n View <n View + @[text="领券抢购"] <n View < View < View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           activityIds: [
             'com.jd.lib.ttt.page.TTTMultiPageActivity',
@@ -2253,8 +2252,8 @@ export default defineGkdApp({
           key: 140,
           actionDelay: 2000,
           anyMatches: [
-            '@[text="去完成"][clickable=true] -2 [text!~=".*砸金蛋机会"] -2 [text!~="看视频赚现金|逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@[text="去完成"][clickable=true] -2 [text!~=".*砸金蛋机会"] -2 [text!~="看视频赚现金|逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"][clickable=true] -2 [text!~=".*砸金蛋机会"] -2 [text!~="逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"][clickable=true] -2 [text!~=".*砸金蛋机会"] -2 [text!~="逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
             '[text="0153164076a67fc0"] < @View[clickable=true] <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
@@ -2278,12 +2277,12 @@ export default defineGkdApp({
           key: 141,
           actionDelay: 2000,
           anyMatches: [
-            '@[text="去完成"][clickable=true] -2 [text~=".*砸金蛋机会"] -2 [text!~="看视频赚现金|逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@[text="去完成"][clickable=true] -2 [text~=".*砸金蛋机会"] -2 [text!~="看视频赚现金|逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"][clickable=true] -2 [text~=".*砸金蛋机会"] -2 [text!~="逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"][clickable=true] -2 [text~=".*砸金蛋机会"] -2 [text!~="逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -2 [text!~=".*砸金蛋机会"] -2 [text!~="看视频赚现金|逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@[text="去完成"][clickable=true] -2 [text!~=".*砸金蛋机会"] -2 [text!~="看视频赚现金|逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"][clickable=true] -2 [text!~=".*砸金蛋机会"] -2 [text!~="逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"][clickable=true] -2 [text!~=".*砸金蛋机会"] -2 [text!~="逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
@@ -2342,8 +2341,8 @@ export default defineGkdApp({
             '@[text~="砸一下 \\\\(剩余[1-9][0-9]*次\\\\)"][clickable=true] <n View < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -2 [text~=".*砸金蛋机会"] -2 [text!~="看视频赚现金|逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@[text="去完成"][clickable=true] -2 [text~=".*砸金蛋机会"] -2 [text!~="看视频赚现金|逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"][clickable=true] -2 [text~=".*砸金蛋机会"] -2 [text!~="逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"][clickable=true] -2 [text~=".*砸金蛋机会"] -2 [text!~="逛市民服务领京豆|下单抽大奖|签到领无门槛红包"] -n [text="做任务"] < View <n View <n View <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '[text="02760480480fb046"] < @View[clickable=true] <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
@@ -2962,9 +2961,26 @@ export default defineGkdApp({
             '@[text="稍后处理"][clickable=true] < LinearLayout -n [text~="手机存储空间.*不足"] < LinearLayout < [id="android:id/content"]',
           ],
           activityIds: [
+            '.MainFrameActivity',
             'com.jd.lib.ttt.page.TTTMultiPageActivity',
             'com.jd.lib.babel.view.activity.BabelActivity',
           ],
+        },
+      ],
+    },
+    {
+      key: 403,
+      name: '开启定位服务-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[desc="关闭"][clickable=true] - FrameLayout > LinearLayout > [text="开启定位服务"]',
+          ],
+          activityIds: ['.MainFrameActivity'],
         },
       ],
     },
