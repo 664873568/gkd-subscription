@@ -200,7 +200,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -n [text~="频道内开麦发言.*s"] < View < View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言.*s|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言.*s|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
             '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
@@ -270,7 +270,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -n [text="频道内发言"] < View < View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text!~="频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言.*s|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
             '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
@@ -367,7 +367,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -n [text="访问指定频道"] < View < View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text!~="访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言.*s|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
             '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
