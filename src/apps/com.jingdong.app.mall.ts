@@ -2918,6 +2918,38 @@ export default defineGkdApp({
     //功能应用类
     {
       key: 400,
+      name: '开启定位服务-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="同意并继续"][clickable=true] -n [text="京东隐私政策协议"] < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.main.PrivacyActivity'],
+        },
+      ],
+    },
+    {
+      key: 401,
+      name: '开启定位服务-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[desc="关闭"][clickable=true] - FrameLayout > LinearLayout > [text="开启定位服务"]',
+          ],
+          activityIds: ['.MainFrameActivity'],
+        },
+      ],
+    },
+    {
+      key: 402,
       name: '去开启通知-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -2932,7 +2964,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 401,
+      key: 403,
       name: '申请通知权限-取消',
       forcedTime: 60000,
       matchRoot: true,
@@ -2949,7 +2981,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 402,
+      key: 404,
       name: '手机存储空间*不足-稍后处理',
       forcedTime: 60000,
       matchRoot: true,
@@ -2965,22 +2997,6 @@ export default defineGkdApp({
             'com.jd.lib.ttt.page.TTTMultiPageActivity',
             'com.jd.lib.babel.view.activity.BabelActivity',
           ],
-        },
-      ],
-    },
-    {
-      key: 403,
-      name: '开启定位服务-×',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: [
-            '@[desc="关闭"][clickable=true] - FrameLayout > LinearLayout > [text="开启定位服务"]',
-          ],
-          activityIds: ['.MainFrameActivity'],
         },
       ],
     },
