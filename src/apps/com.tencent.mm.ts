@@ -200,6 +200,15 @@ export default defineGkdApp({
           ],
           activityIds: ['.ui.LauncherUI'],
         },
+        {
+          key: 6,
+          action: 'back',
+          actionDelay: 6000,
+          matches: [
+            '@[text="登录"][clickable=true] < RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.plugin.account.ui.WelcomeActivity'],
+        },
       ],
     },
     {
@@ -406,7 +415,7 @@ export default defineGkdApp({
           key: 1,
           name: '临时入口',
           matches: [
-            '[text*="临时入口"] < LinearLayout <n LinearLayout < LinearLayout < [vid="root_view"]',
+            'RecyclerView > RelativeLayout[index=parent.childCount.minus(1)] >n [text*="临时入口"] < LinearLayout <n LinearLayout < LinearLayout < [vid="root_view"]',
           ],
           activityIds: ['.ui.chatting.AppBrandServiceChattingUI'],
         },
