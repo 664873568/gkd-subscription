@@ -50,7 +50,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '[text="跳过广告"][vid="splash_ad_txt_skip"] <n @LinearLayout < FrameLayout <n RelativeLayout < FrameLayout < FrameLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
+            '[text="跳过广告"][vid="splash_ad_txt_skip"] <n @LinearLayout < FrameLayout <n RelativeLayout < * < FrameLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
           activityIds: [
             '.ActivityWelcome',
