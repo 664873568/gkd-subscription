@@ -220,7 +220,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2],
           key: 3,
           name: '商品弹窗',
           action: 'back',
@@ -237,6 +236,7 @@ export default defineGkdApp({
           key: 4,
           name: '返回-<',
           action: 'back',
+          actionDelay: 2000,
           matches: [
             '[text="返回"] < @View[clickable=true] < View < View < View <n View <n WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
