@@ -2193,7 +2193,7 @@ export default defineGkdApp({
     //https://pro.m.jd.com/mall/active/34bpxyqcsNkowPnSfyhS1c11qwga/index.html
     {
       key: 130,
-      name: '天天开盲盒-去浏览',
+      name: '签到开盲盒-去浏览',
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
