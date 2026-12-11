@@ -2107,7 +2107,7 @@ export default defineGkdApp({
           key: 2,
           name: '二级广告页-< ×',
           matches: [
-            '[text="网页无法打开"] - @ImageView[width=height][clickable=true] - ImageView < LinearLayout < RelativeLayout < [id="android:id/content"]',
+            'TextView - @ImageView[width=height][clickable=true] - ImageView < LinearLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
