@@ -138,7 +138,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [70, 80, 120, 130,140, 200],
+          preKeys: [70, 80, 120, 130, 140, 200],
           key: 6,
           name: '看视频',
           action: 'back',
