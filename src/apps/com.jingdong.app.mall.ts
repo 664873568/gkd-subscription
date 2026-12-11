@@ -47,7 +47,7 @@ export default defineGkdApp({
           key: 3,
           action: 'back',
           matches: [
-            '@[desc="返回"][clickable=true] +n RelativeLayout > [text="看视频赚现金" || text="去京东金融领京豆" || text$="签到领现金" || text=" "]',
+            '@[desc="返回"][clickable=true] +n RelativeLayout > [text="看视频赚现金" || text="去京东金融领京豆" || text$="签到领现金"]',
           ],
         },
         {
@@ -128,16 +128,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [80, 120],
-          key: 4,
-          name: 'JoyAI',
-          action: 'back',
-          actionDelay: 6000,
-          matches: [
-            '@TextView[clickable=true] - TextView < View < View < [id="joyai-root"] < View < WebView < *',
-          ],
-        },
-        {
           preKeys: [80, 130],
           key: 5,
           name: '圈子',
@@ -148,7 +138,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [70, 80, 120, 130, 200],
+          preKeys: [70, 80, 120, 130,140, 200],
           key: 6,
           name: '看视频',
           action: 'back',
@@ -261,7 +251,7 @@ export default defineGkdApp({
           preKeys: [80, 81],
           key: 1,
           action: 'back',
-          actionDelay: 11000,
+          actionDelay: 21000,
           matches: [
             '@[desc="返回"][clickable=true] <n RelativeLayout < RelativeLayout <n RelativeLayout < DrawerLayout < RelativeLayout < [id="android:id/content"]',
           ],
@@ -329,7 +319,7 @@ export default defineGkdApp({
           preKeys: [80, 81],
           key: 2,
           action: 'back',
-          actionDelay: 11000,
+          actionDelay: 21000,
           matches: [
             '@ImageView[desc="返回"][clickable=true] < RelativeLayout <n [vid="root_layout"]',
           ],
@@ -357,7 +347,7 @@ export default defineGkdApp({
           preKeys: [80, 81],
           key: 4,
           action: 'back',
-          actionDelay: 11000,
+          actionDelay: 21000,
           matches: [
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
@@ -391,7 +381,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20, 80, 81, 90, 130, 140, 160, 200],
+          preKeys: [20, 90, 130, 140, 160, 200],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -700,7 +690,7 @@ export default defineGkdApp({
             left: 'width * 0.5',
             top: 'height * 0.6',
           },
-          actionDelay: 3000,
+          actionDelay: 2000,
           matches: [
             '[id="horizontal-read"] <n @View[clickable=true] < View < View < [id="app"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
@@ -2199,11 +2189,11 @@ export default defineGkdApp({
         },
       ],
     },
-    //26.08.20-27.08.18 权益中心-签到开盲盒
+    //26.08.20-27.08.18 权益中心-签到开盲盒-天天开盲盒
     //https://pro.m.jd.com/mall/active/34bpxyqcsNkowPnSfyhS1c11qwga/index.html
     {
       key: 130,
-      name: '签到开盲盒-去浏览',
+      name: '天天开盲盒-去浏览',
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
@@ -2216,12 +2206,21 @@ export default defineGkdApp({
       rules: [
         {
           key: 11,
+          name: '一键领取盲盒奖品',
+          matches: [
+            '@Button[text="一键领取盲盒奖品"][clickable=true] < View <n View < View <n [name$="Dialog"] < [name$="Dialog"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 12,
+          name: '点击领取',
           matches: [
             '@Button[text="点击领取" || desc="点击领取"][clickable=true] <n View <n [name$="Dialog"] < [name$="Dialog"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
         {
           key: 130,
+          name: '去浏览',
           anyMatches: [
             '@[desc$="去浏览" || text$="去浏览"][clickable=true] <n View <n [name$="Dialog"] < [name$="Dialog"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '@[desc$="去浏览" || text$="去浏览"][clickable=true] <n View <n View <n [name$="Dialog"] < [name$="Dialog"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
@@ -2468,16 +2467,27 @@ export default defineGkdApp({
           name: '半屏弹窗-×',
           actionDelay: 1000,
           matches: [
+            'ImageView - ViewGroup < @Button[desc="关闭"][clickable=true] < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.bundle.aigclib.poplayer.JDAiChatActivity'],
+        },
+        {
+          preKeys: [160],
+          key: 12,
+          name: '半屏弹窗-×-搜索页',
+          actionDelay: 1000,
+          matches: [
             '[text="关闭"] < @View[clickable=true] < View <n View < View < [id="mkt-fe-root"] < View < WebView < *',
           ],
           activityIds: ['com.jd.lib.aigc.activity.AiHelpHomeActivity'],
         },
         {
           preKeys: [11, 160],
-          key: 12,
+          key: 13,
           name: '返回<',
           actionDelay: 1000,
-          matches: [
+          anyMatches: [
+            '@[desc="返回"][clickable=true] < RelativeLayout < RelativeLayout < LinearLayout < LinearLayout <n FrameLayout < FrameLayout < ViewGroup < DrawerLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
             '[desc="返回"] < @ViewGroup[clickable=true] < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < RelativeLayout < FrameLayout < RelativeLayout < LinearLayout < LinearLayout <n FrameLayout < FrameLayout < ViewGroup < DrawerLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
           ],
           activityIds: ['com.jd.lib.search.view.Activity.ProductListActivity'],
