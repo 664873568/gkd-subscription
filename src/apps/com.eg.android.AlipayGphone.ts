@@ -28,7 +28,6 @@ export default defineGkdApp({
             '@ImageView[id$="tiny_half_close"][clickable=true] <n LinearLayout < FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < [id="android:id/content"]',
             '@TextView[clickable=true] - TextView < View < View < View - [id="app"] < View < WebView < WebView <n [desc*="180020010001260977"] < FrameLayout < [id="android:id/content"]',
           ],
-          ],
         },
         {
           preKeys: [0, 1, 20, 100],
