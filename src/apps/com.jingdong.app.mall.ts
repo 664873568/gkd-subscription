@@ -1932,7 +1932,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '恭喜您获得-去首页领取',
+          name: '恭喜您获得-去首页领取|开心收下',
           matches: [
             '@TextView[index=parent.childCount.minus(1)][clickable=true] - [getChild(0).text~=".*京豆"] <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
@@ -1955,17 +1955,11 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 4,
-          name: '恭喜您获得-开心收下',
-          matches: [
-            '@TextView[index=parent.childCount.minus(1)][clickable=true] - [getChild(0).text~=".*京豆"] <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-          ],
-        },
-        {
-          preKeys: [4],
+          preKeys: [1],
           key: 5,
           name: '返回-<',
           action: 'back',
+          actionDelay: 5000,
           anyMatches: [
             '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
             '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < FrameLayout < LinearLayout < ViewGroup < [id="android:id/content"]',
