@@ -21,7 +21,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20,61],
+          preKeys: [20, 61],
           key: 0,
           name: '半屏广告-×',
           anyMatches: [
