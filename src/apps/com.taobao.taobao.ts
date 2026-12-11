@@ -200,7 +200,6 @@ export default defineGkdApp({
         {
           key: 1,
           name: '弹窗-×',
-          actionDelay: 1000,
           matches: [
             '@TextView - [id="J_red_dlg_wrap"] <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
           ],
@@ -208,7 +207,6 @@ export default defineGkdApp({
         {
           key: 2,
           name: '一键领取优惠|领取',
-          actionDelay: 2000,
           anyMatches: [
             '@TextView - [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
             '@TextView < View < [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
@@ -223,7 +221,6 @@ export default defineGkdApp({
           key: 3,
           name: '商品弹窗',
           action: 'back',
-          actionDelay: 2000,
           matches: [
             '@[vid="fl_tt_detail_inside_container"] <n LinearLayout <n FrameLayout < FrameLayout < LinearLayout <n FrameLayout < LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -236,7 +233,6 @@ export default defineGkdApp({
           key: 4,
           name: '返回-<',
           action: 'back',
-          actionDelay: 2000,
           matches: [
             '[text="返回"] < @View[clickable=true] < View < View < View <n View <n WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
@@ -246,6 +242,7 @@ export default defineGkdApp({
           preKeys: [2],
           key: 5,
           name: '商品页-<',
+          action: 'back',
           matches: [
             '@[desc="返回，按钮"][clickable=true] < FrameLayout < LinearLayout < FrameLayout < LinearLayout < [vid="actionbar_layout"]',
           ],
