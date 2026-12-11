@@ -76,7 +76,7 @@ export default defineGkdApp({
           key: 10,
           actionDelay: 2000,
           matches: [
-            '@[text="去完成"][clickable=true] -n [text!~="收藏任意频道|频道内开麦发言.*s|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="收藏任意频道|频道内开麦发言|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
             '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
@@ -153,7 +153,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -n [text~="收藏任意频道"] < View < View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text!~="收藏任意频道|频道内开麦发言.*s|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="收藏任意频道|频道内发言|频道内开麦发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
             '@[text="立即签到"][clickable=true] <n View < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@TextView[clickable=true] - View < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '[text="签到"] <n @View[clickable=true] <n View < View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
@@ -184,76 +184,6 @@ export default defineGkdApp({
     },
     {
       key: 12,
-      name: '每日任务-去完成-频道内开麦发言*s',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.MainActivity'],
-      rules: [
-        {
-          key: 0,
-          name: '去完成',
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"][clickable=true] -n [text~="频道内开麦发言.*s"] < View < View <n View <n View <n View <n View < [id="root"]',
-          ],
-          excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言.*s|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
-            '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '@[desc="Image Asset 13"] <n View < View <n View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          name: '提示-确定跳转至新频道-确定',
-          matches: [
-            '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 2,
-          name: '提示-确定跳转至新频道-确定-加载',
-          position: {
-            left: 'width * 0.75',
-            top: 'height * 0.88',
-          },
-          actionDelay: 2000,
-          matches: [
-            '@View[childCount=1][index=parent.childCount.minus(1)] - TextView - View - View - TextView < View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [0, 1, 2],
-          key: 3,
-          name: '麦克风按钮',
-          actionDelay: 2000,
-          matches: [
-            '@[desc="麦克风按钮"][clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [3],
-          key: 4,
-          name: '返回',
-          action: 'back',
-          actionDelay: 61000,
-          matches: [
-            '[text^="直播间号"] - @View[clickable=true] - View[clickable=true] - View[clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 13,
       name: '每日任务-去完成-频道内发言',
       forcedTime: 60000,
       matchRoot: true,
@@ -269,7 +199,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -n [text="频道内发言"] < View < View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言.*s|频道内发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="频道内发言|频道内开麦发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
             '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
@@ -350,7 +280,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
+      key: 13,
       name: '每日任务-去完成-访问指定频道',
       forcedTime: 60000,
       matchRoot: true,
@@ -366,7 +296,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -n [text="访问指定频道"] < View < View <n View <n View <n View <n View < [id="root"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言.*s|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
+            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言|访问指定频道|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
             '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
             '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
@@ -404,6 +334,76 @@ export default defineGkdApp({
           name: '返回',
           action: 'back',
           actionDelay: 2000,
+          matches: [
+            '[text^="直播间号"] - @View[clickable=true] - View[clickable=true] - View[clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 14,
+      name: '每日任务-去完成-频道内开麦发言',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.MainActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] -n [text~="频道内开麦发言"] < View < View <n View <n View <n View <n View < [id="root"]',
+          ],
+          excludeMatches: [
+            '@[text="去完成"][clickable=true] -n [text!~="频道内开麦发言|赠送红贝壳礼物"] < View <n View <n View <n View <n View <n View < [id="root"]',
+            '@[text$="打开"][clickable=true] <n View <n View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[text="领奖励"][clickable=true] <n View <n View <n View <n View <n View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@[desc="Image Asset 13"] <n View < View <n View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View <n View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '提示-确定跳转至新频道-确定',
+          matches: [
+            '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 2,
+          name: '提示-确定跳转至新频道-确定-加载',
+          position: {
+            left: 'width * 0.75',
+            top: 'height * 0.88',
+          },
+          actionDelay: 2000,
+          matches: [
+            '@View[childCount=1][index=parent.childCount.minus(1)] - TextView - View - View - TextView < View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="确定"][clickable=true] <n View -n [text="提示"] < View < View <n View < [id="root"] < View < WebView < WebView < ViewGroup < ViewFactoryHolder < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0, 1, 2],
+          key: 3,
+          name: '麦克风按钮',
+          actionDelay: 2000,
+          matches: [
+            '@[desc="麦克风按钮"][clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [3],
+          key: 4,
+          name: '返回',
+          action: 'back',
+          actionDelay: 61000,
           matches: [
             '[text^="直播间号"] - @View[clickable=true] - View[clickable=true] - View[clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
