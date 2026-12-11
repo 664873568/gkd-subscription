@@ -187,8 +187,9 @@ export default defineGkdApp({
           key: 4,
           action: 'back',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
             '@[desc="关闭"][clickable=true] <n ViewGroup < FrameLayout < FrameLayout < ViewGroup <n FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[desc="关闭"][clickable=true] <n ViewGroup < FrameLayout < FrameLayout < ViewGroup <n FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
