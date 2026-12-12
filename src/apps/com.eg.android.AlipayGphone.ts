@@ -11,9 +11,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
-      ],
+      activityIds: ['com.alipay.mobile.nebulax.xriver.activity.XRiverActivity'],
       rules: [
         {
           key: 0,
@@ -26,7 +24,9 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [10, 18, 20, 30, 40, 50, 52, 61, 70, 91, 100,402,403,404,405],
+      scopeKeys: [
+        10, 18, 20, 30, 40, 50, 52, 61, 70, 91, 100, 402, 403, 404, 405,
+      ],
       key: 1,
       name: '通用-返回-scopeKeys',
       forcedTime: 60000,
@@ -51,7 +51,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 20, 100,402,403,404,405],
+          preKeys: [0, 1, 20, 100, 402, 403, 404, 405],
           key: 1,
           name: '任务完成 返回领奖>',
           action: 'back',
@@ -61,7 +61,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 40, 50, 52,402,403,404,405],
+          preKeys: [0, 2, 40, 50, 52, 402, 403, 404, 405],
           key: 2,
           name: '已浏览完成 返回>',
           action: 'back',
@@ -70,7 +70,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 3, 18,402,403,404,405],
+          preKeys: [0, 3, 18, 402, 403, 404, 405],
           key: 3,
           name: '奖励已发放 立即去抽奖',
           action: 'back',
@@ -1549,7 +1549,7 @@ export default defineGkdApp({
             'View - @TextView[width=height][clickable=true] < View < View - TextView < View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '[text="+50"] <n @View <n View <n View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
             '@TextView[clickable=true] - [text="50"] <n View < View <n View < View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
-            '@TextView[clickable=true] - [text="50"] <n View <n View < View <n View < View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]'
+            '@TextView[clickable=true] - [text="50"] <n View <n View < View <n View < View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
         },
       ],
