@@ -455,7 +455,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2,501],
+          preKeys: [0, 2, 501],
           key: 1,
           matches: [
             '@[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
