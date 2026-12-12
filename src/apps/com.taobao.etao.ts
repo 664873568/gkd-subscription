@@ -59,7 +59,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 1,
+          key: 2,
           name: '弹窗-×-恭喜获得-去使用-加载',
           matches: [
             '@[id$="DIALOG"] <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
