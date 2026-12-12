@@ -181,6 +181,24 @@ export default defineGkdApp({
         },
       ],
     },
+    //看视频-com.shu.priory.internal.reward.RewardPortraitADActivity
+    {
+      key: 50,
+      name: '*秒后即可领取奖励-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          actionDelay: 5000,
+          matches: [
+            '@[vid="ifly_skip_close"][clickable=true] <n LinearLayout <n RelativeLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.shu.priory.internal.reward.RewardPortraitADActivity'],
+        },
+      ],
+    },
     //首页广告类
     {
       key: 501,
@@ -191,7 +209,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '[vid="main_frame_container"] > [vid="id_content"] > [vid="homepage_root_layout"] > [vid="home_swipe_refresh"]',
+            '[vid="home_swipe_refresh"] < [vid="homepage_root_layout"] < [vid="id_content"] < [vid="main_frame_container"]',
           ],
           activityIds: ['.webview.WebHybridActivity'],
         },
