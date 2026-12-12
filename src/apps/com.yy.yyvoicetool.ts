@@ -242,7 +242,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2,3],
+          preKeys: [0, 1, 2, 3],
           key: 4,
           name: '点击表情',
           actionDelay: 2000,
