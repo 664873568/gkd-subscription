@@ -90,7 +90,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,30],
+          preKeys: [0, 30],
           key: 1,
           actionDelay: 5000,
           anyMatches: [

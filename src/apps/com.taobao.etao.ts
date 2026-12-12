@@ -69,7 +69,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1,2],
+          preKeys: [0, 1, 2],
           key: 3,
           name: '逛大促会场',
           action: 'back',
