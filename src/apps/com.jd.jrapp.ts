@@ -2618,8 +2618,8 @@ export default defineGkdApp({
           key: 220,
           actionDelay: 2000,
           anyMatches: [
-            '@[text="去完成"][clickable=true] < View - [text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
-            '@[text="去完成"][clickable=true] < View - [getChild(1).text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
+            '@[text="去完成"][clickable=true] < View -(1,3) [text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
+            '@[text="去完成"][clickable=true] < View -(1,3) [getChild(1).text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -2629,8 +2629,8 @@ export default defineGkdApp({
             '[text="余额"] <n View <n @[id^="bubble-ci-"][clickable=true] <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] < View - [text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
-            '@[text="去完成"][clickable=true] < View - [getChild(1).text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
+            '@[text="去完成"][clickable=true] < View -(1,3) [text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
+            '@[text="去完成"][clickable=true] < View -(1,3) [getChild(1).text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -2640,8 +2640,8 @@ export default defineGkdApp({
             '[id="bbf-page"] < View < View < WebView < * < [vid="webview"] < [vid="web_all"] + * @Button[clickable=true] < [vid="common_webview_navbar_left"]',
           ],
           excludeMatches: [
-            '@[text="去完成"][clickable=true] < View - [text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
-            '@[text="去完成"][clickable=true] < View - [getChild(1).text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
+            '@[text="去完成"][clickable=true] < View -(1,3) [text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
+            '@[text="去完成"][clickable=true] < View -(1,3) [getChild(1).text~="现金0.0[0-9]元"] <n View < View <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
             '[text="余额"] <n View <n @[id^="bubble-ci-"][clickable=true] <n View < View <n View <n [id="bbf-page"] < View < View < WebView < * < [vid="webview"]',
           ],
         },
