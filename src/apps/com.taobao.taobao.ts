@@ -220,8 +220,8 @@ export default defineGkdApp({
         {
           key: 3,
           name: '商品弹窗',
+          fastQuery: true,
           action: 'back',
-          fastQuery: 'true',
           matches: [
             '@[vid="fl_tt_detail_inside_container"] <n LinearLayout <n FrameLayout < FrameLayout < LinearLayout <n FrameLayout < LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
