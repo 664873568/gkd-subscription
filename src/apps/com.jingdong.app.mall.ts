@@ -927,7 +927,7 @@ export default defineGkdApp({
           anyMatches: [
             '@[text="领券抢购"] < View -n [text="趣尝鲜五谷鲜鸡蛋15枚"] < View <n View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '[text="4.90"] <n View <n View + @[text="领券抢购"] <n View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '[text="4.90"] <n View <n View + @[text="领券抢购"] <n View < View < View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '[text="4.90"] <n View <n View + @[text="领券抢购"] <n View < View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           activityIds: [
             'com.jd.lib.ttt.page.TTTMultiPageActivity',
@@ -3016,7 +3016,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="跳过"] < [desc="跳过"][clickable=true] <n RelativeLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="跳过"] < [desc="跳过"][clickable=true] <n RelativeLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['.MainFrameActivity'],
         },
