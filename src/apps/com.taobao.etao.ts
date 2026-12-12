@@ -24,30 +24,10 @@ export default defineGkdApp({
         },
       ],
     },
-    //签到领钱
+    //福狸中心
     {
       key: 10,
-      name: '签到领钱-签到',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.taobao.sns.tms.CommonTMSActivity',
-        'com.taobao.sns.activity.ISWebViewActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '[text="签到"] - @View[getChild(2).text="?元"] < View < View < View <n View < [id="J_u_root"] < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 11,
-      name: '签到领钱-浏览任务',
+      name: '福狸中心-浏览任务',
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
@@ -60,6 +40,7 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           anyMatches: [
+            '[text="签到"] - @View[getChild(2).text="?元"] < View < View < View <n View < [id="J_u_root"] < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text!~="去中国移动逛逛"] - @[getChild(2).text="最高1元"] < View < View <n View <n View < [id="J_u_root"] < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text!~="去中国移动逛逛"] - @[getChild(2).text="最高1元"] < View <n View <n View < [id="J_u_root"] < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
@@ -78,8 +59,18 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1],
-          key: 2,
+          key: 1,
+          name: '弹窗-×-恭喜获得-去使用-加载',
+          matches: [
+            '@[id$="DIALOG"] <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@Image[width=height] <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0, 1,2],
+          key: 3,
           name: '逛大促会场',
           action: 'back',
           actionDelay: 5000,
@@ -89,22 +80,22 @@ export default defineGkdApp({
         },
         {
           preKeys: [0],
-          key: 3,
+          key: 4,
           name: '去点淘领红包',
           matches: [
             '[text="下载/打开APP"] < @View[clickable=true] <n View < View <n View < View < [id="ice-container"] < WebView < * <n WebView < RelativeLayout - [vid="tms_title_bar"]',
           ],
         },
         {
-          preKeys: [0, 3],
-          key: 4,
+          preKeys: [0, 4],
+          key: 5,
           name: '正在离开一淘，打开',
           matches: [
             '[getChild(0).getChild(1).text="提示"] + [getChild(0).getChild(0).getChild(0).text^="正在离开一淘"] + [vid="buttonPanel"] > LinearLayout > @[text="打开"][clickable=true]',
           ],
         },
         {
-          key: 5,
+          key: 6,
           name: '返回',
           actionDelay: 3000,
           matches: [
@@ -112,7 +103,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 6,
+          key: 7,
           name: '领取',
           actionDelay: 2000,
           anyMatches: [
