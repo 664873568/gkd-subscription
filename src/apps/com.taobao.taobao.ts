@@ -221,6 +221,7 @@ export default defineGkdApp({
           key: 3,
           name: '商品弹窗',
           action: 'back',
+          fastQuery: 'true',
           matches: [
             '@[vid="fl_tt_detail_inside_container"] <n LinearLayout <n FrameLayout < FrameLayout < LinearLayout <n FrameLayout < LinearLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -231,7 +232,7 @@ export default defineGkdApp({
         {
           preKeys: [3],
           key: 4,
-          name: '返回-<',
+          name: '淘金币-返回-<',
           action: 'back',
           matches: [
             '[text="返回"] < @View[clickable=true] < View < View < View <n View <n WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
