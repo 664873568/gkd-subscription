@@ -532,9 +532,12 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text^="跳过"][vid="btn_skip"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout <n RelativeLayout < FrameLayout < [vid="fragment_container"]',
+            '@[text^="跳过"][vid="btn_skip"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout <n RelativeLayout < FrameLayout < [vid="fragment_container" || id="android:id/content"]',
           ],
-          activityIds: ['.app.ui.activity.LaunchAdActivity'],
+          activityIds: [
+            '.app.ui.activity.LaunchAdActivity',
+            '.app.ui.activity.LauncherActivity',
+          ],
         },
       ],
     },
