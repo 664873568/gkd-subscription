@@ -15,8 +15,8 @@ export default defineGkdApp({
         {
           key: 0,
           action: 'back',
-          actionDelay: 10000,
-          matchTime: 11000,
+          actionDelay: 16000,
+          matchTime: 17000,
           matches: [
             '@[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
           ],
@@ -71,7 +71,7 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
-          actionDelay: 10000,
+          actionDelay: 15000,
           matches: [
             '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"]',
           ],
@@ -137,7 +137,7 @@ export default defineGkdApp({
       resetMatch: 'app',
       rules: [
         {
-          actionDelay: 7000,
+          actionDelay: 8000,
           matches: [
             '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="哈啰.*想要打开.*"][vid="event_title"]',
           ],
