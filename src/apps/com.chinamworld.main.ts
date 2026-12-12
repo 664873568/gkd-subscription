@@ -84,16 +84,18 @@ export default defineGkdApp({
         {
           key: 0,
           name: '去看看',
+          actionDelay: 2000,
           matches: [
             '@[text="去看看"][clickable=true] -n [text="您还没有补签卡"] < View < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
-          preKeys: [30],
+          preKeys: [0,30],
           key: 1,
           actionDelay: 5000,
-          matches: [
+          anyMatches: [
             '@[desc="返回"][vid="web_back"][clickable=true] < [vid="web_title_container"]',
+            '@[desc="返回"][clickable=true] < View < View < [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
       ],
