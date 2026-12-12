@@ -115,8 +115,9 @@ export default defineGkdApp({
           preKeys: [12],
           key: 13,
           actionDelay: 1000,
-          matches: [
+          anyMatches: [
             '[desc="发送"] < @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
+            '[desc="发送"] < @View[clickable=true] <n View < View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
       ],
