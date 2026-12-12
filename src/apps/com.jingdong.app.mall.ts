@@ -600,14 +600,14 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 2,3],
+          preKeys: [1, 2, 3],
           key: 3,
           matches: [
             '@[desc="关闭"][clickable=true] - [desc="更多"] < LinearLayout <n LinearLayout < LinearLayout <n RelativeLayout <n LinearLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [1, 2,3],
+          preKeys: [1, 2, 3],
           key: 4,
           name: '退出游戏',
           matches: [
