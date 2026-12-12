@@ -149,22 +149,8 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 2,
-          name: '二级广告页×<',
-          actionDelay: 11000,
-          anyMatches: [
-            '@ImageView[id$="dp_close_iv"][width=height][clickable=true] < LinearLayout < RelativeLayout < [id="android:id/content"]',
-            'View - TextView - @View[clickable=true] - View < RelativeLayout < LinearLayout < RelativeLayout < [id="android:id/content"]',
-            '@ImageView[width=height][clickable=true] - RelativeLayout <n RelativeLayout < RelativeLayout < LinearLayout < RelativeLayout < [id="android:id/content"]',
-          ],
-          activityIds: [
-            'com.beizi.ad.v2.activity.BZDpActivity',
-            'com.baidu.mobads.sdk.api.AppActivity',
-          ],
-        },
-        {
           preKeys: [0],
-          key: 3,
+          key: 2,
           actionDelay: 11000,
           matches: [
             'View - @ImageView[clickable=true] - TextView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
@@ -172,7 +158,7 @@ export default defineGkdApp({
           activityIds: ['com.qq.e.ads.ADActivity'],
         },
         {
-          key: 4,
+          key: 3,
           matches: [
             '@Button[text="领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
@@ -479,6 +465,16 @@ export default defineGkdApp({
         },
         {
           key: 2,
+          name: '二级广告页×<',
+          actionDelay: 11000,
+          anyMatches: [
+            'View - TextView - @View[clickable=true] - View < RelativeLayout < LinearLayout < RelativeLayout < [id="android:id/content"]',
+            '@ImageView[width=height][clickable=true] - RelativeLayout <n RelativeLayout < RelativeLayout < LinearLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.baidu.mobads.sdk.api.AppActivity'],
+        },
+        {
+          key: 3,
           name: '*奖励-跳过',
           matches: [
             '@[text="跳过"][clickable=true] <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
@@ -489,7 +485,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 3,
+          key: 4,
           name: '恭喜获得奖励-跳过',
           matches: [
             '@[text="跳过"][clickable=true] < RelativeLayout < RelativeLayout <n RelativeLayout < [id="android:id/content"]',
@@ -499,7 +495,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 4,
+          key: 5,
           name: '×',
           anyMatches: [
             '@ImageView[clickable=true] < RelativeLayout < RelativeLayout <n RelativeLayout < [id="android:id/content"]',
@@ -511,7 +507,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 5,
+          key: 6,
           matches: [
             'TextView - @ImageView[clickable=true] <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
           ],
@@ -522,6 +518,7 @@ export default defineGkdApp({
       ],
     },
     //看视频-com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity
+    //看视频-com.beizi.ad.v2.activity.BZDpActivity
     {
       key: 50,
       name: '看视频-关闭',
@@ -529,7 +526,10 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity'],
+      activityIds: [
+        'com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity',
+        'com.beizi.ad.v2.activity.BZDpActivity',
+      ],
       rules: [
         {
           key: 0,
@@ -557,6 +557,21 @@ export default defineGkdApp({
         },
         {
           key: 3,
+          name: '半屏弹窗-×',
+          matches: [
+            '@ImageView[id$="close_iv"][width=height][clickable=true] <n RelativeLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 4,
+          name: '二级广告页-<',
+          actionDelay: 11000,
+          matches: [
+            '@ImageView[id$="dp_close_iv"][width=height][clickable=true] < LinearLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 5,
           name: '关闭',
           anyMatches: [
             '@[text="已经获得奖励 ｜ 关闭"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
@@ -890,6 +905,7 @@ export default defineGkdApp({
           key: 5,
           name: '×-立即获取|免费获取',
           anyMatches: [
+            '@ImageView[clickable=true] - [text="免费获取"] < LinearLayout <n RelativeLayout <n FrameLayout < [id="android:id/content"]',
             'ImageView < ViewGroup < @ViewGroup[clickable=true] < [desc="close_button"] <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
             'ImageView < ViewGroup < @ViewGroup[clickable=true] < [desc="close_button"] <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
             'ImageView < ViewGroup < @ViewGroup[clickable=true] < [desc="close_button"] <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout <n FrameLayout < [id="android:id/content"]',
