@@ -451,7 +451,7 @@ export default defineGkdApp({
           key: 2,
           name: '二级广告页-< ×',
           action: 'back',
-          actionDelay: 2000,
+          actionDelay: 7000,
           matches: [
             '@[vid="noah_close_icon"][clickable=true] - [vid="noah_titleView"] - [vid="noah_back_icon"] < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
