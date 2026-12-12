@@ -868,12 +868,12 @@ export default defineGkdApp({
           activityIds: ['.live.LiveDummyActivity'],
         },
         {
-          preKeys: [0],
           key: 6,
           name: '看1次短视频*3',
-          action: 'clickCenter',
           actionDelay: 1000,
-          matches: ['@ImageView < [desc="任务完成 返回领取,关闭,按钮"]'],
+          matches: [
+            '@ImageView < [desc~="(领取成功|任务完成 返回领取)，关闭，按钮"] <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
           activityIds: ['com.ss.android.excitingvideo.ExcitingVideoActivity'],
         },
         {
@@ -1029,7 +1029,7 @@ export default defineGkdApp({
             top: 'height * 0.8',
           },
           matches: [
-            '@HorizontalScrollView > LinearLayout > ViewGroup[childCount=6][index=1 || index=3]',
+            'TextureView < FrameLayout <n @ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
           ],
           excludeMatches: [
             'HorizontalScrollView > LinearLayout[childCount=2] > ViewGroup > ViewGroup > ViewGroup + @ViewGroup + ViewGroup',
@@ -1059,7 +1059,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2, 3],
           key: 3,
           name: '金币预约成功-我知道了-×',
           matches: [
@@ -1067,12 +1066,14 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 5],
           key: 4,
           name: '明天*点可领-返回',
           action: 'back',
           matches: [
-            '@[desc~="明天[0-9]+点可领"] <n ViewGroup <n ViewGroup < ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
+            '@[desc~="明天.*点可领"] <n ViewGroup <n ViewGroup < ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
+          ],
+          excludeMatches: [
+            '@ImageView[width=height] <n ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < [vid="root_layout"]',
           ],
         },
         {
