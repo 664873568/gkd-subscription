@@ -16,7 +16,7 @@ export default defineGkdApp({
           key: 0,
           action: 'back',
           actionDelay: 10000,
-          matchDelay: 1000,
+          matchTime: 11000,
           matches: [
             '@[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
           ],
@@ -26,7 +26,7 @@ export default defineGkdApp({
           preKeys: [0, 1],
           key: 1,
           action: 'back',
-          matchTime: 1000,
+          matchTime: 500,
           matches: ['[id="android:id/content"]'],
           activityIds: ['com.miui.applicationlock.AppLockActivity'],
         },
@@ -37,13 +37,14 @@ export default defineGkdApp({
       name: '请用指纹解锁-快应用',
       forcedTime: 60000,
       matchRoot: true,
-      matchTime: 1000,
+      matchTime: 2000,
       resetMatch: 'app',
       activityIds: ['com.miui.applicationlock.AppLockActivity'],
       rules: [
         {
           key: 0,
           action: 'back',
+          actionDelay: 1000,
           matches: [
             '[text="用于打开快应用服务框架"][vid="face_lock_error_tv"] - @[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
           ],
@@ -52,7 +53,7 @@ export default defineGkdApp({
           preKeys: [0, 1],
           key: 1,
           action: 'back',
-          matchTime: 1000,
+          matchTime: 500,
           matches: ['[id="android:id/content"]'],
           activityIds: ['com.miui.applicationlock.AppLockActivity'],
         },
