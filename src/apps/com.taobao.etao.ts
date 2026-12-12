@@ -45,7 +45,6 @@ export default defineGkdApp({
             '[text!~="去中国移动逛逛"] - @[getChild(2).text="最高1元"] < View <n View <n View < [id="J_u_root"] < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[text="签到"] - @View[getChild(2).text="?元"] < View < View < View <n View < [id="J_u_root"] < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '@Image[width=height] <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text!~="去中国移动逛逛"] - @[text="领取"] <n View <n View <n View < [id="J_u_root"] < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '[text!~="去中国移动逛逛"] - @[text="领取"] <n View < View <n View <n View < [id="J_u_root"] < View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
@@ -196,13 +195,28 @@ export default defineGkdApp({
       name: '更新提示',
       forcedTime: 60000,
       matchRoot: true,
-      matchTime: 10000,
       actionMaximum: 1,
       resetMatch: 'app',
       rules: [
         {
           matches: ['@[text="取消"] + [text="好,升级"]'],
           activityIds: ['.app.homev4.HomeV4Activity'],
+        },
+      ],
+    },
+    {
+      key: 41,
+      name: '发现新版本-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      resetMatch: 'app',
+      rules: [
+        {
+          matches: [
+            '[text="下次再说"][vid="btn_later"] -n [text……="发现新版本"][vid="tv_title"] <n ViewGroup - @[vid="iv_close"][clickable=true] < ViewGroup < [id="android:id/content"]',
+          ],
+          activityIds: ['com.taobao.sns.tms.CommonTMSActivity'],
         },
       ],
     },
