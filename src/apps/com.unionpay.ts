@@ -95,9 +95,9 @@ export default defineGkdApp({
               x: 'screenWidth*0.5',
               y: 'screenHeight*0.25',
             },
-            duration: 100,
+            duration: 500,
           },
-          actionMaximum: 1,
+          actionMaximum: 2,
           matches: [
             '[text="去抽奖"][clickable=true] < View <n View < View <n View <n View < @View < [id="app"] < View < WebView < WebView < [vid="view_content_container"]',
           ],
