@@ -2290,6 +2290,24 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 407,
+      name: '存储卡空间不足-忽略',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="忽略"][clickable=true] < LinearLayout <n LinearLayout < [id="android:id/content"]',
+          ],
+          activityIds: [
+            'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          ],
+        },
+      ],
+    },
     //首页广告类
     {
       key: 501,
