@@ -196,6 +196,7 @@ export default defineGkdApp({
           preKeys: [0, 1, 2, 3, 4, 5],
           key: 5,
           action: 'back',
+          actionDelay: 2000,
           matches: [
             '@[text="微信"][vid="icon_tv"] <n LinearLayout < RelativeLayout < LinearLayout < RelativeLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -209,6 +210,15 @@ export default defineGkdApp({
             '@[text="登录"][clickable=true] < RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
           activityIds: ['.plugin.account.ui.WelcomeActivity'],
+        },
+        {
+          key: 7,
+          action: 'back',
+          actionDelay: 6000,
+          matches: [
+            '@[vid="actionbar_up_indicator"][clickable=true] - RelativeLayout > LinearLayout > LinearLayout > [text="登录微信"]',
+          ],
+          activityIds: ['.plugin.account.ui.SimpleLoginUI'],
         },
       ],
     },
