@@ -214,7 +214,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '[text="下次再说"][vid="btn_later"] -n [text……="发现新版本"][vid="tv_title"] <n ViewGroup - @[vid="iv_close"][clickable=true] < ViewGroup < [id="android:id/content"]',
+            '[text="下次再说"][vid="btn_later"] -n [text^="发现新版本"][vid="tv_title"] <n ViewGroup - @[vid="iv_close"][clickable=true] < ViewGroup < [id="android:id/content"]',
           ],
           activityIds: ['com.taobao.sns.tms.CommonTMSActivity'],
         },
