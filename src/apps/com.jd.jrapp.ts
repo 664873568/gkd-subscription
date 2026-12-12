@@ -584,7 +584,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '组件登录有礼-领取并喂猪',
           anyMatches: [
@@ -594,7 +593,25 @@ export default defineGkdApp({
           ],
         },
         {
+          preKeys: [0],
           key: 2,
+          name: '组件登录有礼-领取并喂猪-加载',
+          position: {
+            left: 'width * 0.5',
+            top: 'height * 0.5',
+          },
+          actionDelay: 1000,
+          matches: [
+            'TextView <n @View[clickable=true] -n TextView < View <n View <n View < View < View < WebView < * < [vid="webview"]',
+          ],
+          excludeMatches: [
+            '@[text="领取并喂猪"][clickable=true] <n View < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[text="领取并喂猪"][clickable=true] <n View < View < View <n View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[text="领取并喂猪"][clickable=true] <n View < View < View < View <n View < View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
+        {
+          key: 3,
           name: '明日再来-×',
           actionDelay: 5000,
           anyMatches: [
