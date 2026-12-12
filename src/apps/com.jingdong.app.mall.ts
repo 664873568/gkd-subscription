@@ -584,7 +584,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 120],
+          preKeys: [0, 120],
           key: 1,
           actionDelay: 6000,
           matches: [
@@ -592,7 +592,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 200],
+          preKeys: [0, 200],
           key: 2,
           actionDelay: 51000,
           matches: [
@@ -600,15 +600,14 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 2],
+          preKeys: [1, 2,3],
           key: 3,
-          name: '知道啦',
           matches: [
-            '@[text="知道啦"][clickable=true] - LinearLayout - ImageView - ViewGroup < ViewGroup < [id="android:id/content"]',
+            '@[desc="关闭"][clickable=true] - [desc="更多"] < LinearLayout <n LinearLayout < LinearLayout <n RelativeLayout <n LinearLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [1, 2],
+          preKeys: [1, 2,3],
           key: 4,
           name: '退出游戏',
           matches: [
