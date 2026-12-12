@@ -433,6 +433,7 @@ export default defineGkdApp({
     },
     //浏览赚*省钱豆
     {
+      scopeKeys: [501],
       key: 32,
       name: '省钱豆-查看账单',
       forcedTime: 60000,
@@ -454,7 +455,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2],
+          preKeys: [0, 2,501],
           key: 1,
           matches: [
             '@[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
@@ -625,6 +626,7 @@ export default defineGkdApp({
           key: 5,
           anyMatches: [
             '@[text^="省钱豆"][clickable=true] <n View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@[text^="省钱豆"][clickable=true] <n [name$="View"] <n View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
             '@[text^="省钱豆"][clickable=true] <n View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < LinearLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
