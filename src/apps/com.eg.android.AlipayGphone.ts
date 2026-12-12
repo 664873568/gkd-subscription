@@ -1386,7 +1386,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [92],
-          key: 12,
+          key: 13,
           name: '返回-<21s',
           action: 'back',
           actionDelay: 21000,
