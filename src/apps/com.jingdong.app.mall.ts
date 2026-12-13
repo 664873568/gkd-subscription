@@ -344,8 +344,16 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [80, 81],
+          preKeys: [3],
           key: 4,
+          action: 'back',
+          matches: [
+            '[text="back"] < @View[clickable=true] + [text="PLUS会员"] <n View < View < View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [80, 81],
+          key: 5,
           action: 'back',
           actionDelay: 21000,
           matches: [
@@ -357,8 +365,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 4],
-          key: 5,
+          preKeys: [3, 5],
+          key: 6,
           name: '放弃优惠',
           matches: [
             '@Button[text="放弃优惠"][clickable=true] <n View < Dialog < View <n View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
@@ -557,6 +565,16 @@ export default defineGkdApp({
           matches: [
             'ImageView < @[desc="关闭直播间"][clickable=true] < ViewGroup < FrameLayout <n FrameLayout < FrameLayout <n [id="android:id/content"]',
           ],
+        },
+        {
+          preKeys: [200],
+          key: 3,
+          action: 'back',
+          actionDelay: 6000,
+          matches: [
+            'ImageView - ViewGroup < @[desc="返回"][clickable=true] < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.jd.lib.mylive.predict.view.activity.LiveNewPredictActivity'],
         },
       ],
     },
@@ -2130,30 +2148,20 @@ export default defineGkdApp({
         },
         {
           key: 3,
-          name: '我知道了',
+          name: '我知道了|明天继续-×',
           matches: [
-            '[text="我知道了"] < @View[clickable=true] <n View <n View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
+            '@TextView[clickable=true] - TextView < View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
+            '[text="立即签到"] < @View[clickable=true] <n View <n View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
             '@[text="开心收下"][clickable=true] <n View <n View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
             '@[text="开心收下"][clickable=true] <n View < View <n View < View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
         {
           key: 4,
-          name: '明天继续',
-          matches: [
-            '[text="明天继续"] < @View[clickable=true] <n View <n View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
-          ],
-          excludeMatches: [
-            '@[text="开心收下"][clickable=true] <n View <n View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
-            '@[text="开心收下"][clickable=true] <n View < View <n View < View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
-          ],
-        },
-        {
-          key: 5,
           name: '攒经验 ›',
-          actionDelay: 2000,
+          actionDelay: 3000,
           anyMatches: [
             '@[text="攒经验 ›"][clickable=true] < View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '@[text="攒经验 ›"][clickable=true] < View <n View <n View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
