@@ -63,7 +63,6 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [1, 41],
       key: 2,
       name: '库库签到活动-去完成-与库库聊聊热门话题',
       forcedTime: 60000,
@@ -73,9 +72,8 @@ export default defineGkdApp({
       activityIds: ['.MainActivity'],
       rules: [
         {
-          preKeys: [1, 41],
-          key: 11,
           actionDelay: 2000,
+          actionMaximum: 1,
           anyMatches: [
             '[desc="发送"] < @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
             '[desc="发送"] < @View[clickable=true] <n View < View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
@@ -109,15 +107,6 @@ export default defineGkdApp({
           actionDelay: 1000,
           matches: [
             '[text="召唤科研专家"] < @View[clickable=true] < View <n View < View < View < View < ComposeView < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [12],
-          key: 13,
-          actionDelay: 1000,
-          anyMatches: [
-            '[desc="发送"] < @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
-            '[desc="发送"] < @View[clickable=true] <n View < View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
       ],
@@ -199,6 +188,10 @@ export default defineGkdApp({
           actionDelay: 5000,
           matches: [
             '[desc="领积分"] < @View[clickable=true] < View <n View < View <n View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '[desc="发送"] < @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
+            '[desc="发送"] < @View[clickable=true] <n View < View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
           activityIds: ['.MainActivity'],
         },
