@@ -1819,7 +1819,7 @@ export default defineGkdApp({
               x: 'screenWidth*0.5',
               y: 'screenHeight*0.25',
             },
-            duration: 200,
+            duration: 500,
           },
           actionCd: 2000,
           actionMaximum: 8,
@@ -1835,7 +1835,7 @@ export default defineGkdApp({
             left: 'width * 0.9',
             top: 'height * 0.08',
           },
-          actionDelay: 20000,
+          actionDelay: 25000,
           matches: [
             'View[height<0] < ViewGroup - View < ViewGroup - View - ViewGroup < ViewGroup <n ViewGroup < ViewGroup < @ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
