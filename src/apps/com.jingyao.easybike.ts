@@ -634,7 +634,16 @@ export default defineGkdApp({
           ],
         },
         {
+          preKeys: [0],
           key: 2,
+          name: '半屏弹窗-×-立即下载',
+          matches: [
+            '[text="立即下载"] - View < @FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 3,
           name: '领奖成功，已到账-×',
           anyMatches: [
             '@[vid="ivClose"][clickable=true] <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
