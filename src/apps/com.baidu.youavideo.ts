@@ -347,7 +347,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [6, 7],
+          preKeys: [6],
           key: 8,
           actionDelay: 2000,
           matches: [
@@ -356,7 +356,7 @@ export default defineGkdApp({
           activityIds: ['.imageedit.ui.view.activity.ImageEditShareActivity'],
         },
         {
-          preKeys: [8],
+          preKeys: [7,8],
           key: 9,
           matches: [
             '@[vid="title_bar_left_img"][clickable=true] < ViewGroup < LinearLayout < LinearLayout < FrameLayout < FrameLayout < ViewGroup < [id="android:id/content"]',
