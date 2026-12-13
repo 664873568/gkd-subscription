@@ -409,6 +409,18 @@ export default defineGkdApp({
             '[text^="直播间号"] - @View[clickable=true] - View[clickable=true] - View[clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
           ],
         },
+        {
+          preKeys: [3],
+          key: 5,
+          name: '返回',
+          action: 'back',
+          matches: [
+            '[text^="直播间号"] - @View[clickable=true] - View[clickable=true] - View[clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[desc="麦克风按钮"][clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
       ],
     },
     {
