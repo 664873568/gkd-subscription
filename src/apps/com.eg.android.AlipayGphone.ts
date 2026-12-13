@@ -99,7 +99,7 @@ export default defineGkdApp({
         {
           preKeys: [5],
           key: 6,
-          name: '返回-<',
+          name: '返回-<²',
           action: 'back',
           actionMaximum: 1,
           matches: [
