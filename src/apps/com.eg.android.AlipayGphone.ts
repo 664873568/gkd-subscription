@@ -115,7 +115,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [7, 61,91],
+          preKeys: [7, 61, 91],
           key: 7,
           name: '支付有礼-<',
           action: 'back',
@@ -159,7 +159,9 @@ export default defineGkdApp({
           matches: [
             'ImageView[id$="back_btn"] < LinearLayout < @FrameLayout[clickable=true] < LinearLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.alipay.android.living.activity.LivingDetailActivity'],
+          activityIds: [
+            'com.alipay.android.living.activity.LivingDetailActivity',
+          ],
         },
         {
           key: 12,

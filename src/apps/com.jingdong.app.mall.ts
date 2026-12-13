@@ -574,7 +574,9 @@ export default defineGkdApp({
           matches: [
             'ImageView - ViewGroup < @[desc="返回"][clickable=true] < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.jd.lib.mylive.predict.view.activity.LiveNewPredictActivity'],
+          activityIds: [
+            'com.jd.lib.mylive.predict.view.activity.LiveNewPredictActivity',
+          ],
         },
       ],
     },
