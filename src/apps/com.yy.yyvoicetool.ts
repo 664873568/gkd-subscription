@@ -412,7 +412,7 @@ export default defineGkdApp({
         {
           preKeys: [3],
           key: 5,
-          name: '返回',
+          name: '没有麦克风按钮-返回',
           action: 'back',
           matches: [
             '[text^="直播间号"] - @View[clickable=true] - View[clickable=true] - View[clickable=true] <n View < View < View < ComposeView < ViewGroup <n FrameLayout < [id="android:id/content"]',
