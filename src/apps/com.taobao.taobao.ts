@@ -234,6 +234,7 @@ export default defineGkdApp({
           key: 4,
           name: '淘金币-返回-<',
           action: 'back',
+          actionDelay: 2000,
           matches: [
             '[text="返回"] < @View[clickable=true] < View < View < View <n View <n WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
@@ -244,6 +245,7 @@ export default defineGkdApp({
           key: 5,
           name: '商品页-<',
           action: 'back',
+          actionDelay: 2000,
           matches: [
             '@[desc="返回，按钮"][clickable=true] < FrameLayout < LinearLayout < FrameLayout < LinearLayout < [vid="actionbar_layout"]',
           ],
