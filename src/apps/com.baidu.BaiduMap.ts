@@ -1693,7 +1693,7 @@ export default defineGkdApp({
     //看视频-com.qumeng.advlib.ui.front.InciteADActivity
     {
       key: 80,
-      name: '看视频-体验APP，提前拿奖励-×',
+      name: '看视频-体验APP，提前拿奖励|完成APP安装，即可领取奖励-×',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -1702,7 +1702,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '点击打开',
+          name: '点击打开|扭动/点击下载',
           actionDelay: 2000,
           matches: [
             'View < LinearLayout < @RelativeLayout[clickable=true] < FrameLayout <n LinearLayout < RelativeLayout < FrameLayout <n RelativeLayout < LinearLayout < [id="android:id/content"]',
@@ -1717,9 +1717,9 @@ export default defineGkdApp({
         },
         {
           key: 2,
-          name: '去体验拿奖励',
+          name: '去体|下载验拿奖励',
           matches: [
-            '@[text="去体验拿奖励"][clickable=true] <n LinearLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text~="去(体验|下载)拿奖励"][clickable=true] <n LinearLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -2180,7 +2180,7 @@ export default defineGkdApp({
           name: '提示-立即下载',
           actionDelay: 5000,
           matches: [
-            'TextView - TextView @TextView[clickable=true] -n [text="提示"] - ImageView[width=height] - ImageView < RelativeLayout < LinearLayout < [id="android:id/content"]',
+            'TextView - TextView - @TextView[clickable=true] - [text="是否要下载此应用？"] - TextView - [text="提示"] - ImageView[width=height] - ImageView < RelativeLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
