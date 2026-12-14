@@ -314,6 +314,23 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 401,
+      name: '剪贴板信息-取消',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      matchTime: 10000,
+      resetMatch: 'app',
+      rules: [
+        {
+          matches: [
+            '@[text="取消"][clickable=true] < LinearLayout < ScrollView - * [text="剪贴板信息"]',
+          ],
+          activityIds: ['com.alibaba.triver.container.TriverMainActivity'],
+        },
+      ],
+    },
     //首页广告类
     {
       key: 500,
