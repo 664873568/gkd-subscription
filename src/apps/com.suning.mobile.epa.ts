@@ -428,11 +428,42 @@ export default defineGkdApp({
     //首页功能类
     {
       key: 40,
+      name: '隐私政策和用户协议-同意并进入',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      resetMatch: 'app',
+      rules: [
+        {
+          matches: [
+            '@[text="同意并进入"][vid="tv_statement_accept"][clickable=true] < LinearLayout < LinearLayout - ScrollView > LinearLayout > [text="隐私政策和用户协议"][vid="tv_statement"]',
+          ],
+          activityIds: ['.ui.init.StatementActivity'],
+        },
+      ],
+    },
+    {
+      key: 41,
+      name: '拓展功能选项-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      resetMatch: 'app',
+      rules: [
+        {
+          matches: [
+            'ImageView < @[vid="personal_setting_close"][clickable=true] - [text="拓展功能选项"][vid="personal_setting_head"]',
+          ],
+          activityIds: ['.ui.init.StatementActivity'],
+        },
+      ],
+    },
+    {
+      key: 42,
       name: '立即升级-×',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      matchTime: 10000,
       resetMatch: 'activity',
       rules: [
         {
@@ -448,12 +479,11 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 41,
+      key: 43,
       name: '开启通知-×',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      matchTime: 10000,
       resetMatch: 'activity',
       rules: [
         {
@@ -467,13 +497,44 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 44,
+      name: '获取您的剪切板信息-不允许',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="不允许"][vid="dialog_leftbtn"][clickable=true] < LinearLayout -n [text="星图金融想获取您的剪切板信息，用于打开活动页"][vid="dialog_myhint_content"]',
+          ],
+          activityIds: ['.launcher.LauncherActivity'],
+        },
+      ],
+    },
+    {
+      key: 45,
+      name: '去应用市场评分-不再提示',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="不再提示"][vid="appstore_score_no_pop_btn"][clickable=true] -n [text="去应用市场评分"][vid="appstore_score_goto_appstore_btn"]',
+          ],
+          activityIds: ['.launcher.LauncherActivity'],
+        },
+      ],
+    },
     //首页广告类
     {
       key: 51,
       name: '首页广告-×',
       forcedTime: 60000,
       matchRoot: true,
-      matchTime: 10000,
       resetMatch: 'activity',
       rules: [
         {
