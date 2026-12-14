@@ -1392,7 +1392,7 @@ export default defineGkdApp({
     },
     //26.11.19-26.12.18 阿肥寻宝记-财富抽抽乐
     {
-      key: 100,
+      key: 110,
       name: '财富抽抽乐-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -1422,7 +1422,7 @@ export default defineGkdApp({
     },
     //26.12.07-26.12.31 叠叠乐赢红包
     {
-      key: 110,
+      key: 120,
       name: '叠叠乐赢红包-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -1431,7 +1431,7 @@ export default defineGkdApp({
       activityIds: ['com.alipay.mobile.nebulax.xriver.activity.XRiverActivity'],
       rules: [
         {
-          key: 110,
+          key: 0,
           name: '去完成',
           actionDelay: 2000,
           matches: [
@@ -1439,8 +1439,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [110],
-          key: 11,
+          preKeys: [0],
+          key: 1,
           name: '已完成 立即返回 >',
           action: 'back',
           actionDelay: 16000,
@@ -1450,7 +1450,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 12,
+          key: 2,
           name: '去抽取',
           matches: [
             '@[text="去抽取"] <n View <n View < View - [text="叠叠乐赢红包"] < View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
@@ -1463,7 +1463,7 @@ export default defineGkdApp({
     },
     //26.12.14-26.12.27 暖冬疯狂碰友节
     {
-      key: 120,
+      key: 130,
       name: '暖冬疯狂碰友节-抽美食',
       forcedTime: 60000,
       matchRoot: true,
