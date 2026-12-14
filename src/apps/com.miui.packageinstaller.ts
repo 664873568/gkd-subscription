@@ -15,7 +15,7 @@ export default defineGkdApp({
         {
           actionDelay: 5000,
           matches: [
-            '@[text="取消"][clickable=true] - [text="验证"] < [vid="buttonPanel"] - * [text$="频繁安装应用"][vid="title"]',
+            '@[text="取消"][clickable=true] - [text="验证"] < LinearLayout - * [text$="频繁安装应用"][vid="title"]',
           ],
           activityIds: [
             'com.miui.packageInstaller.InstallStart',
@@ -36,7 +36,7 @@ export default defineGkdApp({
         {
           actionDelay: 5000,
           matches: [
-            '@[text="禁止安装"][clickable=true] - [text="允许"] < [vid="buttonPanel"] - * [vid="app_title"]',
+            '@[text="禁止安装"][clickable=true] - [text="允许"] < LinearLayout - * [vid="app_title"]',
           ],
           activityIds: [
             'com.miui.packageInstaller.NewInstallerPrepareActivity',
@@ -56,7 +56,7 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 3000,
           matches: [
-            '[text="禁止安装"] - @[text="允许"][clickable=true] < [vid="buttonPanel"] - * [text="飞猪旅行" || text="酷我音乐" || text="喜马拉雅"][vid="app_title"]',
+            '[text="禁止安装"] - @[text="允许"][clickable=true] < LinearLayout - * [text="飞猪旅行" || text="酷我音乐" || text="喜马拉雅"][vid="app_title"]',
           ],
           activityIds: [
             'com.miui.packageInstaller.NewInstallerPrepareActivity',
@@ -78,6 +78,27 @@ export default defineGkdApp({
           matches: ['@[text="完成"][vid="start_button"][clickable=true]'],
           activityIds: [
             'com.miui.packageInstaller.ui.normalmode.InstallProgressActivity',
+          ],
+        },
+      ],
+    },
+    {
+      key: 3,
+      name: '存储空间不足-确定',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          actionDelay: 5000,
+          matches: [
+            '@[text="确定"][clickable=true] < LinearLayout - * [text="存储空间不足"][vid="message"]',
+          ],
+          activityIds: [
+            'com.miui.packageInstaller.InstallStart',
+            'com.miui.packageInstaller.NewInstallerPrepareActivity',
+            'com.miui.packageInstaller.ui.InstallPrepareAlertActivity',
           ],
         },
       ],
