@@ -153,6 +153,7 @@ export default defineGkdApp({
           excludeMatches: [
             'ImageView[desc="￼"] - @[desc="特价"] - [desc="首页"]',
             '[desc="￼"] - [desc="￼"] - View - [desc="搜索"] - View - [desc="￼"] - [desc="首页"] - @[desc="特价"] - [desc="￼"] < View',
+            '[desc="￼"] - [desc="￼"] - View - [desc="搜索"] - View - [desc="￼"] - [desc="秒送"] - [desc="首页"] - @[desc="￼"] < View',
           ],
         },
         {
@@ -162,6 +163,7 @@ export default defineGkdApp({
           anyMatches: [
             'ImageView[desc="￼"] - @[desc="特价"] - [desc="首页"]',
             '[desc="￼"] - [desc="￼"] - View - [desc="搜索"] - View - [desc="￼"] - [desc="首页"] - @[desc="特价"] - [desc="￼"] < View',
+            '[desc="￼"] - [desc="￼"] - View - [desc="搜索"] - View - [desc="￼"] - [desc="秒送"] - [desc="首页"] - @[desc="￼"] < View',
           ],
         },
         {
