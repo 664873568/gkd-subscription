@@ -193,7 +193,7 @@ export default defineGkdApp({
         {
           actionDelay: 5000,
           matches: [
-            '@[vid="ifly_skip_close"][clickable=true] <n LinearLayout <n RelativeLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
+            '@[vid="ifly_skip_close"][clickable=true] <n LinearLayout <n RelativeLayout < FrameLayout < LinearLayout <n [id="android:id/content"]',
           ],
           activityIds: [
             'com.shu.priory.internal.reward.RewardPortraitADActivity',
