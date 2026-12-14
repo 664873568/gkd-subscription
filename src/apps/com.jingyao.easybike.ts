@@ -77,6 +77,13 @@ export default defineGkdApp({
             '@[vid="ivClose"][clickable=true] - RelativeLayout >n [text="签到成功，"][vid="tvAdRewardTip"]',
           ],
         },
+        {
+          key: 4,
+          name: '签到-去领取',
+          matches: [
+            '@[text="去领取"][clickable=true] <n [id="welfare_sign_module"] <n View <n [id="app"] <n WebView < WebView < [vid="web_layout"]',
+          ],
+        },
       ],
     },
     //[id="welfare_surprise_tasks"]
