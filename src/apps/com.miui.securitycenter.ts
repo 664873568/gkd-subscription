@@ -16,7 +16,6 @@ export default defineGkdApp({
           key: 0,
           action: 'back',
           actionDelay: 16000,
-          matchTime: 17000,
           matches: [
             '@[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
           ],
@@ -45,7 +44,6 @@ export default defineGkdApp({
           key: 0,
           action: 'back',
           actionDelay: 5000,
-          matchTime: 6000,
           matches: [
             '[text="用于打开快应用服务框架"][vid="face_lock_error_tv"] - @[text="请用指纹解锁"][vid="face_lock_tip"] <n LinearLayout < ScrollView < ViewGroup <n [id="android:id/content"]',
           ],
