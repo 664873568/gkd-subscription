@@ -539,7 +539,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="知道了"][vid="ok_btn"][clickable=true] - LinearLayout > [text="未成年模式"][vid="title"]',
+            '@[text="知道了"][vid="ok_btn"][clickable=true] - LinearLayout > [text="未成年模式"][vid="title"] < LinearLayout < LinearLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'com.yy.mobile.ui.common.JsSupportWebAcitivity',
