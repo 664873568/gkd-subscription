@@ -410,7 +410,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3],
+          preKeys: [0, 1, 2],
           key: 5,
           name: '没有麦克风按钮-返回',
           action: 'back',
