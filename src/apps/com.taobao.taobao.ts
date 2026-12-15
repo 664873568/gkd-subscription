@@ -6,7 +6,7 @@ export default defineGkdApp({
   groups: [
     //天猫超市
     {
-      key: 0,
+      key: 10,
       name: '天猫超市-好运签-做任务',
       forcedTime: 60000,
       matchRoot: true,
@@ -51,7 +51,7 @@ export default defineGkdApp({
     },
     //薅羊毛 赚话费
     {
-      key: 10,
+      key: 20,
       name: '薅羊毛 赚话费',
       forcedTime: 60000,
       matchRoot: true,
@@ -120,7 +120,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 11,
+      key: 21,
       name: '薅羊毛 赚话费-点击5个商品',
       forcedTime: 60000,
       matchRoot: true,
@@ -181,8 +181,27 @@ export default defineGkdApp({
         },
       ],
     },
+    //芭芭农场
     {
-      key: 48,
+      key: 30,
+      name: '芭芭农场',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.taobao.tao.welcome.Welcome'],
+      rules: [
+        {
+          key: 0,
+          name: '点击领取',
+          matches: [
+            '[text="点击领取"] <n View + @Button[text~=".*点击领取"][clickable=true] <n View <n View < View <n View < View < View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 398,
       name: '百度地图-点商品',
       forcedTime: 60000,
       matchRoot: true,
@@ -261,7 +280,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 49,
+      key: 399,
       name: '一淘-跳过',
       forcedTime: 60000,
       matchRoot: true,
