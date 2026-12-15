@@ -1476,7 +1476,6 @@ export default defineGkdApp({
           matches: [
             'View <n @View < View < View < WebView < WebView + FrameLayout <n [desc*="180020570000060569"] < FrameLayout <n [id="android:id/content"]',
           ],
-          ],
         },
         {
           key: 2,
