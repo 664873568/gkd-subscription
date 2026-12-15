@@ -2085,9 +2085,9 @@ export default defineGkdApp({
     //25.12.30-26.12.31 京豆捕鱼
     //https://u.jr.jd.com/uc-fe-wxgrowing/catch-fish/index/
     {
-      scopeKeys: [20, 40, 70],
+      scopeKeys: [20, 40, 70,111],
       key: 110,
-      name: '京豆捕鱼-养猪猪/养大鹅/赚京豆',
+      name: '京豆捕鱼-养猪猪|养大鹅|赚京豆',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -2095,7 +2095,7 @@ export default defineGkdApp({
       activityIds: ['.bm.common.web.ui.landscape.WebLandscapeActivity'],
       rules: [
         {
-          preKeys: [0, 20, 40, 70],
+          preKeys: [0, 20, 40, 70,111],
           key: 0,
           name: '开炮',
           action: 'longClickCenter',
@@ -2112,6 +2112,34 @@ export default defineGkdApp({
           anyMatches: [
             '@[text="退出"][clickable=true] <n View <n [id="main"] < View <n View < WebView < * < [vid="webview"]',
             '@[text="退出"][clickable=true] <n View <n [id="main"] < View < View <n View < WebView < * < [vid="webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 111,
+      name: '京豆捕鱼-悬浮奖励',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.bm.common.web.ui.landscape.WebLandscapeActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '可领取',
+          matches: [
+            '[text="可领取"] <n @View[clickable=true] < View <n View < WebView < * < [vid="webview"]',
+          ],
+          excludeMatches: [
+            'Image - @ImageButton[clickable=true] <n View <n View <n View < WebView < * < [vid="webview"]',
+          ],
+        },
+        {
+          key: 111,
+          name: '恭喜获得-×',
+          matches: [
+            'Image - @ImageButton[clickable=true] <n View <n View <n View < WebView < * < [vid="webview"]',
           ],
         },
       ],
