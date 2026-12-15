@@ -1531,8 +1531,8 @@ export default defineGkdApp({
           key: 1,
           name: '弹窗-×',
           anyMatches: [
-            '@[text="关闭"][clickable=true] <n View < View < View < Dialog < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',//恭喜获得今日食材
-            '@[text="关闭"][clickable=true] <n Dialog < View < View < View < Dialog < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',//恭喜抽中(红包|惊喜)福利|恭喜获得大牌爆品
+            '@[text="关闭"][clickable=true] <n View < View < View < Dialog < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]', //恭喜获得今日食材
+            '@[text="关闭"][clickable=true] <n Dialog < View < View < View < Dialog < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]', //恭喜抽中(红包|惊喜)福利|恭喜获得大牌爆品
             '@[text="关闭"][clickable=true] <n Dialog < View < View < View < Dialog < View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
           ],
           excludeMatches: [
@@ -1710,7 +1710,7 @@ export default defineGkdApp({
           action: 'back',
           actionDelay: 21000,
           anyMatches: [
-            '@[id="p-2021003183669766-title-icon"] <n View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',//闪购品牌日
+            '@[id="p-2021003183669766-title-icon"] <n View < View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]', //闪购品牌日
             '@[desc="返回"][clickable=true] < RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout <n [id="android:id/content"]',
             '@[desc="关闭"][clickable=true] <n RelativeLayout < RelativeLayout <n LinearLayout < FrameLayout <n RelativeLayout <n LinearLayout <n RelativeLayout <n FrameLayout <n [id="android:id/content"]',
           ],
