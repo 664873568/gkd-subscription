@@ -26,7 +26,7 @@ export default defineGkdApp({
           key: 1,
           action: 'back',
           actionMaximum: 3,
-          matchTime: 500,
+          matchTime: 1000,
           matches: ['[id="android:id/content"]'],
           activityIds: ['com.miui.applicationlock.AppLockActivity'],
         },
@@ -53,7 +53,7 @@ export default defineGkdApp({
           key: 1,
           action: 'back',
           actionMaximum: 3,
-          matchTime: 500,
+          matchTime: 1000,
           matches: ['[id="android:id/content"]'],
           activityIds: ['com.miui.applicationlock.AppLockActivity'],
         },
@@ -87,7 +87,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~=".*一刻相册.*微信.*"][vid="event_title"]',
+            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="一刻相册.*想要打开 微信.*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
@@ -155,6 +155,23 @@ export default defineGkdApp({
           actionDelay: 3000,
           matches: [
             '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="京东.*想要打开.*"][vid="event_title"]',
+          ],
+          activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
+        },
+      ],
+    },
+    {
+      key: 16,
+      name: '启动应用-拒绝-建行生活',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'app',
+      rules: [
+        {
+          actionDelay: 3000,
+          matches: [
+            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] - * [text="启动应用"][vid="permission_group_title"] + [text~="建行生活.*想要打开.*"][vid="event_title"]',
           ],
           activityIds: ['com.miui.wakepath.ui.ConfirmStartActivity', 'null'],
         },
