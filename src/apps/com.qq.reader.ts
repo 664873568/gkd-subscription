@@ -18,7 +18,6 @@ export default defineGkdApp({
           matches: [
             '@[text="同意"][vid="agree"][clickable=true] -n * [text="欢迎使用QQ阅读"][vid="rich_text_title"]',
           ],
-          activityIds: ['null'],
         },
       ],
     },
