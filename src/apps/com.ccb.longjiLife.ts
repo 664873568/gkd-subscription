@@ -16,6 +16,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '领体力',
           actionDelay: 2000,
           matches: [
             '@ImageButton[text="get.9543d188"][clickable=true] <n View < [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
@@ -24,11 +25,13 @@ export default defineGkdApp({
             '@ImageButton[clickable=true] <n View < View <n [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
             '@ImageButton[clickable=true] - View < View - TextView < View <n View < WebView < WebView < [vid="ll_web_layout"]',
             '@ImageButton[text="close.5ac1f7d1"][clickable=true] < AlertDialog <n [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
+            '[text="可点亮龙门石窟"] - [id="lottie"] < View < @View[clickable=true] <n View < [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
           ],
         },
         {
           preKeys: [0, 1],
           key: 1,
+          name: '去完成',
           matches: [
             '@ImageButton[clickable=true] - [text~="[0-9]{1,2}"] <n View < View <n AlertDialog <n [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
           ],
@@ -36,6 +39,7 @@ export default defineGkdApp({
         {
           preKeys: [1],
           key: 2,
+          name: '返回-<',
           actionDelay: 11000,
           anyMatches: [
             '@[vid="web_ib_back"][clickable=true] < [vid="web_title"] + [vid="ll_web_layout"]',
@@ -43,11 +47,26 @@ export default defineGkdApp({
             'TextView[text=""] < @View[clickable=true] < View < [id="app"] < WebView < WebView < [vid="ll_web_layout"]',
           ],
         },
+        {
+          key: 3,
+          name: '返回-< 中国建设银行',
+          actionDelay: 5000,
+          matches: [
+            '[text="中国建设银行"][vid="web_tv_title"] -n @[vid="web_ib_back"][clickable=true] < [vid="web_title"] + [vid="ll_web_layout"]',
+          ],
+        },
+        {
+          key: 4,
+          name: '可点亮龙门石窟',
+          matches: [
+            '[text="可点亮龙门石窟"] - [id="lottie"] < View < @View[clickable=true] <n View < [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
+          ],
+        },
       ],
     },
     {
       key: 1,
-      name: '点亮城市-×',
+      name: '点亮城市-弹窗-×',
       forcedTime: 600000,
       matchRoot: true,
       resetMatch: 'activity',
