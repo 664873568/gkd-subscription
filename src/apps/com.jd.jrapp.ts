@@ -2085,7 +2085,7 @@ export default defineGkdApp({
     //25.12.30-26.12.31 京豆捕鱼
     //https://u.jr.jd.com/uc-fe-wxgrowing/catch-fish/index/
     {
-      scopeKeys: [20, 40, 70,111],
+      scopeKeys: [20, 40, 70, 111],
       key: 110,
       name: '京豆捕鱼-养猪猪|养大鹅|赚京豆',
       forcedTime: 60000,
@@ -2095,7 +2095,7 @@ export default defineGkdApp({
       activityIds: ['.bm.common.web.ui.landscape.WebLandscapeActivity'],
       rules: [
         {
-          preKeys: [0, 20, 40, 70,111],
+          preKeys: [0, 20, 40, 70, 111],
           key: 0,
           name: '开炮',
           action: 'longClickCenter',
