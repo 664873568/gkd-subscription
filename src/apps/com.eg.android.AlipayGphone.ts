@@ -1316,7 +1316,7 @@ export default defineGkdApp({
         {
           preKeys: [11, 80],
           key: 11,
-          name: '领奖励',
+          name: '返回',
           matches: [
             '@TextView[clickable=true] < View <n [text="悬浮球模版"] < WebView <n [desc*="180020570000041693"] < FrameLayout <n [id="android:id/content"]',
           ],
