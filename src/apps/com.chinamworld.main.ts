@@ -52,11 +52,12 @@ export default defineGkdApp({
           key: 2,
           name: '待领',
           matches: [
-            '@View[clickable=true] -n [desc="签到有礼楼层"] < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@View[index=parent.childCount.minus(1)][clickable=true] -n [desc="签到有礼楼层"] < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
           excludeMatches: [
             '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
             '@[name*="Image"][desc="关闭 按钮"][width=height] < View < View < View <n View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
@@ -83,6 +84,18 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '补签',
+          matches: [
+            '@View[index=parent.childCount.minus(1)][clickable=true] -n [desc="签到有礼楼层"] < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+          ],
+          excludeMatches: [
+            '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][desc="关闭 按钮"][width=height] < View < View < View <n View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[name*="Image"][width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+          ],
+        },
+        {
+          key: 1,
           name: '去看看',
           actionDelay: 2000,
           matches: [
@@ -90,8 +103,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 30],
-          key: 1,
+          preKeys: [1, 30],
+          key: 2,
           actionDelay: 5000,
           anyMatches: [
             '@[desc="返回"][vid="web_back"][clickable=true] < [vid="web_title_container"]',
@@ -311,7 +324,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          key: 20,
+          key: 30,
           actionDelay: 2000,
           matches: [
             '@[text="oneKey"][clickable=true] <n [id="app"] < WebView < WebView < [vid="web_container"]',
