@@ -644,6 +644,7 @@ export default defineGkdApp({
           preKeys: [0],
           key: 2,
           name: '半屏弹窗-×-立即下载',
+          actionDelay: 6000,
           matches: [
             '[text="立即下载"] - View < @FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
