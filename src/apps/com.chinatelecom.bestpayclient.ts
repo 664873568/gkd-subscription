@@ -525,10 +525,12 @@ export default defineGkdApp({
           anyMatches: [
             '@[vid="iv_dialog_close_one"][clickable=true] <n LinearLayout < [id="android:id/content"]',
             '@[vid="ivVerticalClose"][clickable=true] <n LinearLayout < RelativeLayout < FrameLayout <n FrameLayout < FrameLayout < ViewGroup < [id="android:id/content"]',
+            '@TextView[index=parent.childCount.minus(1)] - View < View < View < View < AlertDialog - TextView < View < View <n View < WebView < WebView < [vid="h5_pc_container"]',
           ],
           activityIds: [
             'null',
             '.ui.MainActivity',
+            'com.alipay.mobile.nebulacore.ui.H5Activity',
             'com.mpaas.mriver.integration.MriverActivityBase$Main',
           ],
         },
