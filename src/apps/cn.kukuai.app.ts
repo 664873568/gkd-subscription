@@ -73,11 +73,9 @@ export default defineGkdApp({
       rules: [
         {
           actionDelay: 2000,
-          actionMaximum: 1,
           anyMatches: [
             '[desc="发送"] < @View[clickable=true] <n View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
             '[desc="发送"] < @View[clickable=true] <n View < View < View <n View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
-            '@View[clickable=true] - [getChild(0).text~=".*推荐"] < View <n ScrollView < View < View < View < View < View < View < View < View < ComposeView < [id="android:id/content"]',
           ],
         },
       ],
