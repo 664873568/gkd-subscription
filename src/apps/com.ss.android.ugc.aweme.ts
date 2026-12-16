@@ -154,73 +154,10 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        '.bullet.ui.BulletContainerActivity',
-        'com.tt.miniapphost.placeholder.MiniAppHostStackActivity',
-        'com.bytedance.kmp.open_platform.kmp_miniapp_business_impl.process.container.MiniAppHostStackActivity',
-        'com.bytedance.kmp.open_platform.kmp_miniapp_business_impl.process.container.MiniAppChildProcessMultiInsActivity',
-      ],
+      activityIds: ['com.bytedance.android.anniex.container.AnnieXHostActivity'],
       rules: [
         {
           key: 0,
-          name: '立即签到00',
-          position: {
-            left: 'width * 0.85',
-            top: 'height * 0.25',
-          },
-          actionDelay: 2000,
-          actionMaximum: 1,
-          matches: [
-            'ImageView[width=height] < @ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView <n ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView',
-          ],
-          excludeMatches: [
-            'ViewGroup < @ViewGroup < ViewGroup <n ViewGroup < ViewGroup - ScrollView',
-            'ImageView[width=height] -n ImageView < @ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView',
-            'ImageView[height<0] <n @ViewGroup < ViewGroup <n ViewGroup <n FrameLayout < FrameLayout',
-            '[id*="cj_plugin"] <n FrameLayout < FrameLayout - * [id="android:id/content"]', //*秒后获得*发财金
-          ],
-        },
-        {
-          key: 1,
-          name: '立即签到01',
-          position: {
-            left: 'width * 0.5',
-            top: 'height * 0.8',
-          },
-          actionDelay: 2000,
-          matches: [
-            'ViewGroup < @ViewGroup < ViewGroup <n ViewGroup < ViewGroup - ScrollView',
-          ],
-        },
-        {
-          key: 2,
-          name: '签到领00',
-          position: {
-            left: 'width * 0.5',
-            top: 'height * 0.8',
-          },
-          actionDelay: 2000,
-          matches: [
-            'ImageView[width=height] -n ImageView < @ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView',
-          ],
-          excludeMatches: [
-            '@ImageView[width=height] - ImageView < ViewGroup - ScrollView < ViewGroup - ScrollView < FrameLayout < FrameLayout',
-          ],
-        },
-        {
-          key: 3,
-          name: '签到领01',
-          position: {
-            left: 'width * 0.5',
-            top: 'height * 0.8',
-          },
-          actionDelay: 2000,
-          matches: [
-            'ImageView[height<0] <n @ViewGroup < ViewGroup <n ViewGroup <n FrameLayout < FrameLayout',
-          ],
-        },
-        {
-          key: 4,
           name: '立即签到',
           position: {
             left: 'width * 0',
@@ -235,12 +172,9 @@ export default defineGkdApp({
             'ViewGroup <n @ViewGroup < ViewGroup <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
             'ImageView[width<=0] < @ViewGroup -n ImageView - ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: [
-            'com.bytedance.android.anniex.container.AnnieXHostActivity',
-          ],
         },
         {
-          key: 5,
+          key: 1,
           name: '签到成功 恭喜获得-开心收下',
           position: {
             left: 'width * 0.5',
@@ -249,9 +183,6 @@ export default defineGkdApp({
           actionDelay: 1000,
           matches: [
             'ViewGroup <n @ViewGroup < ViewGroup <n ViewGroup -n ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
-          ],
-          activityIds: [
-            'com.bytedance.android.anniex.container.AnnieXHostActivity',
           ],
         },
       ],
@@ -266,7 +197,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '逛商城福利-×',
+          name: '逛商城福利-弹窗-×',
           matches: [
             '@ImageView[width=height] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -274,7 +205,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '逛商城福利/浏览行情信息',
+          name: '逛商城福利/浏览行情信息20秒',
           action: 'back',
           matches: [
             'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - LinearLayout >n [id="android:id/content"]',
@@ -290,7 +221,7 @@ export default defineGkdApp({
         },
         {
           key: 2,
-          name: '浏览投资日历',
+          name: '浏览投资日历20秒',
           matches: [
             'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @[desc="返回按钮"] <n View < View < [id="app"]',
           ],
@@ -306,6 +237,14 @@ export default defineGkdApp({
         },
         {
           key: 4,
+          name: '浏览抖音保险15秒',
+          matches: [
+            'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @[desc="关闭页面"][clickable=true] <n View <n View < View < [id="root"] < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.bytedance.android.anniex.container.AnnieXHostActivity'],
+        },
+        {
+          key: 5,
           name: '任务完成 恭喜获得-开心收下',
           position: {
             left: 'width * 0.5',
