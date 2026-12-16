@@ -1853,7 +1853,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,15],
+          preKeys: [0, 15],
           key: 1,
           name: '领取成功-×',
           actionDelay: 1000,
