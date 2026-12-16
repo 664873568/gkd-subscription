@@ -154,7 +154,9 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.bytedance.android.anniex.container.AnnieXHostActivity'],
+      activityIds: [
+        'com.bytedance.android.anniex.container.AnnieXHostActivity',
+      ],
       rules: [
         {
           key: 0,
@@ -241,7 +243,9 @@ export default defineGkdApp({
           matches: [
             'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @[desc="关闭页面"][clickable=true] <n View <n View < View < [id="root"] < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.bytedance.android.anniex.container.AnnieXHostActivity'],
+          activityIds: [
+            'com.bytedance.android.anniex.container.AnnieXHostActivity',
+          ],
         },
         {
           key: 5,
