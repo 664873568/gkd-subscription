@@ -1831,7 +1831,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [80],
+      scopeKeys: [90],
       key: 71,
       name: '赚京豆-一键领京豆',
       forcedTime: 60000,
@@ -1853,12 +1853,12 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
+          preKeys: [0,15],
           key: 1,
           name: '领取成功-×',
           actionDelay: 1000,
           matches: [
-            '@ImageView[width=height][clickable=true] - [text="5京豆领取成功"] <n ViewGroup <n ViewGroup < ViewGroup + ViewGroup > [text="去任务中心赚京豆"]',
+            '@ImageView[width=height][clickable=true] - [text~=".*京豆领取成功"] <n ViewGroup <n ViewGroup < ViewGroup + * [text*="京豆"]',
           ],
         },
         {
