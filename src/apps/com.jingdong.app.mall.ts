@@ -20,7 +20,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          action: 'clickCenter',
+          action: 'clickNode',
           matches: [
             '[desc="返回"] +n * [text*="金融" || text*="京东特价版" || text="加载页面" || text=" "]',
             '[text="点击立即返回"] - [getChild(0).getChild(0).text="已完成"] < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
@@ -28,7 +28,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          action: 'clickCenter',
+          action: 'clickNode',
           matches: [
             '@[text="此功能需访问京东金融APP"] <n View < View <n View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
             '[text="back"] < @View[clickable=true] < View < [id="J_ui-div"] < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
@@ -58,6 +58,14 @@ export default defineGkdApp({
             '@[text="back"][clickable=true] < View < View < View < View < View < View < View < View < View < View < View <n View < [id*="JDHDownloadLark"] < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
+        {
+          key: 5,
+          name: '彩票券',
+          action: 'back',
+          anyMatches: [
+            '[text="03e61e2045a1599e"] < View - @TextView[clickable=true] < View <n View < View < View < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
+          ],
+        },
       ],
     },
     {
@@ -73,6 +81,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       activityIds: [
         '.WebActivity',
+        '.MainFrameActivity',
         '.personel.FloatViewActivity',
         'com.jd.lib.ttt.page.TTTMultiPageActivity',
         'com.jd.lib.babel.view.activity.BabelActivity',
@@ -89,8 +98,8 @@ export default defineGkdApp({
           anyMatches: [
             '@Image[text="关闭"][clickable=true] - [text="天天领权益"] < View < View < WebView < *',
             '@ImageButton[desc="关闭"][clickable=true] - [text="天天抽奖"] < View < View < WebView < *',
+            '@ImageView[width=height] - FrameLayout < RelativeLayout < FrameLayout < FrameLayout <n FrameLayout + LinearLayout > [id="android:id/content"]',
             '@ImageButton[desc="marketing"][clickable=true] - [desc="status"] < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@ImageView[width=height] - FrameLayout < RelativeLayout < FrameLayout < FrameLayout <n FrameLayout + [vid="un_status_bar_view"]',
             '@TextView[clickable=true] - TextView - [text="能源工坊"] < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
@@ -101,7 +110,7 @@ export default defineGkdApp({
           ],
           key: 1,
           name: '已完成 点击立即返回',
-          action: 'clickCenter',
+          action: 'clickNode',
           matches: [
             '[text="点击立即返回"] - [getChild(0).getChild(0).text="已完成"] < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
           ],
@@ -110,7 +119,7 @@ export default defineGkdApp({
           preKeys: [0, 2, 80, 81, 90, 120],
           key: 2,
           name: '已完成 点击立即返回-加载',
-          action: 'clickCenter',
+          action: 'clickNode',
           matches: [
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
@@ -149,13 +158,12 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.Discovery.view.DiscoveryActivity'],
         },
         {
-          preKeys: [80, 140],
+          preKeys: [140],
           key: 7,
-          name: '笔笔返现|彩票券',
+          name: '笔笔返现',
           action: 'back',
           actionDelay: 6000,
-          anyMatches: [
-            '[text="03e61e2045a1599e"] < View - @TextView[clickable=true] < View <n View < View < View < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
+          matches: [
             'TextView - @TextView[clickable=true] < View < View < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
