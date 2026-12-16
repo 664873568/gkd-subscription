@@ -2046,18 +2046,22 @@ export default defineGkdApp({
       matchRoot: true,
       matchTime: 10000,
       resetMatch: 'activity',
-      activityIds: ['.ui.MainActivity', '.ui.NewQuickSettingsActivity'],
+      activityIds: [
+        '.ui.MainActivity',
+        '.ui.NewQuickSettingsActivity',
+        '.ui.RepeatedNewQuickSettingsActivity',
+      ],
       rules: [
         {
           key: 0,
           matches: [
-            '@[text="暂不开启"][vid="not_open"][clickable=true] - [text="开启安全备份"][vid="btn_text"]',
+            '@[text="暂不开启"][vid="not_open"][clickable=true] - [text="开启安全备份"][vid="btn_text"] < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 1,
           matches: [
-            '@[text="暂不开启"][vid="dialog_button_cancel"][clickable=true] -n [text="是否开启照片自动备份？"][vid="content_info"]',
+            '@[text="暂不开启"][vid="dialog_button_cancel"][clickable=true] -n [text="是否开启照片自动备份？"][vid="content_info"] <n ViewGroup < [id="android:id/content"]',
           ],
         },
       ],
