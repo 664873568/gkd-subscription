@@ -684,7 +684,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [130],
+      scopeKeys: [70,130],
       key: 18,
       name: '通用-返回-看小说赚钱',
       forcedTime: 60000,
@@ -745,6 +745,16 @@ export default defineGkdApp({
           matches: [
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
+        },
+        {
+          preKeys: [70],
+          key: 5,
+          action: 'back',
+          actionDelay: 11000,
+          matches: [
+            'View[height=0] - View - @View < ViewGroup - ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.bundle.taromodule.TaroActivity'],
         },
       ],
     },
@@ -2484,7 +2494,7 @@ export default defineGkdApp({
           activityIds: ['.bundle.aigclib.poplayer.JDAiChatActivity'],
         },
         {
-          preKeys: [160],
+          preKeys: [13,160],
           key: 12,
           name: '半屏弹窗-×-搜索页',
           actionDelay: 1000,
@@ -2497,7 +2507,7 @@ export default defineGkdApp({
           preKeys: [11, 160],
           key: 13,
           name: '返回<',
-          actionDelay: 1000,
+          actionDelay: 2000,
           anyMatches: [
             '@[desc="返回"][clickable=true] < RelativeLayout < RelativeLayout < LinearLayout < LinearLayout <n FrameLayout < FrameLayout < ViewGroup < DrawerLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
             '[desc="返回"] < @ViewGroup[clickable=true] < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < RelativeLayout < FrameLayout < RelativeLayout < LinearLayout < LinearLayout <n FrameLayout < FrameLayout < ViewGroup < DrawerLayout < FrameLayout <n FrameLayout <n [id="android:id/content"]',
