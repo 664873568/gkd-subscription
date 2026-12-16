@@ -1606,7 +1606,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 4,
+          key: 5,
           name: '隐藏图鉴浏览任务-加载',
           swipeArg: {
             start: {
