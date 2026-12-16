@@ -684,7 +684,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [70,130],
+      scopeKeys: [70, 130],
       key: 18,
       name: '通用-返回-看小说赚钱',
       forcedTime: 60000,
@@ -2494,7 +2494,7 @@ export default defineGkdApp({
           activityIds: ['.bundle.aigclib.poplayer.JDAiChatActivity'],
         },
         {
-          preKeys: [13,160],
+          preKeys: [13, 160],
           key: 12,
           name: '半屏弹窗-×-搜索页',
           actionDelay: 1000,
