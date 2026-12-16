@@ -466,9 +466,9 @@ export default defineGkdApp({
           key: 1,
           name: '弹窗-×',
           anyMatches: [
-            '@TextView[index=parent.childCount.minus(1)] -n [text~="完成任务可获得.*金叶"] <n View < View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',//获得更多金叶子
-            '@TextView[index=parent.childCount.minus(1)] -n [getChild(1).text="财运红包"] < View < View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',//发财树升级啦
-            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text="消费红包10元"] <n View < View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',//发财树奖励
+            '@TextView[index=parent.childCount.minus(1)] -n [text~="完成任务可获得.*金叶"] <n View < View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]', //获得更多金叶子
+            '@TextView[index=parent.childCount.minus(1)] -n [getChild(1).text="财运红包"] < View < View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]', //发财树升级啦
+            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text="消费红包10元"] <n View < View < View <n View <n View < View <n WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]', //发财树奖励
           ],
         },
         {
@@ -981,7 +981,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [11,71],
+          preKeys: [11, 71],
           key: 11,
           name: '奖励 已发放',
           action: 'back',
