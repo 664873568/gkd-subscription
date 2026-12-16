@@ -285,7 +285,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 60, 70, 71, 80, 81, 90, 110, 120, 130, 160, 200],
+      scopeKeys: [30, 60, 70, 71, 80, 81, 90, 110, 120, 130,140, 160, 200],
       key: 14,
       name: '通用-返回-活动会场页',
       forcedTime: 60000,
@@ -338,13 +338,13 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [30, 90, 160, 200],
+          preKeys: [30, 90, 140,160, 200],
           key: 3,
           action: 'back',
           actionDelay: 6000,
           anyMatches: [
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
-            '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < * <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[desc="返回"][clickable=true] <n RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < * <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
@@ -355,8 +355,8 @@ export default defineGkdApp({
         {
           preKeys: [3],
           key: 4,
-          action: 'back',
-          matches: [
+          anyMatches: [
+            '@[text="暂时离开"][clickable=true] < View <n View < View <n View <n [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
             '[text="back"] < @View[clickable=true] + [text="PLUS会员"] <n View < View < View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
@@ -684,7 +684,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [70, 130],
+      scopeKeys: [70, 120,130],
       key: 18,
       name: '通用-返回-看小说赚钱',
       forcedTime: 60000,
@@ -747,12 +747,27 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [70],
+          preKeys: [70,120],
           key: 5,
+          name: '小说赚钱-<',
           action: 'back',
           actionDelay: 11000,
           matches: [
-            'View[height=0] - View - @View < ViewGroup - ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            'View[height=0] - View - @View < @ViewGroup - ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.bundle.taromodule.TaroActivity'],
+        },
+        {
+          preKeys: [70,120],
+          key: 6,
+          name: '小说赚钱-<-加载',
+          action: 'back',
+          actionDelay: 11000,
+          matches: [
+            '@ViewGroup[childCount=3] - ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            'View[height=0] - View - View < @ViewGroup - ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: ['.bundle.taromodule.TaroActivity'],
         },
@@ -767,6 +782,7 @@ export default defineGkdApp({
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        '.bundle.taromodule.TaroActivity',
         'com.jingdong.common.jdreactFramework.activities.JDReactNativeCommonActivity',
       ],
       rules: [
@@ -802,7 +818,8 @@ export default defineGkdApp({
           key: 2,
           name: '逛看病买药频道-<',
           actionDelay: 6000,
-          matches: [
+          anyMatches: [
+            'ImageView[width=height] < @ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             'ImageView[width=height] < @ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < RelativeLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
@@ -1850,7 +1867,16 @@ export default defineGkdApp({
           ],
         },
         {
+          preKeys: [0],
           key: 1,
+          action: 'back',
+          matches: [
+            '@[desc="返回"][clickable=true] <n RelativeLayout < RelativeLayout <n RelativeLayout < DrawerLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
+        },
+        {
+          key: 2,
           action: 'back',
           anyMatches: [
             '[text="返回领奖"] - [text="已完成"] < View < @View[clickable=true] < View -n [id="dark-moon-feeds-container"]',
