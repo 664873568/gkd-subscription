@@ -285,7 +285,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 60, 70, 71, 80, 81, 90, 110, 120, 130,140, 160, 200],
+      scopeKeys: [30, 60, 70, 71, 80, 81, 90, 110, 120, 130, 140, 160, 200],
       key: 14,
       name: '通用-返回-活动会场页',
       forcedTime: 60000,
@@ -338,7 +338,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [30, 90, 140,160, 200],
+          preKeys: [30, 90, 140, 160, 200],
           key: 3,
           action: 'back',
           actionDelay: 6000,
@@ -684,7 +684,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [70, 120,130],
+      scopeKeys: [70, 120, 130],
       key: 18,
       name: '通用-返回-看小说赚钱',
       forcedTime: 60000,
@@ -747,7 +747,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [70,120],
+          preKeys: [70, 120],
           key: 5,
           name: '小说赚钱-<',
           action: 'back',
@@ -758,7 +758,7 @@ export default defineGkdApp({
           activityIds: ['.bundle.taromodule.TaroActivity'],
         },
         {
-          preKeys: [70,120],
+          preKeys: [70, 120],
           key: 6,
           name: '小说赚钱-<-加载',
           action: 'back',
