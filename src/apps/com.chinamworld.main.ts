@@ -52,7 +52,7 @@ export default defineGkdApp({
           key: 2,
           name: '待领',
           matches: [
-            '@View[index=parent.childCount.minus(1)][clickable=true] -n [desc="签到有礼楼层"] < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            'TextView[index=parent.childCount.minus(1)] < @View[clickable=true] -n [desc="签到有礼楼层"] < View <n [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
           excludeMatches: [
             '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < [id="scroll"] <n [id="app"] < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
