@@ -101,14 +101,14 @@ export default defineGkdApp({
             '[text="待领取"] - [getChild(0).text~="[0-9]{3,}"] < View - [getChild(1).text~="第.*个"] -n @[text="赚金币"] <n [id="J-watchVideo"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '[text="待领取"] - [getChild(0).text~="[0-9]{3,}"] < View - [getChild(1).text~="第.*个"] < View - @[text="赚金币"] <n [id="J-watchVideo"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '@TextView[clickable=true] < View < View - TextView < View < View <n WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[clickable=true] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 1,
-          name: '弹窗-×',
+          name: '恭喜获得任务奖励-弹窗-×',
           matches: [
-            '@TextView[clickable=true] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -148,31 +148,31 @@ export default defineGkdApp({
           excludeMatches: [
             '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '[text="去完成"] < View -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[clickable=true] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 1,
           name: '恭喜你已完成挑战-点击领取',
           matches: [
-            '[text="点击领取"] < @View[clickable=true] <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '[text="点击领取"] < @View <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
-          name: '恭喜获得-我知道了',
+          name: '我知道了-×',
           matches: [
-            '[text="我知道了"] < @View[clickable=true] <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '[text="我知道了"] < @View <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 3,
           name: '点击领取',
           matches: [
-            '@[text="点击领取"][clickable=true] < View <n View <n [id="J-red-packet-icon"] < View <n View <n [id="J-save-wrap"] < [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@[text="点击领取"] < View <n View <n [id="J-red-packet-icon"] < View <n View <n [id="J-save-wrap"] < [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '@TextView[clickable=true] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
@@ -343,62 +343,9 @@ export default defineGkdApp({
         },
       ],
     },
-    //翻卡赢 9999金币[id="J-flip-card"]
-    {
-      key: 7,
-      name: '金币任务中心-翻卡-翻*倍',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['com.baidu.baidumaps.MapsActivity'],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          matches: [
-            '[text="翻多少赚多少"] + [text="翻卡赢 9999金币"] +n @View[clickable=true] > View > Image',
-          ],
-          excludeMatches: [
-            '[text~="免费抽奖|抽奖中"] < View < @View[clickable=true] <n View <n [id="J-lucky-draw"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
-            '[text="恭喜翻出"] +n @[getChild(0).text~="继续翻十位领取|继续翻百位|立即收下"][clickable=true] + TextView',
-            '@TextView[clickable=true] - View > [id="lottieDom"] > View > [text="恭喜获得收益翻倍卡"] + [text="明天再来可翻倍今日收益"] +n View > [text="明日来翻倍"]',
-            '@View[clickable=true] > [text~="立即翻倍|立即收下"]',
-          ],
-        },
-        {
-          key: 1,
-          matches: [
-            '[text="恭喜翻出"] +n @[getChild(0).text~="继续翻十位领取|继续翻百位|立即收下"][clickable=true] + TextView',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 2,
-          matches: [
-            '@TextView[clickable=true] - View > [id="lottieDom"] > View > [text="恭喜获得收益翻倍卡"] + [text="明天再来可翻倍今日收益"] +n View > [text="明日来翻倍"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 3,
-          matches: [
-            '[id="lottieDom"] > View > @View[clickable=true] > [text="立即翻倍"]',
-          ],
-        },
-        {
-          preKeys: [3],
-          key: 4,
-          matches: [
-            '[id="reward-info"] > @View[clickable=true] > [text="立即收下"]',
-          ],
-        },
-      ],
-    },
     //翻 卡赢 1888金币[id="J-flip-card-v2"]
     {
-      key: 8,
+      key: 7,
       name: '金币任务中心-翻卡-翻',
       forcedTime: 60000,
       matchRoot: true,
@@ -414,95 +361,47 @@ export default defineGkdApp({
             '[text!~=".*已放弃|.*已拆除"] - TextView < View < @View <n ListView <n [id="J-flip-card-v2"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '[text~="免费抽奖|抽奖中"] < View < @View[clickable=true] <n View <n [id="J-lucky-draw"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '[text~="免费抽奖|抽奖中"] < View < @View <n View <n [id="J-lucky-draw"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '@TextView[clickable=true] - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[index=parent.childCount.minus(1)][clickable=true] <n View <n View - AlertDialog <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] <n View <n View - AlertDialog <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 1,
           name: '放弃这张 翻更大',
           matches: [
-            '[text~="放弃这张.*"] < @View[clickable=true] <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '[text~="放弃这张.*"] < @View <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
           name: '翻到炸弹-领取*金币',
           anyMatches: [
-            '@[text~="领取.*金币.*"] < View[clickable=true] - [text="翻到炸弹啦"] < View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
-            '@[text~="领取.*金币.*"] < View[clickable=true] < View - [text="翻到炸弹咯"] < View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
-            '@[text~="拆除炸弹 继续翻.*"] < View[clickable=true] <n View < View - [text="翻到炸弹咯"] < View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@[text~="领取.*金币.*"] < View - [text="翻到炸弹啦"] < View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@[text~="领取.*金币.*"] < View < View - [text="翻到炸弹咯"] < View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@[text~="拆除炸弹 继续翻.*"] < View <n View < View - [text="翻到炸弹咯"] < View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 3,
           name: '本局卡片已翻完-领走结束翻卡',
           matches: [
-            '@[text="领走结束翻卡"] < View[clickable=true] < View + [text="本局卡片已翻完"] <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            '@[text="领走结束翻卡"] < View < View + [text="本局卡片已翻完"] <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 4,
           name: '已获得翻卡奖励-×',
           matches: [
-            'Image - @TextView[clickable=true] -n [text="已获得翻卡奖励"] <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
+            'Image - @TextView -n [text="已获得翻卡奖励"] <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
     },
-    //天天赢大奖[id="lucky-wheel-entry"]
+    //幸运抽抽抽[id="lucky-wheel-entry"]
     {
-      key: 9,
-      name: '金币任务中心-天天赢大奖-去抽奖',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['com.baidu.baidumaps.MapsActivity'],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"][clickable=true] - [text!~=".*中国移动.*"] - [text~=".*得次数 \\\\([0-9]/10\\\\)"] <n View <n ListView <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-          ],
-        },
-        {
-          key: 1,
-          actionDelay: 3000,
-          matches: [
-            '[text~="[1-9][0-9]*"] -2 [text="立刻抽奖"] <n @View[clickable=true] < View <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-          ],
-          excludeMatches: [
-            '@[text="去完成"][clickable=true] - [text!~=".*中国移动.*"] - [text~=".*得次数 \\\\([0-9]/10\\\\)"] <n View <n ListView <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@[desc="关闭"][clickable=true] + [text~="恭喜获得金币奖励|恭喜获得现金奖励"] +n [text~="再抽一次|去做任务赚次数"]',
-          ],
-        },
-        {
-          key: 2,
-          matches: [
-            '@[desc="关闭"][clickable=true] + [text~="恭喜获得金币奖励|恭喜获得现金奖励"] +n [text~="再抽一次|去做任务赚次数"]',
-          ],
-        },
-        {
-          actionDelay: 5000,
-          key: 3,
-          matches: [
-            '[text="天天赢大奖"] < View - @TextView[clickable=true] < View < View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-          ],
-          excludeMatches: [
-            '@[text="去完成"][clickable=true] - [text!~=".*中国移动.*"] - [text~=".*得次数 \\\\([0-9]/10\\\\)"] <n View <n ListView <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '[text~="[1-9][0-9]*"] -2 [text="立刻抽奖"] <n @View[clickable=true] < View <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@[desc="关闭"][clickable=true] + [text~="恭喜获得金币奖励|恭喜获得现金奖励"] +n [text~="再抽一次|去做任务赚次数"]',
-          ],
-        },
-      ],
-    },
-    //幸运大转盘[id="lucky-wheel-entry"]
-    {
-      key: 10,
-      name: '金币任务中心-幸运大转盘-去抽奖',
+      key: 8,
+      name: '金币任务中心-幸运抽抽抽-去抽奖',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -563,7 +462,7 @@ export default defineGkdApp({
           actionDelay: 5000,
           key: 5,
           matches: [
-            '[text^="幸运"] < View - @TextView[clickable=true] < View < View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '[text="幸运抽抽抽"] < View - @TextView[clickable=true] < View < View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
             '@[text~=".*次后必得"] - [text="8888金币"] <n View <n ListView <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -576,7 +475,7 @@ export default defineGkdApp({
     },
     //开红包领现金[id="J-sign-card"]
     {
-      key: 11,
+      key: 9,
       name: '金币任务中心-开红包领现金-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -621,7 +520,7 @@ export default defineGkdApp({
     },
     //现金连连乐[id="cash-line-entry"]
     {
-      key: 12,
+      key: 10,
       name: '金币任务中心-现金连连乐-去领奖',
       forcedTime: 60000,
       matchRoot: true,
@@ -725,7 +624,7 @@ export default defineGkdApp({
     },
     //福利专区[id~="J-task-list.*"]
     {
-      key: 13,
+      key: 11,
       name: '金币任务中心-福利专区',
       forcedTime: 60000,
       matchRoot: true,
@@ -760,7 +659,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
+      key: 12,
       name: '金币任务中心-福利专区-到饭点领饭补|睡觉赚金币',
       forcedTime: 60000,
       matchRoot: true,
@@ -836,7 +735,7 @@ export default defineGkdApp({
     },
     //开宝箱得金币[id="J-chest-box"]
     {
-      key: 15,
+      key: 13,
       name: '金币任务中心-开宝箱得金币',
       forcedTime: 60000,
       matchRoot: true,
