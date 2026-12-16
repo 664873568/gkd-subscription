@@ -20,7 +20,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          action: 'clickNode',
+          action: 'back',
           matches: [
             '[desc="返回"] +n * [text*="金融" || text*="京东特价版" || text="加载页面" || text=" "]',
             '[text="点击立即返回"] - [getChild(0).getChild(0).text="已完成"] < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
@@ -28,7 +28,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          action: 'clickNode',
+          action: 'back',
           matches: [
             '@[text="此功能需访问京东金融APP"] <n View < View <n View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
             '[text="back"] < @View[clickable=true] < View < [id="J_ui-div"] < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
@@ -110,7 +110,7 @@ export default defineGkdApp({
           ],
           key: 1,
           name: '已完成 点击立即返回',
-          action: 'clickNode',
+          action: 'back',
           matches: [
             '[text="点击立即返回"] - [getChild(0).getChild(0).text="已完成"] < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
           ],
@@ -119,7 +119,7 @@ export default defineGkdApp({
           preKeys: [0, 2, 80, 81, 90, 120],
           key: 2,
           name: '已完成 点击立即返回-加载',
-          action: 'clickNode',
+          action: 'back',
           matches: [
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
