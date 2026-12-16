@@ -192,20 +192,41 @@ export default defineGkdApp({
     //功能应用类
     {
       key: 40,
-      name: '更新提示',
+      name: '温馨提示-同意',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
       resetMatch: 'app',
       rules: [
         {
-          matches: ['@[text="取消"] + [text="好,升级"]'],
-          activityIds: ['.app.homev4.HomeV4Activity'],
+          matches: [
+            '@[text="同意"][clickable=true] <n LinearLayout -n [text="温馨提示"][vid="privacy_dialog_title"]',
+          ],
+          activityIds: ['com.taobao.sns.activity.LaunchActivity'],
         },
       ],
     },
     {
       key: 41,
+      name: '更新提示-取消',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      resetMatch: 'app',
+      rules: [
+        {
+          matches: [
+            '@[text="取消"] < LinearLayout < ScrollView -n LinearLayout > LinearLayout > [text="更新提示"]',
+          ],
+          activityIds: [
+            '.app.homev4.HomeV4Activity',
+            '.maintab.MainTabActivity',
+          ],
+        },
+      ],
+    },
+    {
+      key: 42,
       name: '发现新版本-×',
       forcedTime: 60000,
       matchRoot: true,
