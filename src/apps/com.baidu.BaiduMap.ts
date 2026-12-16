@@ -101,14 +101,14 @@ export default defineGkdApp({
             '[text="待领取"] - [getChild(0).text~="[0-9]{3,}"] < View - [getChild(1).text~="第.*个"] -n @[text="赚金币"] <n [id="J-watchVideo"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '[text="待领取"] - [getChild(0).text~="[0-9]{3,}"] < View - [getChild(1).text~="第.*个"] < View - @[text="赚金币"] <n [id="J-watchVideo"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '@TextView[clickable=true] < View < View - TextView < View < View <n WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 1,
           name: '恭喜获得任务奖励-弹窗-×',
           matches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -148,7 +148,7 @@ export default defineGkdApp({
           excludeMatches: [
             '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '[text="去完成"] < View -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
-            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -172,7 +172,7 @@ export default defineGkdApp({
             '@[text="点击领取"] < View <n View <n [id="J-red-packet-icon"] < View <n View <n [id="J-save-wrap"] < [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
@@ -285,6 +285,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '免费抽奖',
           actionDelay: 2000,
           matches: [
             '[text~="免费抽奖"] < View < @View <n View <n [id="J-lucky-draw"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -298,12 +299,14 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '立即领取|再试一次',
           matches: [
             '[text~="立即领取|再试一次"] < @View - [text~=".*[0-9]{3,} 金币.*"] <n View < View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
+          name: '恭喜获得*-×',
           matches: [
             '@TextView - [getChild(0).text~="恭喜获得.*"] < View < View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -324,6 +327,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '赚抽奖次数',
           actionDelay: 2000,
           matches: [
             '[text="赚抽奖次数"] <n View < @View <n View <n [id="J-lucky-draw"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -337,6 +341,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '继续抽奖',
           matches: [
             '[text="继续抽奖"] < @View <n View < View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -410,6 +415,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '浏览页面得次数*去完成',
           actionDelay: 2000,
           matches: [
             '@[text~="浏览页面得次数.*[0-2]/3(?!.*支付宝).*去完成"][clickable=true] <n ListView <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -421,6 +427,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '看视频得次数*去完成',
           actionDelay: 2000,
           matches: [
             '@[text~=".*次后必得"] - [text="8888金币"] <n View <n ListView <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -434,6 +441,7 @@ export default defineGkdApp({
         },
         {
           key: 2,
+          name: '抽奖',
           actionDelay: 3000,
           matches: [
             '@[text~="抽奖剩余[1-9][0-9]*次"][clickable=true] <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -444,6 +452,7 @@ export default defineGkdApp({
         },
         {
           key: 3,
+          name: '恭喜获得-×',
           actionDelay: 3000,
           matches: [
             '@Button[desc="关闭"][clickable=true] < View <n View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -451,6 +460,7 @@ export default defineGkdApp({
         },
         {
           key: 4,
+          name: '再抽一次-×',
           matches: [
             '[text~="再抽一次.*抽后必得.*金币"] -n @Button[desc="关闭"][clickable=true] < View <n View < View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -459,8 +469,9 @@ export default defineGkdApp({
           ],
         },
         {
-          actionDelay: 5000,
           key: 5,
+          name: '返回<',
+          actionDelay: 5000,
           matches: [
             '[text="幸运抽抽抽"] < View - @TextView[clickable=true] < View < View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -485,6 +496,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '正在开',
           actionDelay: 1000,
           matches: [
             '[text="正在开"] < @View[clickable=true] <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -497,6 +509,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '去完成|继续开红包|邀请好友助力|开启下一轮|明日再来',
           actionDelay: 1000,
           anyMatches: [
             '[text~="去完成|继续开红包|邀请好友助力|开启下一轮|明日再来"] <n @View[clickable=true] <n View <n View <n AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
@@ -504,8 +517,9 @@ export default defineGkdApp({
           ],
         },
         {
-          actionDelay: 5000,
           key: 2,
+          name: '返回<',
+          actionDelay: 5000,
           matches: [
             '[text="开红包 领现金"] -n @TextView[clickable=true] < View < View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -745,6 +759,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '开宝箱得金币|点我减*分钟',
           actionDelay: 2000,
           matches: [
             '[text~="开宝箱得金币|点我减.*分钟"] <n View < [id="J-chest-box-inner"] < [id="J-chest-box"] < @View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
@@ -758,12 +773,14 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '(再领|膨胀到)*金币',
           matches: [
-            '[text~="再领[0-9]{3,}金币|膨胀到[0-9]{3,}金币"] < @View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '[text~="(再领|膨胀到)[0-9]{3,}金币"] < @View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
+          name: '再领*金币-×',
           matches: [
             '@TextView - [getChild(0).text~="再领[0-9]{2,}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
