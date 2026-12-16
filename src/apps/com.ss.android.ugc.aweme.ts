@@ -113,9 +113,9 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          matches: [
+          anyMatches: [
             '@[desc="关闭弹窗"][width=height][clickable=true] <n View <n AlertDialog <n View < View < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
-            '@ImageButton[width=height][clickable=true] < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+            '@[name*="Image"][clickable=true] < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: [
             '.cjpay.hostimpl.container.CJLiveDummyActivity',
@@ -455,14 +455,14 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 501],
+          preKeys: [0, 2],
           key: 1,
           matches: [
             '@[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [0, 1, 2, 3],
+          preKeys: [0, 1, 2, 3,501],
           key: 2,
           actionDelay: 5000,
           matches: [
