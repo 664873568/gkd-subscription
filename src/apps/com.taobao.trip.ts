@@ -516,6 +516,7 @@ export default defineGkdApp({
         },
       ],
     },
+    //看视频-com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity
     //看视频-com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity
     //看视频-com.beizi.ad.v2.activity.BZDpActivity
     {
@@ -526,6 +527,7 @@ export default defineGkdApp({
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        'com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity',
         'com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity',
         'com.beizi.ad.v2.activity.BZDpActivity',
       ],
