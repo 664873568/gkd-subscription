@@ -70,7 +70,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        5, 20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 130, 140,
+        5, 14,20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 130, 140,
         199, 200,
       ],
       key: 11,
@@ -116,7 +116,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 80, 81, 90, 120],
+          preKeys: [0, 2, 80, 81, 90, 120, 140],
           key: 2,
           name: '已完成 点击立即返回-加载',
           action: 'back',
@@ -138,7 +138,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [80, 130],
-          key: 5,
+          key: 4,
           name: '圈子',
           action: 'back',
           actionDelay: 8000,
@@ -148,7 +148,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [70, 80, 120, 130, 140, 200],
-          key: 6,
+          key: 5,
           name: '看视频',
           action: 'back',
           actionDelay: 8000,
@@ -159,7 +159,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [140],
-          key: 7,
+          key: 6,
           name: '笔笔返现',
           action: 'back',
           actionDelay: 6000,
@@ -169,7 +169,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [90, 130, 200],
-          key: 8,
+          key: 7,
           name: '返回-back',
           action: 'back',
           actionDelay: 6000,
@@ -180,11 +180,11 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [4],
-          key: 9,
-          name: '京东秒杀-去首页领京豆-×',
+          preKeys: [1,2,3, 5],
+          key: 10,
+          name: '放弃优惠',
           matches: [
-            '[desc="关闭"] < @FrameLayout[clickable=true] <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout +n [id="android:id/navigationBarBackground"]',
+            '@Button[text="放弃优惠"][clickable=true] <n View < Dialog < View <n View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -371,14 +371,6 @@ export default defineGkdApp({
           excludeMatches: [
             '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [3, 5],
-          key: 6,
-          name: '放弃优惠',
-          matches: [
-            '@Button[text="放弃优惠"][clickable=true] <n View < Dialog < View <n View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -796,38 +788,50 @@ export default defineGkdApp({
             '@ImageView[width=height] < ViewGroup - ImageView < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
             '@ImageView < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]', //半屏广告
           ],
-          excludeMatches: [
-            '[text="暂时离开"] < @ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
+        },
+        {
+          preKeys: [30, 70, 71, 80, 90, 120, 140, 200],
+          key: 1,
+          name: '弹窗广告-×',
+          position: {
+            left: 'width * 0.5',
+            top: 'height * 1.09',
+          },
+          actionDelay: 1000,
+          matches: [
+            '@ImageView[width=height] < ViewGroup - ImageView < ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           preKeys: [70, 71, 80, 90, 120, 140, 200],
-          key: 1,
+          key: 2,
+          name: '弹窗广告-×<0',
           position: {
             left: 'width * 40',
             top: 'height * 40',
           },
-          name: '弹窗广告-×<0',
           actionDelay: 1000,
           matches: [
             '@ImageView[height<0] < ViewGroup - ImageView < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [0, 1, 70, 71, 80, 90, 120, 140, 200],
-          key: 2,
+          preKeys: [0, 1,2, 70, 71, 80, 90, 120, 140, 200],
+          key: 3,
           name: '逛看病买药频道-<',
+          action: 'back',
           actionDelay: 6000,
           anyMatches: [
-            'ImageView[width=height] < @ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+            'ImageView[width=height] < @ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             'ImageView[width=height] < @ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < RelativeLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [2],
-          key: 3,
+          preKeys: [3],
+          key: 4,
           name: '逛看病买药频道-暂时离开',
-          matches: [
+          anyMatches: [
+            'View < @ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '[text="暂时离开"] < @ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
