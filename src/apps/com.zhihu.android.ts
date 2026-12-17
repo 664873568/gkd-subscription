@@ -7,31 +7,6 @@ export default defineGkdApp({
     //金币中心
     {
       key: 10,
-      name: '金币中心-每日赚现金',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.app.ui.activity.EdgeToEdgeHostActivity'],
-      rules: [
-        {
-          key: 0,
-          name: '看视频领现金',
-          matches: [
-            '@[text~="看视频领现金.*"][clickable=true] <n View < View <n View < WebView < WebView < [vid="webview_bg"]',
-          ],
-        },
-        {
-          key: 1,
-          name: '看视频领*金币',
-          matches: [
-            '@[text~="看视频领.*金币"][clickable=true] <n View < View <n View < WebView < WebView < [vid="webview_bg"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 11,
       name: '金币中心-每日签到',
       forcedTime: 60000,
       matchRoot: true,
@@ -74,7 +49,80 @@ export default defineGkdApp({
       ],
     },
     {
+      key: 11,
+      name: '金币中心-每日赚现金',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.app.ui.activity.EdgeToEdgeHostActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '看视频领现金',
+          actionDelay: 2000,
+          anyMatches: [
+            '@[text~="看视频领现金.*"][clickable=true] <n View < View <n View < WebView < WebView < [vid="webview_bg"]',
+            '@[text~="看视频领现金.*"][clickable=true] <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
+          ],
+          excludeMatches: [
+            '[text="点击开宝箱"] <n View < @View <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
+            '@[text="开红包雨"][clickable=true] <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '看视频领*金币',
+          matches: [
+            '@[text~="看视频领.*金币"][clickable=true] <n View < View <n View < WebView < WebView < [vid="webview_bg"]',
+          ],
+        },
+      ],
+    },
+    {
       key: 12,
+      name: '金币中心-限时下载任务',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.app.ui.activity.EdgeToEdgeHostActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] <n View <n View <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
+          ],
+          excludeMatches: [
+            '[text="点击开宝箱"] <n View < @View <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
+            '@[text="开红包雨"][clickable=true] <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
+            '@[text="立即领取"][clickable=true] <n View <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '立即下载',
+          anyMatches: [
+            '@[text="立即下载"][clickable=true] < RelativeLayout < RelativeLayout < RelativeLayout <n ViewGroup < ViewGroup < FrameLayout <n FrameLayout < [vid="fragment_container"]',
+            '@[text="立即下载"][clickable=true] < RelativeLayout < RelativeLayout < RelativeLayout < FrameLayout <n RelativeLayout < RelativeLayout < RelativeLayout < FrameLayout < FrameLayout < [vid="fragment_container"]',
+          ],
+          activityIds: ['.app.feed.AdTransparentHostActivity'],
+        },
+        {
+          key: 2,
+          name: '立即领取',
+          matches: [
+            '@[text="立即领取"][clickable=true] <n View <n View < View < View < View < WebView < WebView < [vid="webview_bg"]',
+          ],
+        },
+      ],
+    },
+    //[id="rewards-section-free-novels"]
+    {
+      key: 13,
       name: '金币中心-看限免故事赚金币',
       forcedTime: 60000,
       matchRoot: true,
@@ -142,7 +190,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 13,
+      key: 14,
       name: '金币中心-看广告最高得5万金币',
       forcedTime: 60000,
       matchRoot: true,
@@ -173,7 +221,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 14,
+      key: 15,
       name: '金币中心-翻卡赚*金币',
       forcedTime: 60000,
       matchRoot: true,
@@ -212,7 +260,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 15,
+      key: 16,
       name: '金币中心-做任务赚金币',
       forcedTime: 60000,
       matchRoot: true,
@@ -259,7 +307,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 16,
+      key: 17,
       name: '金币中心-金币红包雨',
       forcedTime: 60000,
       matchRoot: true,
@@ -297,7 +345,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 17,
+      key: 18,
       name: '金币中心-开宝箱',
       forcedTime: 60000,
       matchRoot: true,
