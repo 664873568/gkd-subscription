@@ -343,9 +343,8 @@ export default defineGkdApp({
         {
           anyMatches: [
             '[id$="ms_skipView"] < @[id$="ms_skipView_container"]',
-            '@[text="跳过"][clickable=true] <n RelativeLayout < FrameLayout < [id="android:id/content"]',
-            '[text~=".*跳过|.*Skip"][vid="sdm_myoffer_splash_skip"] < @[vid="sdm_myoffer_splash_skip_area"][clickable=true]',
-            '[text~=".*跳过"][vid="anythink_myoffer_splash_skip"] < @[vid="anythink_myoffer_splash_skip_area"][clickable=true]',
+            '@[text~="跳过.*"][clickable=true] <n * < FrameLayout < [id="android:id/content"]',
+            '@[text~=".*跳过|.*Skip"] < FrameLayout[clickable=true] <n FrameLayout <n RelativeLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '[text*="跳过"] < @FrameLayout[clickable=true] < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: [
