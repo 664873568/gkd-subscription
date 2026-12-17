@@ -1862,7 +1862,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,15],
+          preKeys: [0, 15],
           key: 2,
           name: '限时奖励已开启-×',
           actionDelay: 1000,
