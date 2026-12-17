@@ -1333,9 +1333,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
-      ],
+      activityIds: ['com.alipay.mobile.nebulax.xriver.activity.XRiverActivity'],
       rules: [
         {
           name: '全屏广告-×-去看看',

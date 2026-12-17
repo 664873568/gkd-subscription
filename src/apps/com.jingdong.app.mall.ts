@@ -70,8 +70,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        5, 14,20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 130, 140,
-        199, 200,
+        5, 14, 20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 130,
+        140, 199, 200,
       ],
       key: 11,
       name: '通用-返回-scopeKeys',
@@ -180,7 +180,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1,2,3, 5],
+          preKeys: [1, 2, 3, 5],
           key: 10,
           name: '放弃优惠',
           matches: [
@@ -816,7 +816,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1,2, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [0, 1, 2, 70, 71, 80, 90, 120, 140, 200],
           key: 3,
           name: '逛看病买药频道-<',
           action: 'back',
