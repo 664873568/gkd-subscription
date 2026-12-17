@@ -33,7 +33,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 18, 20, 30, 40, 50, 60,61, 62, 71, 80, 90,100,120, 200, 402, 403, 404, 405,
+        10, 18, 20, 30, 40, 50, 60, 61, 62, 71, 80, 90, 100, 120, 200, 402, 403,
+        404, 405,
       ],
       key: 1,
       name: '通用-返回-scopeKeys',
@@ -88,7 +89,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,4, 71],
+          preKeys: [0, 4, 71],
           key: 4,
           name: '奖励 已发放',
           action: 'back',
@@ -97,7 +98,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,5,120],
+          preKeys: [0, 5, 120],
           key: 5,
           name: '已完成 立即返回>',
           action: 'back',
@@ -107,7 +108,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [6,10, 30, 40, 50, 60,61, 62, 71, 80,90,100, 200],
+          preKeys: [6, 10, 30, 40, 50, 60, 61, 62, 71, 80, 90, 100, 200],
           key: 6,
           name: '返回-<',
           action: 'back',
