@@ -1862,7 +1862,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [15],
+          preKeys: [0,15],
           key: 2,
           name: '限时奖励已开启-×',
           actionDelay: 1000,
@@ -2760,7 +2760,7 @@ export default defineGkdApp({
         {
           action: 'back',
           matches: [
-            '@[vid="ib_close"] + [vid="cd_content_root"] >n [text="立即下载"][vid="tv_update_btn"]',
+            '@[vid="ib_close"][clickable=true] < RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
