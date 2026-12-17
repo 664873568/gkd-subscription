@@ -166,7 +166,6 @@ export default defineGkdApp({
             top: 'height * 0',
           },
           actionDelay: 2000,
-          actionMaximum: 1,
           matches: [
             '@ImageView -n ImageView - ViewGroup < LinearLayout < HorizontalScrollView < ScrollView < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -545,7 +544,7 @@ export default defineGkdApp({
           preKeys: [1],
           key: 2,
           matches: [
-            '[text="我"][desc="我，按钮"] < RelativeLayout < RelativeLayout < RelativeLayout <n FrameLayout < @FrameLayout[clickable=true] <n [vid="root_view"]',
+            '[text="我"][desc="我，按钮"] < RelativeLayout < RelativeLayout <n RelativeLayout <n FrameLayout < @FrameLayout[clickable=true] <n [vid="root_view"]',
           ],
           activityIds: ['.main.MainActivity'],
         },
@@ -1115,6 +1114,13 @@ export default defineGkdApp({
           name: '抖音支付-开心收下-×',
           matches: [
             '@ImageView[width=height] <n ViewGroup <n LinearLayout < HorizontalScrollView < ScrollView < ViewGroup < FrameLayout < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 2,
+          name: '提前缴燃气费-点击收下-×',
+          matches: [
+            '@[desc="close"][width=height] <n View < View < AlertDialog < View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
