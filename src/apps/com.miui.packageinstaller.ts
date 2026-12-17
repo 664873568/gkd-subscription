@@ -13,7 +13,6 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          actionDelay: 5000,
           matches: [
             '@[text="取消"][clickable=true] - [text="验证"] < LinearLayout - * [text$="频繁安装应用"][vid="title"]',
           ],
