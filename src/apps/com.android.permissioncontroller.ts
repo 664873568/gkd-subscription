@@ -7,10 +7,10 @@ export default defineGkdApp({
     {
       key: 39,
       name: '访问照片和视频-允许访问全部-一刻相册',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'app',
+      resetMatch: 'activity',
       rules: [
         {
           matches: [
@@ -24,14 +24,14 @@ export default defineGkdApp({
     {
       key: 40,
       name: '发送通知-拒绝',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'app',
+      resetMatch: 'activity',
       rules: [
         {
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] -n [vid="topPanel"] > [text*="发送通知"][vid="alertTitle"]',
+            '@[text^="拒绝"][clickable=true] <n [vid="buttonPanel"] -n [vid="topPanel"] > [text*="发送通知"][vid="alertTitle"]',
           ],
           activityIds: ['.permission.ui.GrantPermissionsActivity', 'null'],
         },
@@ -40,14 +40,14 @@ export default defineGkdApp({
     {
       key: 41,
       name: '获取位置信息-拒绝',
+      forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'app',
+      resetMatch: 'activity',
       rules: [
         {
           matches: [
-            '@[text="拒绝"][clickable=true] <n [vid="buttonPanel"] -n [vid="topPanel"] > [text*="获取位置信息"][vid="alertTitle"]',
+            '@[text^="拒绝"][clickable=true] <n [vid="buttonPanel"] -n [vid="topPanel"] > [text*="获取位置信息"][vid="alertTitle"]',
           ],
           activityIds: ['.permission.ui.GrantPermissionsActivity', 'null'],
         },
