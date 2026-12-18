@@ -248,6 +248,17 @@ export default defineGkdApp({
         },
         {
           key: 5,
+          name: '钱包页',
+          action: 'back',
+          matches: [
+            'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @ViewGroup < ViewGroup + ViewGroup[height=0] <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: [
+            'com.bytedance.android.anniex.container.AnnieXHostActivity',
+          ],
+        },
+        {
+          key: 6,
           name: '任务完成 恭喜获得-开心收下',
           position: {
             left: 'width * 0.5',
@@ -446,8 +457,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2],
           key: 1,
+          name: '弹窗广告-×',
           anyMatches: [
             '@[desc="关闭"][clickable=true] <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
             '@[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
