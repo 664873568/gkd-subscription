@@ -105,7 +105,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 1, 2, 20, 30, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
+            0, 1, 2, 20, 30,40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
             200,
           ],
           key: 1,
@@ -117,7 +117,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 1, 2, 20, 30, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
+            0, 1, 2, 20, 30,40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
             200,
           ],
           key: 2,
@@ -131,12 +131,14 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [12, 13, 80, 81, 90, 200],
+          preKeys: [12, 13, 50,80, 81, 90, 200],
           key: 3,
+          name: '返回按钮',
           action: 'back',
           actionDelay: 6000,
-          matches: [
-            '@[text="返回按钮"][clickable=true] < View < View < View < WebView < *',
+          anyMatches: [
+            '@[text="返回按钮"][clickable=true] < View < View < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
+            '@[text="返回按钮"][clickable=true] < View < View <n View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -150,7 +152,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [70, 80, 120, 130, 140, 200],
+          preKeys: [50,70, 80, 120, 130, 140, 200],
           key: 5,
           name: '看视频',
           action: 'back',
@@ -348,7 +350,7 @@ export default defineGkdApp({
           anyMatches: [
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
             '@[desc="返回"][clickable=true] <n RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < * <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
-            '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[desc="返回"][clickable=true] <n RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
             '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
@@ -360,6 +362,7 @@ export default defineGkdApp({
           key: 4,
           anyMatches: [
             '@[text="暂时离开"][clickable=true] < View <n View < View <n View <n [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="暂时离开"][clickable=true] < View <n View < View <n View <n [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
             '[text="back"] < @View[clickable=true] + [text="PLUS会员"] <n View < View < View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
@@ -379,7 +382,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [11, 20, 30, 40, 60, 80, 81, 90, 120, 130, 140, 160, 200],
+      scopeKeys: [11, 20, 30, 40,50, 60, 80, 81, 90, 120, 130, 140, 160, 200],
       key: 15,
       name: '通用-返回-活动会场页J_babelOptPage',
       forcedTime: 60000,
@@ -410,7 +413,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 30, 40, 60, 80, 90, 120, 200],
+          preKeys: [0, 1, 30, 40,50, 60, 80, 90, 120, 200],
           key: 1,
           name: '频道页6s<',
           action: 'back',
@@ -764,7 +767,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [40, 70, 71, 80, 90, 120, 140, 200],
+      scopeKeys: [40,50, 70, 71, 80, 90, 120, 140, 200],
       key: 19,
       name: '通用-返回-逛看病买药频道',
       forcedTime: 60000,
@@ -777,7 +780,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [40, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [40,50, 70, 71, 80, 90, 120, 140, 200],
           key: 0,
           name: '半屏广告-×',
           actionDelay: 1000,
@@ -788,7 +791,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [40, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [40,50, 70, 71, 80, 90, 120, 140, 200],
           key: 1,
           name: '弹窗广告-×',
           position: {
@@ -801,7 +804,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [70, 71, 80, 90, 120, 140, 200],
+          preKeys: [40,50,70, 71, 80, 90, 120, 140, 200],
           key: 2,
           name: '弹窗广告-×<0',
           position: {
@@ -825,7 +828,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [0, 1, 2,40,50, 70, 71, 80, 90, 120, 140, 200],
           key: 4,
           name: '逛看病买药频道-<',
           action: 'back',
@@ -908,7 +911,7 @@ export default defineGkdApp({
     },
     {
       key: 22,
-      name: '每日签到-签到得卡',
+      name: '每日签到-签到得卡|奖',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -920,10 +923,10 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '签到得卡',
+          name: '签到得卡|奖',
           anyMatches: [
-            '@[text="签到得卡"][clickable=true] <n [id="follow-signin-business-floor"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
-            '@[text="签到得卡"][clickable=true] <n View < [id="follow-signin-business-floor"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
+            '@[text~="签到得(卡|奖)"][clickable=true] <n [id="follow-signin-business-floor"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
+            '@[text~="签到得(卡|奖)"][clickable=true] <n View < [id="follow-signin-business-floor"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
           ],
         },
         {
@@ -931,6 +934,13 @@ export default defineGkdApp({
           name: '半屏弹窗-×',
           matches: [
             '@[name*="Image"][clickable=true] - [getChild(0).text="奖励"] <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 2,
+          name: '来每日签到-我知道了',
+          matches: [
+            '@[name*="Image"][clickable=true] < View - [text="赚汪贝"] <n View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
@@ -1226,6 +1236,13 @@ export default defineGkdApp({
         'com.jd.lib.babel.view.activity.BabelActivity',
       ],
       rules: [
+        {
+          key: 0,
+          name: '弹窗-×',
+          matches: [
+            '[desc="关闭"] < @FrameLayout[clickable=true] < ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout -n LinearLayout > [id="android:id/content"]',
+          ],
+        },
         {
           key: 50,
           name: '逛一逛',
@@ -2804,6 +2821,16 @@ export default defineGkdApp({
           name: '精选活动推荐-×',
           matches: [
             '@[text="关闭"][clickable=true] - [text="去完成"] -n [text="精选活动推荐"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 4,
+          name: '精选活动推荐-×',
+          matches: [
+            '@[text="关闭弹窗"][clickable=true] <n View < View < View <n [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[text="浇1次水解锁奖励（0/1)"][clickable=true] <n View - [text="7天限时礼包"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
