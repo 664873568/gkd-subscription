@@ -1344,13 +1344,20 @@ export default defineGkdApp({
         },
         {
           key: 2,
+          name: '是否要下载此文件？-取消',
+          matches: [
+            '@[text="取消"][clickable=true] < LinearLayout < ScrollView <n LinearLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 3,
           name: '放弃下载',
           matches: [
             '@[text="放弃下载"][vid="sdm_confirm_dialog_give_up"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 3,
+          key: 4,
           name: '×',
           matches: [
             '@ImageView[width=height][index=parent.childCount.minus(1)][clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
@@ -1360,7 +1367,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 4,
+          key: 5,
           name: '完成APP下载-即可领取奖励',
           matches: [
             'TextView - @ImageView[width=height][clickable=true] - ImageView < LinearLayout < RelativeLayout < [id="android:id/content"]',
