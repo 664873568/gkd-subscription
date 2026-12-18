@@ -11,7 +11,6 @@ export default defineGkdApp({
       name: '金币提现-8.8元',
       forcedTime: 60000,
       matchRoot: true,
-      matchDelay: 200,
       resetMatch: 'activity',
       activityIds: ['.activities.MainActivity'],
       rules: [
@@ -69,7 +68,6 @@ export default defineGkdApp({
       name: '金币提现-2元',
       forcedTime: 60000,
       matchRoot: true,
-      matchDelay: 200,
       resetMatch: 'activity',
       activityIds: ['.activities.MainActivity'],
       rules: [
@@ -127,7 +125,6 @@ export default defineGkdApp({
       name: '金币提现-1元',
       forcedTime: 60000,
       matchRoot: true,
-      matchDelay: 200,
       resetMatch: 'activity',
       activityIds: ['.activities.MainActivity'],
       rules: [
