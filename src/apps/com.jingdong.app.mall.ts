@@ -105,7 +105,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 1, 2, 20, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
+            0, 1, 2, 20, 30, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
             200,
           ],
           key: 1,
@@ -116,7 +116,10 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 80, 81, 90, 120, 140],
+          preKeys: [
+            0, 1, 2, 20, 30, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
+            200,
+          ],
           key: 2,
           name: '已完成 点击立即返回-加载',
           action: 'back',
@@ -124,7 +127,7 @@ export default defineGkdApp({
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
           ],
         },
         {
@@ -158,7 +161,7 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.Discovery.view.DiscoveryActivity'],
         },
         {
-          preKeys: [140],
+          preKeys: [80,140],
           key: 6,
           name: '笔笔返现',
           action: 'back',
@@ -211,7 +214,7 @@ export default defineGkdApp({
             '@[desc="返回"][clickable=true] < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout <n ViewGroup < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -225,7 +228,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[desc="返回"][clickable=true] < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout <n ViewGroup < [id="android:id/content"]',
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -244,7 +247,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
       rules: [
         {
-          preKeys: [20, 40, 50, 90, 110, 120, 140, 160, 199, 200],
+          preKeys: [20, 50, 60, 90, 110, 120, 140, 160, 199, 200],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -252,7 +255,7 @@ export default defineGkdApp({
             '@[desc="返回"][clickable=true] <n RelativeLayout < RelativeLayout <n RelativeLayout < DrawerLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -265,7 +268,7 @@ export default defineGkdApp({
             '@[desc="返回"][clickable=true] <n RelativeLayout < RelativeLayout <n RelativeLayout < DrawerLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -278,14 +281,14 @@ export default defineGkdApp({
             '@[desc="返回"][clickable=true] <n RelativeLayout < RelativeLayout <n RelativeLayout < DrawerLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
       ],
     },
     {
-      scopeKeys: [30, 60, 70, 71, 80, 81, 90, 110, 120, 130, 140, 160, 200],
+      scopeKeys: [30, 40, 70, 71, 80, 81, 90, 110, 120, 130, 140, 160, 200],
       key: 14,
       name: '通用-返回-活动会场页',
       forcedTime: 60000,
@@ -299,7 +302,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [60, 70, 71, 90, 120, 160],
+          preKeys: [30, 70, 71, 90, 120, 160],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -307,7 +310,7 @@ export default defineGkdApp({
             '@ImageView[desc="返回"][clickable=true] < RelativeLayout <n [vid="root_layout"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -320,7 +323,7 @@ export default defineGkdApp({
             '@ImageView[desc="返回"][clickable=true] < RelativeLayout <n [vid="root_layout"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -333,12 +336,12 @@ export default defineGkdApp({
             '@ImageView[desc="返回"][clickable=true] < RelativeLayout <n [vid="root_layout"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [30, 90, 140, 160, 200],
+          preKeys: [40, 90, 140, 160, 200],
           key: 3,
           action: 'back',
           actionDelay: 6000,
@@ -348,7 +351,7 @@ export default defineGkdApp({
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -369,14 +372,14 @@ export default defineGkdApp({
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
       ],
     },
     {
-      scopeKeys: [11, 20, 30, 50, 60, 80, 81, 90, 120, 130, 140, 160, 200],
+      scopeKeys: [11, 20, 30, 40, 60, 80, 81, 90, 120, 130, 140, 160, 200],
       key: 15,
       name: '通用-返回-活动会场页J_babelOptPage',
       forcedTime: 60000,
@@ -392,13 +395,13 @@ export default defineGkdApp({
         {
           preKeys: [20, 90, 130, 140, 160, 200],
           key: 0,
-          action: 'back',
+          action: 'none',
           actionDelay: 6000,
           matches: [
             '@View[index=parent.childCount.minus(1)] < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
             '@ImageView[desc="返回"][clickable=true] < RelativeLayout <n [vid="root_layout"]',
             '@LinearLayout[childCount=2][index=parent.childCount.minus(1)] <4 ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
@@ -407,7 +410,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 30, 50, 60, 80, 90, 120, 200],
+          preKeys: [0, 1, 30, 40, 60, 80, 90, 120, 200],
           key: 1,
           name: '频道页6s<',
           action: 'back',
@@ -417,7 +420,7 @@ export default defineGkdApp({
             '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < FrameLayout < LinearLayout < ViewGroup < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -432,7 +435,23 @@ export default defineGkdApp({
             '@LinearLayout[childCount=2][index=parent.childCount.minus(1)] <4 ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
+            '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
+            '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
+            '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < FrameLayout < LinearLayout < ViewGroup < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [140],
+          key: 3,
+          action: 'back',
+          actionDelay: 6000,
+          anyMatches: [
+            '@[vid="layout_id_topNavi"][childCount=2][index=parent.childCount.minus(1)] <n ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
+            '@LinearLayout[childCount=2][index=parent.childCount.minus(1)] <4 ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
             '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
             '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < FrameLayout < LinearLayout < ViewGroup < [id="android:id/content"]',
@@ -440,7 +459,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [1, 130],
-          key: 3,
+          key: 4,
           name: '频道页8s<',
           action: 'back',
           actionDelay: 8000,
@@ -449,26 +468,16 @@ export default defineGkdApp({
             '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < FrameLayout < LinearLayout < ViewGroup < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [1, 2, 3],
-          key: 4,
+          preKeys: [1, 2, 3,4],
+          key: 5,
           name: '直接离开',
           matches: [
             '@[text="直接离开"][clickable=true] <n View < View <n View <n View <n [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout <n ViewPager < RelativeLayout < ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [140],
-          key: 5,
-          action: 'back',
-          actionDelay: 6000,
-          anyMatches: [
-            '@[vid="layout_id_topNavi"][childCount=2][index=parent.childCount.minus(1)] <n ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
-            '@LinearLayout[childCount=2][index=parent.childCount.minus(1)] <4 ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
           ],
         },
         {
@@ -482,19 +491,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [80],
+          preKeys: [40],
           key: 7,
-          name: '看病买药<',
-          action: 'back',
-          actionDelay: 6000,
-          matches: [
-            '@[id="/jdhhome/?stamp=AA"] < View <n View < WebView < *',
-            '@LinearLayout[childCount=1] - RelativeLayout < RelativeLayout - ImageView < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [30],
-          key: 8,
           name: '京东新品<',
           action: 'back',
           actionDelay: 6000,
@@ -503,8 +501,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [30],
-          key: 9,
+          preKeys: [40],
+          key: 8,
           name: '赚京豆-×',
           action: 'back',
           actionDelay: 6000,
@@ -514,7 +512,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [200],
-          key: 10,
+          key: 9,
           name: '抽免单还能送体检-AI营养师团队-<',
           action: 'back',
           actionDelay: 6000,
@@ -525,7 +523,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [60, 80, 120, 130, 140, 200],
+      scopeKeys: [30, 80, 120, 130, 140, 200],
       key: 16,
       name: '通用-返回-看直播',
       forcedTime: 60000,
@@ -538,7 +536,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [60, 80, 120, 130, 140, 200],
+          preKeys: [30, 80, 120, 130, 140, 200],
           key: 0,
           name: '建议开启边看边听-暂不开启',
           matches: [
@@ -550,7 +548,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 60, 80, 120, 140, 200],
+          preKeys: [0, 1, 30, 80, 120, 140, 200],
           key: 1,
           action: 'back',
           actionDelay: 6000,
@@ -766,7 +764,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 70, 71, 80, 90, 120, 140, 200],
+      scopeKeys: [40, 70, 71, 80, 90, 120, 140, 200],
       key: 19,
       name: '通用-返回-逛看病买药频道',
       forcedTime: 60000,
@@ -779,7 +777,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [30, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [40, 70, 71, 80, 90, 120, 140, 200],
           key: 0,
           name: '半屏广告-×',
           actionDelay: 1000,
@@ -790,7 +788,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [30, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [40, 70, 71, 80, 90, 120, 140, 200],
           key: 1,
           name: '弹窗广告-×',
           position: {
@@ -816,8 +814,19 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [80],
           key: 3,
+          name: '看病买药<-加载',
+          action: 'back',
+          actionDelay: 6000,
+          matches: [
+            '@[id="/jdhhome/?stamp=AA"] < View <n View < WebView < *',
+            '@LinearLayout[childCount=1] - RelativeLayout < RelativeLayout - ImageView < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0, 1, 2, 70, 71, 80, 90, 120, 140, 200],
+          key: 4,
           name: '逛看病买药频道-<',
           action: 'back',
           actionDelay: 6000,
@@ -827,8 +836,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3],
-          key: 4,
+          preKeys: [4],
+          key: 5,
           name: '逛看病买药频道-暂时离开',
           anyMatches: [
             'View < @ViewGroup < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
@@ -854,6 +863,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 10,
+          name: '去完成',
           matches: [
             '[getChild(2).text="coin"] + @[text!~="去邀请|已完成"][clickable=true]',
           ],
@@ -881,6 +891,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '兑换',
           matches: [
             '[text="汪贝日每天10点抢"] +2 @[text="兑换"][clickable=true]',
           ],
@@ -888,6 +899,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          name: '确认',
           matches: [
             '[text="是否确认兑换"] +n [text="取消"] + @[text="确认"][clickable=true]',
           ],
@@ -908,6 +920,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '签到得卡',
           anyMatches: [
             '@[text="签到得卡"][clickable=true] <n [id="follow-signin-business-floor"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
             '@[text="签到得卡"][clickable=true] <n View < [id="follow-signin-business-floor"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
@@ -915,6 +928,7 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '半屏弹窗-×',
           matches: [
             '@[name*="Image"][clickable=true] - [getChild(0).text="奖励"] <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
@@ -931,6 +945,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
+          name: '弹窗-×',
           matches: [
             '[getChild(childCount.minus(1)).text="京东超市"] + @[getChild(0).text="关闭弹窗"][clickable=true]',
           ],
@@ -953,6 +968,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '立即抢',
           matches: [
             '@[text="立即抢"][clickable=true] -n [text="0.1"] <n View <n View <n [id="welfare-flash-sale"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
           ],
@@ -960,13 +976,7 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
-          matches: [
-            '@[text="立即兑换"] < View < View <n View < View < View < View < View < [id="hello"] < [id="m_common_content"] < WebView < *',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
+          name: '立即兑换',
           matches: [
             '@[text="立即兑换"] < View < View <n View < View < View < View < View < [id="hello"] < [id="m_common_content"] < WebView < *',
           ],
@@ -983,6 +993,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
+          name: '领券抢购',
           anyMatches: [
             '@[text="领券抢购"] < View -n [text="趣尝鲜五谷鲜鸡蛋15枚"] < View <n View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '[text="4.90"] <n View <n View + @[text="领券抢购"] <n View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
@@ -1009,6 +1020,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '签到有奖',
           actionDelay: 2000,
           matches: [
             '[text="黑色星期五"] >n [id="blackFiveSignInFloor"] > @[text^="签到有奖"][clickable=true]',
@@ -1026,13 +1038,82 @@ export default defineGkdApp({
         },
       ],
     },
+    //25.01.15-25.03.30 内测时间
+    //25.01.15-25.12.31 测试周期
+    //25.12.05-26.03.31 京东省钱卡
+    //https://mcard.jd.com/?cardIdEnc=_vxHkMHQS98=
+    {
+      key: 30,
+      name: '京东省钱卡-去访问',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.WebActivity'],
+      rules: [
+        {
+          key: 60,
+          name: '去访问',
+          matches: [
+            '@[text="去访问"][clickable=true] <n View -n [text="做任务得奖励"] < View < View <n View < View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
+          ],
+          excludeMatches: [
+            '@[text="签到"][clickable=true] <n View <n View <n View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
+            '@TextView[clickable=true] - [getChild(0).text="领取成功，恭喜获得"] < View < View <n View < [text="京东省钱卡"] < *',
+            '@[text="领取奖励"][clickable=true] <n View -n [text="做任务得奖励"] < View < View <n View < View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
+            '@Image[clickable=true] -n [text="奖励已领取"] < View < View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
+          ],
+        },
+        {
+          key: 11,
+          name: '领取奖励',
+          matches: [
+            '@[text="领取奖励"][clickable=true] <n View -n [text="做任务得奖励"] < View < View <n View < View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
+          ],
+        },
+        {
+          preKeys: [11],
+          key: 12,
+          name: '弹窗-×',
+          matches: [
+            '@Image[clickable=true] -n [text="奖励已领取"] < View < View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
+          ],
+        },
+      ],
+    },
+    {
+      key: 31,
+      name: '京东省钱卡-签到',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.WebActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '签到',
+          matches: [
+            '@[text="签到"][clickable=true] <n View <n View <n View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '弹窗-×',
+          matches: [
+            '@TextView[clickable=true] - [getChild(0).text="领取成功，恭喜获得"] < View < View <n View < [text="京东省钱卡"] < *',
+          ],
+        },
+      ],
+    },
     //PLUS会员
     //https://plus.m.jd.com/index
     //https://pro.m.jd.com/mall/active/6w3mq3TEifS3Js7G6f41YLMJj8N/index.html
     //25.05.23-27.04.29 PLUS开盲盒抽大奖
     //https://pro.m.jd.com/mall/active/2pjYk2h525q3hXAkeGCfd5TgmYBD/index.html
     {
-      key: 30,
+      key: 40,
       name: '天天开盲盒-去浏览',
       forcedTime: 60000,
       matchRoot: true,
@@ -1049,7 +1130,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 30,
+          key: 40,
           name: '去浏览',
           actionDelay: 2000,
           anyMatches: [
@@ -1064,7 +1145,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 31,
+      key: 41,
       name: '天天开盲盒-再开一次',
       forcedTime: 60000,
       matchRoot: true,
@@ -1073,6 +1154,7 @@ export default defineGkdApp({
       activityIds: ['.WebActivity'],
       rules: [
         {
+          name: '再开一次',
           actionDelay: 2000,
           anyMatches: [
             '@[text~="再开一次 \\\\(剩余[1-9]+次\\\\)"][clickable=true] < View <n View < View < View <n View < View <n [id^="bab_aid"] < WebView < *',
@@ -1091,7 +1173,7 @@ export default defineGkdApp({
     //PLUS生活服务包-惊喜权益 每月8日 10点更新
     //https://pro.m.jd.com/mall/active/2xgcc7tN17DxZvKs7XQchcootw4h/index.html?sourceCode=zszicon
     {
-      key: 32,
+      key: 42,
       name: '会员权益兑换',
       forcedTime: 60000,
       matchRoot: true,
@@ -1102,6 +1184,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
+          name: '积分+兑换',
           matches: [
             '@[text="1积分+￥0.1兑换"][clickable=true] <n View < View <n View <n [id^="bab_aid"] < WebView < *',
           ],
@@ -1109,7 +1192,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 33,
+      key: 43,
       name: '会员权益兑换-弹窗-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -1121,6 +1204,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
+          name: '弹窗-×',
           matches: [
             'Image[text="关闭"] < @View[clickable=true] <n View < View <n View <n [id^="bab_aid"] < WebView < *',
           ],
@@ -1130,21 +1214,67 @@ export default defineGkdApp({
     //25.08.01开始 京东特价-天天签到抽奖
     //https://pro.m.jd.com/mall/active/4WMAPf9VCBdEE8Rva1AVEPH7CBbj/index.html
     {
-      key: 40,
+      key: 50,
       name: '天天签到抽奖-逛一逛',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
+      activityIds: [
+        '.MainFrameActivity',
+        'com.jd.lib.ttt.page.TTTMultiPageActivity',
+        'com.jd.lib.babel.view.activity.BabelActivity',
+      ],
       rules: [
         {
-          key: 40,
-          matches: [
-            'View[clickable=true] +n [text!~="分享得红包最高8.8"] +n @View[clickable=true] > [text="逛一逛"]',
+          key: 50,
+          name: '逛一逛',
+          anyMatches: [
+            '@[text="逛一逛"] <n View < View <n View <n View - [getChild(0).getChild(0).text="01534650cf4462a6.png"] < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="逛一逛"] < View[clickable=true] <n View < View < View <n View <n View - [getChild(0).getChild(0).text="01534650cf4462a6.png"] < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
-          activityIds: [
-            'com.jd.lib.ttt.page.TTTMultiPageActivity',
-            'com.jd.lib.babel.view.activity.BabelActivity',
+          excludeMatches: [
+            '@[text="点击领奖"] <n View < View <n View <n View - [getChild(0).getChild(0).text="01534650cf4462a6.png"] < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="点击领奖"] < View[clickable=true] <n View < View < View <n View <n View - [getChild(0).getChild(0).text="01534650cf4462a6.png"] < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 11,
+          name: '点击领奖',
+          anyMatches: [
+            '@[text="点击领奖"] <n View < View <n View <n View - [getChild(0).getChild(0).text="01534650cf4462a6.png"] < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="点击领奖"] < View[clickable=true] <n View < View < View <n View <n View - [getChild(0).getChild(0).text="01534650cf4462a6.png"] < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+      ],
+    },
+    {
+      key: 51,
+      name: '天天签到抽奖-去完成-首页访特价领红包',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.MainFrameActivity',
+        'com.jd.lib.ttt.page.TTTMultiPageActivity',
+        'com.jd.lib.babel.view.activity.BabelActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          name: '去完成',
+          anyMatches: [
+            '@[text="去完成"] -n [text~="首页访特价领红包.*"] - View < View < View <n View <n View - [getChild(0).getChild(0).text="01534650cf4462a6.png"] < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"] < View[clickable=true] -n [text~="首页访特价领红包.*"] - View < View < View < View <n View <n View - [getChild(0).getChild(0).text="01534650cf4462a6.png"] < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '京东首页-特价',
+          matches: [
+            '@[text="特价"] < RelativeLayout[clickable=true] < LinearLayout < HorizontalScrollView < RelativeLayout <n RelativeLayout < FrameLayout <n RelativeLayout < LinearLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -1154,8 +1284,8 @@ export default defineGkdApp({
     //https://pro.m.jd.com/mall/active/25xqCADVDNAd1wTHojZv2p37yKBG/index.html-京豆
     //https://pro.m.jd.com/mall/active/4E1fFrgX1eGtWTc5KBNFzXMrh6xn/index.html
     {
-      key: 50,
-      name: '天天刮京豆-去浏览',
+      key: 60,
+      name: '天天刮京豆-去完成',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -1167,17 +1297,18 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 50,
+          key: 60,
+          name: '去完成|去浏览',
           actionDelay: 2000,
           matches: [
-            '@[text~=".*(去浏览|去完成)"][clickable=true] - [text!*="AI"] <n View <n View <n * <n [id^="bab_aid"] < WebView < *',
+            '@[text~=".*去(完成|浏览)"][clickable=true] <n View <n View <n * <n [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
     },
     {
-      scopeKeys: [50],
-      key: 51,
+      scopeKeys: [60],
+      key: 61,
       name: '天天刮京豆-去完成-从我的-京豆访问',
       forcedTime: 60000,
       matchRoot: true,
@@ -1189,7 +1320,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [50],
+          preKeys: [60],
           key: 1,
           name: '前往【我的】页面',
           position: {
@@ -1212,8 +1343,8 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [50],
-      key: 52,
+      scopeKeys: [60],
+      key: 62,
       name: '天天刮京豆-去完成-访问互动游戏',
       forcedTime: 60000,
       matchRoot: true,
@@ -1225,7 +1356,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [50],
+          preKeys: [60],
           key: 1,
           name: '点击【我的】-互动游戏',
           position: {
@@ -1254,7 +1385,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 53,
+      key: 63,
       name: '天天刮京豆-去刮卡',
       forcedTime: 60000,
       matchRoot: true,
@@ -1290,7 +1421,7 @@ export default defineGkdApp({
             '@TextView[clickable=true] - [text="做任务解锁刮卡"] - TextView - * TextView[text~=".*浏览 刮卡.*"]',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             'View - @TextView[clickable=true] - TextView < View <n View <n [id^="bab_aid"] < WebView < *',
           ],
         },
@@ -1303,7 +1434,7 @@ export default defineGkdApp({
             'Button - @[text="立即刮卡"][clickable=true] - Button <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             'View - @TextView[clickable=true] - TextView < View <n View <n [id^="bab_aid"] < WebView < *',
             'View > [text="关闭"] + View > TextView + @Button[text!~="AI.*|.*已刮卡"][clickable=true]',
             '@[text="刮下一张"][clickable=true] + [text="稍后再说"]',
@@ -1343,7 +1474,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 54,
+      key: 64,
       name: '天天刮京豆-点*个商品',
       forcedTime: 60000,
       matchRoot: true,
@@ -1365,7 +1496,7 @@ export default defineGkdApp({
             '@[desc="全部任务"][clickable=true] - [desc="做任务解锁刮卡"] - [desc="秒杀领豆"] - View > Button[desc~="做任务解锁刮卡 (?!.*AI).*做任务"]',
             '@TextView[clickable=true] - [text="做任务解锁刮卡"] - TextView - * TextView[text~=".*浏览 刮卡.*"]',
             'TextView - @[desc="立即刮卡" || text="立即刮卡"][clickable=true] - TextView <n View  <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
           ],
         },
         {
@@ -1396,68 +1527,6 @@ export default defineGkdApp({
           name: '恭喜你获得奖励-我知道了-×',
           matches: [
             '@TextView[clickable=true] + [text~="[0-9]+"] + [text="京豆"] + [text="我知道了"]',
-          ],
-        },
-      ],
-    },
-    //25.12.05-26.03.31 京东省钱卡
-    //https://mcard.jd.com/?cardIdEnc=_vxHkMHQS98=
-    {
-      key: 60,
-      name: '京东省钱卡做任务得奖励-去访问',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.WebActivity'],
-      rules: [
-        {
-          key: 60,
-          matches: [
-            '@[text="去访问"][clickable=true] <n View -n [text="做任务得奖励"] < View < View <n View < View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
-          ],
-          excludeMatches: [
-            '@[text="签到"][clickable=true] <n View <n View <n View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
-            '@TextView[clickable=true] - [getChild(0).text="领取成功，恭喜获得"] < View < View <n View < [text="京东省钱卡"] < *',
-            '@[text="领取奖励"][clickable=true] <n View -n [text="做任务得奖励"] < View < View <n View < View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
-            '@Image[clickable=true] -n [text="奖励已领取"] < View < View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
-          ],
-        },
-        {
-          key: 11,
-          matches: [
-            '@[text="领取奖励"][clickable=true] <n View -n [text="做任务得奖励"] < View < View <n View < View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
-          ],
-        },
-        {
-          preKeys: [11],
-          key: 12,
-          matches: [
-            '@Image[clickable=true] -n [text="奖励已领取"] < View < View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
-          ],
-        },
-      ],
-    },
-    {
-      key: 61,
-      name: '京东省钱卡-签到',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.WebActivity'],
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '@[text="签到"][clickable=true] <n View <n View <n View <n View <n [id="sskTopContentId"] < [id="root"] <n View < [text="京东省钱卡"] < *',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '@TextView[clickable=true] - [getChild(0).text="领取成功，恭喜获得"] < View < View <n View < [text="京东省钱卡"] < *',
           ],
         },
       ],
@@ -2279,7 +2348,7 @@ export default defineGkdApp({
             '@[desc$="去浏览" || text$="去浏览"][clickable=true] <n View < View <n View <n [name$="Dialog"] < [name$="Dialog"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -2427,7 +2496,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 160,
+          key: 150,
           name: '去完成',
           actionDelay: 2000,
           matches: [
@@ -2438,7 +2507,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [160],
+          preKeys: [150],
           key: 12,
           name: '添加药师微信-关闭页面',
           actionDelay: 6000,
@@ -2499,7 +2568,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          key: 160,
+          key: 170,
           name: '去搜索',
           position: {
             left: 'width * 0.85',
@@ -2514,7 +2583,7 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
         },
         {
-          preKeys: [160],
+          preKeys: [170],
           key: 11,
           name: '半屏弹窗-×',
           actionDelay: 1000,
@@ -2524,7 +2593,7 @@ export default defineGkdApp({
           activityIds: ['.bundle.aigclib.poplayer.JDAiChatActivity'],
         },
         {
-          preKeys: [13, 160],
+          preKeys: [13, 170],
           key: 12,
           name: '半屏弹窗-×-搜索页',
           actionDelay: 1000,
@@ -2597,7 +2666,7 @@ export default defineGkdApp({
             '@TextView[clickable=true] - [text~="完成可得汪币.*"] - [text!~="精选好物热卖中.*"] <n View < View < View <n View < View < View < View < View - [text="close"] < View < View <n View <n [id="root"] < View < WebView < *',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -2619,7 +2688,7 @@ export default defineGkdApp({
             '@[text="close"][clickable=true] - [text="offline_bottom_btn"] <n View < View <n View <n [id="root"] < View < WebView < *',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
           ],
         },
@@ -2632,7 +2701,7 @@ export default defineGkdApp({
             '[id="newJoy"] - @[name*="Image"][clickable=true] <n View <n [id="root"] < View < WebView < *',
           ],
           excludeMatches: [
-            '@RelativeLayout[clickable=true] >n [text*="继续浏览" || text="已完成"]',
+            '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout[clickable=true] <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1][clickable=true] - * < [id="android:id/content"]',
             '@[text="close"][clickable=true] <n View < View <n View <n [id="root"] < View < WebView < *',
           ],
