@@ -161,7 +161,7 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.Discovery.view.DiscoveryActivity'],
         },
         {
-          preKeys: [80,140],
+          preKeys: [80, 140],
           key: 6,
           name: '笔笔返现',
           action: 'back',
@@ -473,7 +473,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 2, 3,4],
+          preKeys: [1, 2, 3, 4],
           key: 5,
           name: '直接离开',
           matches: [
