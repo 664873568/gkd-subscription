@@ -105,8 +105,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 1, 2, 20, 30,40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
-            200,
+            0, 1, 2, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140,
+            199, 200,
           ],
           key: 1,
           name: '已完成 点击立即返回',
@@ -117,8 +117,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 1, 2, 20, 30,40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140, 199,
-            200,
+            0, 1, 2, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 120, 140,
+            199, 200,
           ],
           key: 2,
           name: '已完成 点击立即返回-加载',
@@ -131,7 +131,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [12, 13, 50,80, 81, 90, 200],
+          preKeys: [12, 13, 50, 80, 81, 90, 200],
           key: 3,
           name: '返回按钮',
           action: 'back',
@@ -152,7 +152,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [50,70, 80, 120, 130, 140, 200],
+          preKeys: [50, 70, 80, 120, 130, 140, 200],
           key: 5,
           name: '看视频',
           action: 'back',
@@ -382,7 +382,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [11, 20, 30, 40,50, 60, 80, 81, 90, 120, 130, 140, 160, 200],
+      scopeKeys: [11, 20, 30, 40, 50, 60, 80, 81, 90, 120, 130, 140, 160, 200],
       key: 15,
       name: '通用-返回-活动会场页J_babelOptPage',
       forcedTime: 60000,
@@ -413,7 +413,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 30, 40,50, 60, 80, 90, 120, 200],
+          preKeys: [0, 1, 30, 40, 50, 60, 80, 90, 120, 200],
           key: 1,
           name: '频道页6s<',
           action: 'back',
@@ -767,7 +767,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [40,50, 70, 71, 80, 90, 120, 140, 200],
+      scopeKeys: [40, 50, 70, 71, 80, 90, 120, 140, 200],
       key: 19,
       name: '通用-返回-逛看病买药频道',
       forcedTime: 60000,
@@ -780,7 +780,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [40,50, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [40, 50, 70, 71, 80, 90, 120, 140, 200],
           key: 0,
           name: '半屏广告-×',
           actionDelay: 1000,
@@ -791,7 +791,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [40,50, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [40, 50, 70, 71, 80, 90, 120, 140, 200],
           key: 1,
           name: '弹窗广告-×',
           position: {
@@ -804,7 +804,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [40,50,70, 71, 80, 90, 120, 140, 200],
+          preKeys: [40, 50, 70, 71, 80, 90, 120, 140, 200],
           key: 2,
           name: '弹窗广告-×<0',
           position: {
@@ -828,7 +828,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2,40,50, 70, 71, 80, 90, 120, 140, 200],
+          preKeys: [0, 1, 2, 40, 50, 70, 71, 80, 90, 120, 140, 200],
           key: 4,
           name: '逛看病买药频道-<',
           action: 'back',
