@@ -34,7 +34,7 @@ export default defineGkdApp({
           key: 2,
           actionDelay: 5000,
           matches: [
-            '@[text=""][clickable=true] - [text=""] < View < View < View < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text=""][clickable=true] - [text=""] < View < View < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -51,7 +51,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -73,11 +73,11 @@ export default defineGkdApp({
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
-            '@Button[text$="元"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text$="元"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
@@ -109,7 +109,7 @@ export default defineGkdApp({
         {
           key: 4,
           matches: [
-            '@Button[text="领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text="领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -128,11 +128,11 @@ export default defineGkdApp({
           action: 'clickCenter',
           actionDelay: 2000,
           matches: [
-            '@Button[text$="元"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text$="元"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
-            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
@@ -160,7 +160,7 @@ export default defineGkdApp({
         {
           key: 3,
           matches: [
-            '@Button[text="领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text="领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -179,24 +179,24 @@ export default defineGkdApp({
           actionDelay: 3000,
           actionMaximum: 3,
           matches: [
-            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*去支付宝领福利|.*许愿星|.*抽奖券|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*去支付宝领福利|.*许愿星|.*抽奖券|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
-            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
-            '@Button[text~=".*元|领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[clickable=true] - Image < View < View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*元|领取奖励"][clickable=true] <n View <n View < View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           anyMatches: [
-            '@View[clickable=true] < [id="root"] < View < [text*="虎牙"] < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="打开盒马APP"][clickable=true] < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
             '@TextView[clickable=true] - TextView < View < [text*="UC极速版"] < * <n WebView <n [vid="trip_pull_container"]',
-            '@TextView[clickable=true] <n View < [id="app"] < View < [text="全民K歌"] < * <n WebView <n [vid="trip_pull_container"]',
-            '@[text="打开盒马APP"][clickable=true] < View < [id="app"] < [text*="盒马"] < * <n WebView <n [vid="trip_pull_container"]',
-            '[text="立即下载App"] < @View[clickable=true] <n View < View < [text*="快影"] < * <n WebView <n [vid="trip_pull_container"]',
-            '@TextView[clickable=true] < View < [id="app"] < View < [text="海量小说漫剧 随心看"] < * <n WebView <n [vid="trip_pull_container"]',
-            '@[text="快速进入"][clickable=true] < View <n [id="login"] < View < [text="登录"] < View <n View <n View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@TextView[clickable=true] <n View < View < View < [text="全民K歌"] < * <n WebView <n [vid="trip_pull_container"]',
+            '[text="立即下载App"] < @View[clickable=true] <n View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@TextView[clickable=true] < View < View < View < [text="海量小说漫剧 随心看"] < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="点击打开虎牙直播"][clickable=true] <n View < View < View < View < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="快速进入"][clickable=true] < View <n View < View < View < View <n View <n View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
@@ -205,7 +205,7 @@ export default defineGkdApp({
           name: '任意点击一个酒店',
           action: 'back',
           matches: [
-            '[text="飞猪订酒店 真划算"] < View -n @TextView[clickable=true] - TextView < View < View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '[text="飞猪订酒店 真划算"] < View -n @TextView[clickable=true] - TextView < View < View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -222,10 +222,10 @@ export default defineGkdApp({
         {
           actionDelay: 2000,
           matches: [
-            '@Button[text~=".*去支付宝领福利|.*许愿星|.*抽奖券"][clickable=true] < View <n View <n View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text~=".*去支付宝领福利|.*许愿星|.*抽奖券"][clickable=true] < View <n View <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
-            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*去支付宝领福利|.*许愿星|.*抽奖券|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*去支付宝领福利|.*许愿星|.*抽奖券|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -243,11 +243,11 @@ export default defineGkdApp({
           name: '赚更多能量',
           actionDelay: 5000,
           matches: [
-            'View[index=parent.childCount.minus(1)] - @Button[clickable=true] <n View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            'View[index=parent.childCount.minus(1)] - @Button[clickable=true] <n View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
-            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
-            '[getChild(1).text="做任务赚能量"] - @Button[clickable=true] <n View <n View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '[getChild(1).text="做任务赚能量"] - @Button[clickable=true] <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -265,24 +265,24 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           matches: [
-            '@[text~=".*能量"][clickable=true] -2 [text!~="逛中国移动|去微信阅读文章领奖励|去猜价格并返回猜价页"] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text~=".*能量"][clickable=true] -2 [text!~="逛中国移动|去微信阅读文章领奖励|去猜价格并返回猜价页"] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
-            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
-            '@[text="领取奖励"][clickable=true] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@Button[text!~=".*逛中国移动|.*读.*领奖励|.*猜对价格领奖励"][clickable=true] < View <n View -n Image < View < View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="领取奖励"][clickable=true] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
           anyMatches: [
-            '@View[clickable=true] < [id="root"] < View < [text*="虎牙"] < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="打开盒马APP"][clickable=true] < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
             '@TextView[clickable=true] - TextView < View < [text*="UC极速版"] < * <n WebView <n [vid="trip_pull_container"]',
-            '@TextView[clickable=true] <n View < [id="app"] < View < [text="全民K歌"] < * <n WebView <n [vid="trip_pull_container"]',
-            '@[text="打开盒马APP"][clickable=true] < View < [id="app"] < [text*="盒马"] < * <n WebView <n [vid="trip_pull_container"]',
-            '[text="立即下载App"] < @View[clickable=true] <n View < View < [text*="快影"] < * <n WebView <n [vid="trip_pull_container"]',
-            '@TextView[clickable=true] < View < [id="app"] < View < [text="海量小说漫剧 随心看"] < * <n WebView <n [vid="trip_pull_container"]',
-            '@[text="快速进入"][clickable=true] < View <n [id="login"] < View < [text="登录"] < View <n View <n View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@TextView[clickable=true] <n View < View < View < [text="全民K歌"] < * <n WebView <n [vid="trip_pull_container"]',
+            '[text="立即下载App"] < @View[clickable=true] <n View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@TextView[clickable=true] < View < View < View < [text="海量小说漫剧 随心看"] < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="点击打开虎牙直播"][clickable=true] <n View < View < View < View < View < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="快速进入"][clickable=true] < View <n View < View < View < View <n View <n View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
@@ -290,22 +290,22 @@ export default defineGkdApp({
           key: 2,
           actionDelay: 5000,
           matches: [
-            '@[text=""][clickable=true] <n View < View < [id="pcraft-container"] < [id="root"] < [text="猪猪宝库"] < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text=""][clickable=true] <n View < View < [id="pcraft-container"] < View < [text="猪猪宝库"] < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
           key: 3,
           matches: [
-            '@[text="领取奖励"][clickable=true] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="领取奖励"][clickable=true] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
         {
           key: 4,
           matches: [
-            '@[text="立即领"][clickable=true] <n View <n View <n View < View <n View <n View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text="立即领"][clickable=true] <n View <n View <n View < View <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
           excludeMatches: [
-            '@[text~=".*能量|领取奖励"][clickable=true] -2 [text!~="逛中国移动|去微信阅读文章领奖励|去猜价格并返回猜价页"] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < [id="root"] < WebView < * <n WebView <n [vid="trip_pull_container"]',
+            '@[text~=".*能量|领取奖励"][clickable=true] -2 [text!~="逛中国移动|去微信阅读文章领奖励|去猜价格并返回猜价页"] <n View <n View < View < View <n View <n View <n View <n View < View <n View < [id="pcraft-container"] < View < WebView < * <n WebView <n [vid="trip_pull_container"]',
           ],
         },
       ],
@@ -655,13 +655,13 @@ export default defineGkdApp({
             duration: 1000,
           },
           matches: [
-            '@[id="_scrollView"][childCount>1] <n [id="app"] < [id="root"] + [getChild(0).text="需要下滑浏览更多才能领取奖励哦"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@[id="_scrollView"][childCount>1] <n View < View + [getChild(0).text="需要下滑浏览更多才能领取奖励哦"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 5,
           matches: [
-            '@TextView < View <n View <n View <n View < [id="_scrollView"][childCount=1] <n [id="app"] < [id="root"] + [getChild(0).text="需要下滑浏览更多才能领取奖励哦"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
+            '@TextView < View <n View <n View <n View < [id="_scrollView"][childCount=1] <n View < View + [getChild(0).text="需要下滑浏览更多才能领取奖励哦"] <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout <n FrameLayout <n FrameLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -953,20 +953,20 @@ export default defineGkdApp({
           key: 0,
           name: '点击后浏览*秒可获得奖励哦',
           matches: [
-            '[text~="点击浏览.*秒"][id="time-tips"] <n @View < [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+            '[text~="点击浏览.*秒"][id="time-tips"] <n @View < View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[text="恭喜已获得奖励"][id="app-tips"] <n @View < [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+            '[text="恭喜已获得奖励"][id="app-tips"] <n @View < View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
           key: 1,
           name: '去浏览*秒免看此广告',
           matches: [
-            '@[text="我要加速"][id="btn-text"] < [id="main-button"] <n View < View < View <n [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="我要加速"][id="btn-text"] < [id="main-button"] <n View < View < View <n View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@[text="恭喜提前获得奖励"][id="state-message"] <n View < View < View <n [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="恭喜提前获得奖励"][id="state-message"] <n View < View < View <n View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -976,7 +976,7 @@ export default defineGkdApp({
             'ImageView[width=height][index=parent.childCount.minus(1)] < @RelativeLayout[clickable=true] < LinearLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[text~="点击浏览.*秒"][id="time-tips"] <n @View < [id="app"] < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
+            '[text~="点击浏览.*秒"][id="time-tips"] <n @View < View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
