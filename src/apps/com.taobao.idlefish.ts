@@ -128,9 +128,39 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.kwad.sdk.api.proxy.app.KsRewardVideoActivity
+    //看视频-com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity
     {
       key: 40,
+      name: '看视频-观看*秒广告领取奖励',
+      forcedTime: 60000,
+      matchDelay: 1000,
+      matchRoot: true,
+      resetMatch: 'activity',
+      activityIds: ['com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '关闭广告',
+          actionDelay: 5000,
+          matches: [
+            '@[text~="观看.*秒广告领取奖励 ｜ 关闭广告"][vid="beizi_reward_video_ad_get_rewards_close_tv"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="放弃奖励"][vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '放弃奖励',
+          matches: [
+            '@[text="放弃奖励"][vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    //看视频-com.kwad.sdk.api.proxy.app.KsRewardVideoActivity
+    {
+      key: 50,
       name: '看视频-跳过kwad',
       forcedTime: 60000,
       matchDelay: 1000,
@@ -183,7 +213,7 @@ export default defineGkdApp({
     },
     //看视频-com.shu.priory.internal.reward.RewardPortraitADActivity
     {
-      key: 50,
+      key: 60,
       name: '*秒后即可领取奖励-×',
       forcedTime: 60000,
       matchRoot: true,
