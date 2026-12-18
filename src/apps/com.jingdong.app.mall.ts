@@ -2825,7 +2825,7 @@ export default defineGkdApp({
         },
         {
           key: 4,
-          name: '精选活动推荐-×',
+          name: '关闭弹窗-×',
           matches: [
             '@[text="关闭弹窗"][clickable=true] <n View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
