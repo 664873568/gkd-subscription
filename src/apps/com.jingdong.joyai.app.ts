@@ -28,7 +28,9 @@ export default defineGkdApp({
           matches: [
             '@[desc="发送"][clickable=true] <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < FrameLayout < RecyclerView < ViewPager <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.jingdong.app.mall.taronativeImpl.layer.TnPopLayerActivity'],
+          activityIds: [
+            'com.jingdong.app.mall.taronativeImpl.layer.TnPopLayerActivity',
+          ],
         },
         {
           preKeys: [1],
@@ -38,7 +40,9 @@ export default defineGkdApp({
           matches: [
             '@[text="赚京豆"] <n [desc="赚京豆"][clickable=true] < ViewGroup < FrameLayout <n RecyclerView < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < FrameLayout < RecyclerView < ViewPager <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.jingdong.app.mall.taronativeImpl.layer.TnPopLayerActivity'],
+          activityIds: [
+            'com.jingdong.app.mall.taronativeImpl.layer.TnPopLayerActivity',
+          ],
         },
       ],
     },
@@ -78,7 +82,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,2],
+          preKeys: [0, 2],
           key: 2,
           action: 'back',
           actionDelay: 6000,
