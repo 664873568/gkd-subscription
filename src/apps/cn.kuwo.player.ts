@@ -668,7 +668,6 @@ export default defineGkdApp({
       name: '首页广告-跳过',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
       matchTime: 10000,
       resetMatch: 'app',
       rules: [
@@ -687,11 +686,12 @@ export default defineGkdApp({
       name: '弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
+      matchTime: 10000,
       resetMatch: 'activity',
       rules: [
         {
           anyMatches: [
-            '@TextView[index=parent.childCount.minus(1)] < View < View <n View < WebView < WebView < [vid="webView"]',
+            '@TextView < View < View - TextView < View < WebView < WebView < [vid="webView"]',
             '@ImageView[vid="iv_business_personal_dia_close"][clickable=true] <n LinearLayout < RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['.activities.MainActivity'],
