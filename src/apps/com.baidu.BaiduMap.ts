@@ -2111,6 +2111,7 @@ export default defineGkdApp({
         {
           key: 2,
           name: '二级广告页< ×',
+          action: 'back',
           actionDelay: 5000,
           matches: [
             'TextView - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id="android:id/content"]',
@@ -2131,6 +2132,15 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text!~="立即下载"][index=parent.childCount.minus(1)][clickable=true] <n RelativeLayout < RelativeLayout -n [text~="点击广告并停留.*秒.*获取奖励"] <n RelativeLayout < LinearLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 5,
+          name: '二级广告页< ×-点击允许打开微信',
+          action: 'back',
+          matches: [
+            '[text="点击允许打开微信"] < WebView < WebView < FrameLayout <n FrameLayout < [id="android:id/content"]',
+            'TextView - @ImageView[width=height][clickable=true] - ImageView < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
       ],
