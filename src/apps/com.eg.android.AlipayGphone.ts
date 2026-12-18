@@ -44,8 +44,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 18, 20, 30, 40, 50, 60, 61, 62, 71, 80, 90, 100, 120, 200, 312,402, 403,
-        404, 405,
+        10, 18, 20, 30, 40, 50, 60, 61, 62, 71, 80, 90, 100, 120, 200, 312, 402,
+        403, 404, 405,
       ],
       key: 1,
       name: '通用-返回-scopeKeys',
@@ -129,7 +129,10 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [7, 10, 30, 40, 50, 60, 61, 62, 71, 80, 90, 100, 200, 312,402, 403, 404, 405],
+          preKeys: [
+            7, 10, 30, 40, 50, 60, 61, 62, 71, 80, 90, 100, 200, 312, 402, 403,
+            404, 405,
+          ],
           key: 7,
           name: '返回-<',
           action: 'back',
@@ -2381,7 +2384,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2, 3,4],
+          preKeys: [2, 3, 4],
           key: 4,
           name: '首页-返回',
           action: 'back',
@@ -2454,7 +2457,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2, 3,4],
+          preKeys: [2, 3, 4],
           key: 4,
           name: '首页-返回',
           action: 'back',
@@ -2571,7 +2574,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [5,6],
+          preKeys: [5, 6],
           key: 6,
           name: '首页-返回',
           action: 'back',
