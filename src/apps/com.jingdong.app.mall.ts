@@ -281,7 +281,9 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 40, 50, 70, 71, 80, 81, 90, 110, 120, 130, 140,150, 160, 200],
+      scopeKeys: [
+        30, 40, 50, 70, 71, 80, 81, 90, 110, 120, 130, 140, 150, 160, 200,
+      ],
       key: 14,
       name: '通用-返回-活动会场页',
       forcedTime: 60000,
@@ -334,7 +336,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [40, 90, 120, 140,150, 160, 200],
+          preKeys: [40, 90, 120, 140, 150, 160, 200],
           key: 3,
           action: 'back',
           actionDelay: 6000,
@@ -391,7 +393,9 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [11, 20, 30, 40, 50, 60, 80, 81, 90, 120, 130, 140,150, 160, 200],
+      scopeKeys: [
+        11, 20, 30, 40, 50, 60, 80, 81, 90, 120, 130, 140, 150, 160, 200,
+      ],
       key: 15,
       name: '通用-返回-活动会场页J_babelOptPage',
       forcedTime: 60000,
@@ -439,7 +443,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 30, 40, 60, 80, 90, 120,150, 200],
+          preKeys: [0, 1, 30, 40, 60, 80, 90, 120, 150, 200],
           key: 2,
           name: '频道页-<-6s',
           action: 'back',
