@@ -1899,19 +1899,19 @@ export default defineGkdApp({
           name: '去完成/继续完成',
           actionDelay: 2000,
           matches: [
-            '[text~="去完成|继续完成"] < @View[clickable=true] -2 [text!~="分享.*|.*领取|开.*|.*订单"] <n View <n ListView -n [text="做任务赚京豆"] <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
+            '[text~="去完成|继续完成"] < @View[clickable=true] -2 [text!~="分享.*|.*领取|开.*|.*订单"] <n View <n ListView -n [text="做任务赚京豆"] <n View <n View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
             '@TextView[width=height][clickable=true] <n Dialog <n WebView < * < [vid="webview"]',
             '@TextView[width=height][clickable=true] <n View < AlertDialog <n WebView < * < [vid="webview"]',
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
           key: 11,
           name: '任务已完成|任务未完成-×',
           matches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -1933,18 +1933,18 @@ export default defineGkdApp({
           key: 14,
           name: '任务完成，奖励已到账-返回上一页',
           matches: [
-            '[text="任务完成，奖励已到账"] + @[getChild(0).text="返回上一页"][clickable=true]',
+            '@[text="返回上一页"][clickable=true] - [text="任务完成，奖励已到账"] - [text="logo.f893fcfe"] < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
           key: 15,
           actionDelay: 5000,
           matches: [
-            '[text="做任务赚京豆"] <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"] < [vid="web_all"] + * @Button[clickable=true] < [vid="common_webview_navbar_left"]',
+            '[text="做任务赚京豆"] <n View <n View < View < WebView < * < [vid="webview"] < [vid="web_all"] + * @Button[clickable=true] < [vid="common_webview_navbar_left"]',
           ],
           excludeMatches: [
-            '[text~="去完成|继续完成"] < @View[clickable=true] -2 [text!~="分享.*|.*领取|开.*|.*订单"] <n View <n ListView -n [text="做任务赚京豆"] <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
-            '[text="待领取"] - @View[clickable=true] < View <n ListView < View <n View <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
+            '[text~="去完成|继续完成"] < @View[clickable=true] -2 [text!~="分享.*|.*领取|开.*|.*订单"] <n View <n ListView -n [text="做任务赚京豆"] <n View <n View < View < WebView < * < [vid="webview"]',
+            '[text="待领取"] - @View[clickable=true] < View <n ListView < View <n View <n View <n View < View < WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -1962,10 +1962,10 @@ export default defineGkdApp({
           key: 0,
           name: '待领取',
           matches: [
-            '[text="待领取"] - @View[clickable=true] < View <n ListView < View <n View <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
+            '[text="待领取"] - @View[clickable=true] < View <n ListView < View <n View <n View <n View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '[text~="去完成|继续完成"] < @View[clickable=true] -2 [text!~="分享.*|.*领取|开.*|.*订单"] <n View <n ListView -n [text="做任务赚京豆"] <n View <n [id="lego-app"] < View < WebView < * < [vid="webview"]',
+            '[text~="去完成|继续完成"] < @View[clickable=true] -2 [text!~="分享.*|.*领取|开.*|.*订单"] <n View <n ListView -n [text="做任务赚京豆"] <n View <n View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
