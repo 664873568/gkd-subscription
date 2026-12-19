@@ -83,7 +83,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [50,80, 90, 120],
+          preKeys: [50, 80, 90, 120],
           key: 0,
           actionDelay: 1000,
           anyMatches: [
@@ -334,7 +334,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [40, 90, 120,140, 160, 200],
+          preKeys: [40, 90, 120, 140, 160, 200],
           key: 3,
           action: 'back',
           actionDelay: 6000,
@@ -454,7 +454,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1, 130],
+          preKeys: [0, 1, 130],
           key: 3,
           name: '频道页-<-8s',
           action: 'back',
@@ -622,7 +622,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [50,120, 200],
+      scopeKeys: [50, 120, 200],
       key: 17,
       name: '通用-返回-游戏',
       forcedTime: 60000,
@@ -637,7 +637,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0, 50,120, 200],
+          preKeys: [0, 50, 120, 200],
           key: 0,
           name: '获取位置-拒绝',
           anyMatches: [
@@ -728,17 +728,14 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [50,70, 120, 130],
+      scopeKeys: [50, 70, 120, 130],
       key: 18,
       name: '通用-返回-看小说赚钱',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        '.WebActivity',
-        '.bundle.taromodule.TaroActivity',
-      ],
+      activityIds: ['.WebActivity', '.bundle.taromodule.TaroActivity'],
       rules: [
         {
           preKeys: [130],
