@@ -26,8 +26,8 @@ export default defineGkdApp({
       key: 20,
       name: '看视频-×ylh',
       forcedTime: 60000,
-      matchDelay: 1000,
       matchRoot: true,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: ['.ads.ylh.YlhPortraitADActivity'],
       rules: [
@@ -106,8 +106,8 @@ export default defineGkdApp({
       key: 30,
       name: '看视频-跳过baidu',
       forcedTime: 60000,
-      matchDelay: 1000,
       matchRoot: true,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: ['com.baidu.mobads.sdk.api.MobRewardVideoActivity'],
       rules: [
@@ -133,14 +133,14 @@ export default defineGkdApp({
       key: 40,
       name: '看视频-观看*秒广告领取奖励',
       forcedTime: 60000,
-      matchDelay: 1000,
       matchRoot: true,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: ['com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity'],
       rules: [
         {
           key: 0,
-          name: '关闭广告',
+          name: '观看*秒广告领取奖励 ｜ 关闭广告',
           actionDelay: 5000,
           matches: [
             '@[text~="观看.*秒广告领取奖励 ｜ 关闭广告"][vid="beizi_reward_video_ad_get_rewards_close_tv"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
@@ -156,6 +156,13 @@ export default defineGkdApp({
             '@[text="放弃奖励"][vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
           ],
         },
+        {
+          key: 2,
+          name: '已经获得奖励 ｜ 关闭',
+          matches: [
+            '@[text="已经获得奖励 ｜ 关闭"][vid="beizi_reward_video_ad_end_car_close_tv"][clickable=true] <n RelativeLayout <n [id="android:id/content"]',
+          ],
+        },
       ],
     },
     //看视频-com.kwad.sdk.api.proxy.app.KsRewardVideoActivity
@@ -163,8 +170,8 @@ export default defineGkdApp({
       key: 50,
       name: '看视频-跳过kwad',
       forcedTime: 60000,
-      matchDelay: 1000,
       matchRoot: true,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: ['com.kwad.sdk.api.proxy.app.KsRewardVideoActivity'],
       rules: [
