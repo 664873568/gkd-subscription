@@ -47,7 +47,7 @@ export default defineGkdApp({
       name: '个人信息保护指引-同意',
       forcedTime: 60000,
       matchRoot: true,
-      matchDelay: 1000,
+      actionMaximum: 1,
       resetMatch: 'app',
       rules: [
         {
