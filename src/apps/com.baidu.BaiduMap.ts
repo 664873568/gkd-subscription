@@ -2100,7 +2100,6 @@ export default defineGkdApp({
       name: '看视频-×-ssp',
       forcedTime: 60000,
       matchRoot: true,
-      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
         'com.ubix.ssp.open.comm.UBiXVideoActivity',
