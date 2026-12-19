@@ -245,7 +245,6 @@ export default defineGkdApp({
             '[text="任务已完成"] < View <n View <n View < WebView < WebView < [vid="frameLayout1"] - * @[desc="返回"][vid="title_btn_left"][clickable=true]',
             '[text^="任务已完成"] <n View <n View <n View < View < WebView < WebView < [vid="frameLayout1"] - * @[desc="返回"][vid="title_btn_left"][clickable=true]',
           ],
-          ],
         },
         {
           key: 7,
