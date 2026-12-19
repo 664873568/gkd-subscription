@@ -870,7 +870,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [0, 1, 2, 50],
-          key: 4,
+          key: 5,
           name: '逛看病买药频道-<',
           action: 'back',
           actionDelay: 16000,
