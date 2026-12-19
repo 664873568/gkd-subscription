@@ -253,9 +253,7 @@ export default defineGkdApp({
           matches: [
             'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @ViewGroup < ViewGroup + ViewGroup[height=0] <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: [
-            '.cjpay.hostimpl.container.CJLiveDummyActivity',
-          ],
+          activityIds: ['.cjpay.hostimpl.container.CJLiveDummyActivity'],
         },
         {
           key: 6,
