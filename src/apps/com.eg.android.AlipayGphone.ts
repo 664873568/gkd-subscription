@@ -49,7 +49,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 18, 20, 30, 40, 50, 60, 61, 62, 71, 80, 90, 100, 120, 200, 312, 402,
+        10, 18, 20, 30, 40, 50, 60, 61, 62, 71, 80, 100, 110, 130, 200, 312, 402,
         403, 404, 405,
       ],
       key: 1,
@@ -87,7 +87,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 100],
+          preKeys: [0, 2, 110],
           key: 2,
           name: '浏览*秒得抽奖次数-任务完成 返回领奖>',
           action: 'back',
@@ -124,21 +124,29 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 6, 120],
+          preKeys: [0, 6, 130],
           key: 6,
           name: '已完成 立即返回>',
           action: 'back',
-          actionDelay: 16000,
+          actionDelay: 11000,
           matches: [
             'View <n @View < View < View < WebView < WebView + FrameLayout <n [desc*="180020570000060569"] < FrameLayout <n [id="android:id/content"]',
           ],
         },
         {
+          preKeys: [0, 7, 90],
+          key: 7,
+          name: '滑动浏览*秒-返回领积分',
+          matches: [
+            '@TextView < View -n [id="peiqi-root"] < WebView < WebView <n [desc*="180020570000129808"] < FrameLayout <n [id="android:id/content"]',
+          ],
+        },
+        {
           preKeys: [
-            7, 10, 30, 40, 50, 60, 61, 62, 71, 80, 90, 100, 200, 312, 402, 403,
+            8, 10, 30, 40, 50, 60, 61, 62, 71, 80, 100, 110, 200, 312, 402, 403,
             404, 405,
           ],
-          key: 7,
+          key: 8,
           name: '返回-<',
           action: 'back',
           actionDelay: 6000,
@@ -162,8 +170,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [8, 71, 200],
-          key: 8,
+          preKeys: [9, 71, 200],
+          key: 9,
           name: '支付有礼-<',
           action: 'back',
           actionDelay: 6000,
@@ -176,7 +184,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [200],
-          key: 9,
+          key: 10,
           name: '对话 智能体-←',
           action: 'back',
           actionDelay: 6000,
@@ -1374,10 +1382,10 @@ export default defineGkdApp({
         },
       ],
     },
-    //26.11.13-26.12.17 支付宝·金豆夺宝-装扮抽抽乐-蚂蚁庄园
+    //26.08.20-26.12.31 支付宝会员-签到领积分
     {
       key: 90,
-      name: '装扮抽抽乐-去完成',
+      name: '签到领积分-赚积分-去完成',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -1386,6 +1394,26 @@ export default defineGkdApp({
       rules: [
         {
           key: 90,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text*="去完成"][clickable=true] < View < View <n View <n View <n View <n View < WebView < WebView <n FrameLayout <n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          ],
+        },
+      ],
+    },
+    //26.11.13-26.12.17 支付宝·金豆夺宝-装扮抽抽乐-蚂蚁庄园
+    {
+      key: 100,
+      name: '装扮抽抽乐-去完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.alipay.mobile.nebulax.xriver.activity.XRiverActivity'],
+      rules: [
+        {
+          key: 100,
           name: '去完成',
           actionDelay: 2000,
           matches: [
@@ -1414,7 +1442,7 @@ export default defineGkdApp({
     },
     //26.12.05-26.12.24 芭芭农场-阿肥寻宝记
     {
-      key: 100,
+      key: 110,
       name: '阿肥寻宝记-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -1423,7 +1451,7 @@ export default defineGkdApp({
       activityIds: ['com.alipay.mobile.nebulax.xriver.activity.XRiverActivity'],
       rules: [
         {
-          key: 100,
+          key: 110,
           name: '去完成',
           actionDelay: 2000,
           matches: [
@@ -1443,7 +1471,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 101,
+      key: 111,
       name: '阿肥寻宝记-立即抽奖',
       forcedTime: 60000,
       matchRoot: true,
@@ -1479,7 +1507,7 @@ export default defineGkdApp({
     },
     //26.12.01-26.12.31 支付有礼-每日抢大奖
     {
-      key: 110,
+      key: 120,
       name: '每日抢大奖-抢好礼',
       forcedTime: 60000,
       matchRoot: true,
@@ -1559,7 +1587,7 @@ export default defineGkdApp({
     },
     //26.12.07-26.12.31 叠叠乐赢红包
     {
-      key: 120,
+      key: 130,
       name: '叠叠乐赢红包-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -1568,7 +1596,7 @@ export default defineGkdApp({
       activityIds: ['com.alipay.mobile.nebulax.xriver.activity.XRiverActivity'],
       rules: [
         {
-          key: 120,
+          key: 130,
           name: '去完成',
           actionDelay: 2000,
           anyMatches: [
@@ -1602,7 +1630,7 @@ export default defineGkdApp({
     },
     //26.12.14-26.12.27 暖冬疯狂碰友节
     {
-      key: 130,
+      key: 140,
       name: '暖冬疯狂碰友节-抽美食',
       forcedTime: 60000,
       matchRoot: true,
@@ -1724,7 +1752,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 131,
+      key: 141,
       name: '暖冬疯狂碰友节-领碰金币',
       forcedTime: 60000,
       matchRoot: true,
