@@ -265,7 +265,7 @@ export default defineGkdApp({
           preKeys: [50],
           key: 1,
           action: 'back',
-          actionDelay: 16000,
+          actionDelay: 15000,
           matches: [
             '@[desc="返回"][clickable=true] <n RelativeLayout < RelativeLayout <n RelativeLayout < DrawerLayout < RelativeLayout < [id="android:id/content"]',
           ],
@@ -278,7 +278,7 @@ export default defineGkdApp({
           preKeys: [70, 71,80, 81],
           key: 2,
           action: 'back',
-          actionDelay: 21000,
+          actionDelay: 20000,
           matches: [
             '@[desc="返回"][clickable=true] <n RelativeLayout < RelativeLayout <n RelativeLayout < DrawerLayout < RelativeLayout < [id="android:id/content"]',
           ],
@@ -333,7 +333,7 @@ export default defineGkdApp({
           preKeys: [80, 81],
           key: 2,
           action: 'back',
-          actionDelay: 21000,
+          actionDelay: 20000,
           matches: [
             '@ImageView[desc="返回"][clickable=true] < RelativeLayout <n [vid="root_layout"]',
           ],
@@ -361,7 +361,7 @@ export default defineGkdApp({
           preKeys: [50],
           key: 4,
           action: 'back',
-          actionDelay: 16000,
+          actionDelay: 15000,
           anyMatches: [
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
             '@[desc="返回"][clickable=true] <n RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < * <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
@@ -376,7 +376,7 @@ export default defineGkdApp({
           preKeys: [80, 81],
           key: 5,
           action: 'back',
-          actionDelay: 21000,
+          actionDelay: 20000,
           matches: [
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
@@ -430,7 +430,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 1, 30, 40, 60, 80, 90, 120, 200],
           key: 1,
-          name: '频道页6s<',
+          name: '频道页-<-6s',
           action: 'back',
           actionDelay: 6000,
           anyMatches: [
@@ -445,7 +445,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 1, 90],
           key: 2,
-          name: '频道页6s<加载',
+          name: '频道页-<-加载',
           action: 'back',
           actionDelay: 6000,
           matches: [
@@ -478,7 +478,7 @@ export default defineGkdApp({
         {
           preKeys: [1, 130],
           key: 4,
-          name: '频道页8s<',
+          name: '频道页-<-8s',
           action: 'back',
           actionDelay: 8000,
           anyMatches: [
@@ -493,9 +493,9 @@ export default defineGkdApp({
         {
           preKeys: [0, 1, 50],
           key: 5,
-          name: '频道页6s<',
+          name: '频道页-<-15s',
           action: 'back',
-          actionDelay: 16000,
+          actionDelay: 15000,
           anyMatches: [
             '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
             '@[text=""][clickable=true] < LinearLayout < ViewGroup <n ViewGroup < FrameLayout < LinearLayout <n ViewGroup < FrameLayout < LinearLayout < ViewGroup < [id="android:id/content"]',
@@ -526,7 +526,7 @@ export default defineGkdApp({
         {
           preKeys: [40],
           key: 8,
-          name: '京东新品<',
+          name: '京东新品-<',
           action: 'back',
           actionDelay: 6000,
           matches: [
@@ -860,7 +860,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 1, 2, 40, 50, 70, 71, 80, 90, 120, 140, 200],
           key: 4,
-          name: '逛看病买药频道-<',
+          name: '逛看病买药频道-<-6s',
           action: 'back',
           actionDelay: 6000,
           anyMatches: [
@@ -871,9 +871,9 @@ export default defineGkdApp({
         {
           preKeys: [0, 1, 2, 50],
           key: 5,
-          name: '逛看病买药频道-<',
+          name: '逛看病买药频道-<-15s',
           action: 'back',
-          actionDelay: 16000,
+          actionDelay: 15000,
           anyMatches: [
             'ImageView[width=height] < @ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             'ImageView[width=height] < @ViewGroup < ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < RelativeLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
