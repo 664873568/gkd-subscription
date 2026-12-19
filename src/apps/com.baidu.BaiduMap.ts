@@ -183,7 +183,6 @@ export default defineGkdApp({
       name: '金币任务中心-连续打卡-去打卡',
       forcedTime: 60000,
       matchRoot: true,
-      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: ['com.baidu.baidumaps.MapsActivity'],
       rules: [
@@ -195,7 +194,7 @@ export default defineGkdApp({
             '@[text="去打卡"] <n [id="long-sign-entry-entry"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
-            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '[text="去完成"] -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
             '[text="去完成"] < View -2 [text~="[0-9]{3,}"] -n [text!~="去淘宝逛逛领福利红包|去支付宝小程序浏览领奖"] < @View < [id~="J-task-item.*"] <n [id="task-loader"] <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
@@ -218,7 +217,10 @@ export default defineGkdApp({
           name: '今日打卡任务',
           actionDelay: 1000,
           matches: [
-            '@[text~="去签到|去完成"][clickable=true] -(2,3) View[text!~="去(淘宝逛逛领福利红包|支付宝点商品赚现金).*"] -n [text="今日打卡任务"] <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@[text~="去签到|去完成"][clickable=true] -n [text="今日打卡任务"] <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+          ],
+          excludeMatches: [
+            '@[text="任务换一换"][clickable=true] -2 View[text~="去(淘宝逛逛领福利红包|支付宝点商品赚现金).*"] -n [text="今日打卡任务"] <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -233,13 +235,12 @@ export default defineGkdApp({
           key: 5,
           name: '任务换一换',
           matches: [
-            '@[text="任务换一换"][clickable=true] -3 View[text~="去(淘宝逛逛领福利红包|支付宝点商品赚现金).*"] -n [text="今日打卡任务"] <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
+            '@[text="任务换一换"][clickable=true] -2 View[text~="去(淘宝逛逛领福利红包|支付宝点商品赚现金).*"] -n [text="今日打卡任务"] <n View <n View < [id="root"] < [id="app"] < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 6,
           name: '任务已完成-<',
-          actionDelay: 3000,
           matches: [
             '[text="请返回到列表领取奖励"] - [text="任务已完成"] < View <n View <n [id="root"] < WebView < WebView < [vid="frameLayout1"] - * @[desc="返回"][vid="title_btn_left"][clickable=true]',
           ],
@@ -663,11 +664,29 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 1,
+          name: '弹窗-×',
+          actionDelay: 2000,
+          anyMatches: [
+            '[text="立即领取"] - @TextView[clickable=true] - View < WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[clickable=true] - View - View < View < View - TextView < View <n View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          preKeys: [1],
+          key: 2,
           name: '返回',
           action: 'back',
-          actionDelay: 2000,
-          matches: [
+          anyMatches: [
             '[vid="btn_clear_page"] -n @[desc="返回"][vid="iv_first_back"][clickable=true] < ViewGroup < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < FrameLayout <n [vid="fragment_container"]',
+            '[text="规则"] - [text="分享"] - TextView - @[clickable=true][clickable=true] < View < View < View < View < View < WebView < WebView < [vid="frameLayout1"]',
+            '[desc="backBtn"] < @View[clickable=true] < View < View < View < WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '稍后再来-×',
+          matches: [
+            'TextView - @TextView[clickable=true] < View < View < AlertDialog <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
