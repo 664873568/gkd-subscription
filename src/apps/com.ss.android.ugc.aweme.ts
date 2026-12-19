@@ -254,7 +254,7 @@ export default defineGkdApp({
             'ImageView < FrameLayout - [id*="cj_plugin"] < FrameLayout < FrameLayout - * @ViewGroup < ViewGroup + ViewGroup[height=0] <n FrameLayout < FrameLayout < FrameLayout < LinearLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
           activityIds: [
-            'com.bytedance.android.anniex.container.AnnieXHostActivity',
+            '.cjpay.hostimpl.container.CJLiveDummyActivity',
           ],
         },
         {
