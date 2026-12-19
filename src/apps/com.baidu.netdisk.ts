@@ -2055,7 +2055,7 @@ export default defineGkdApp({
         {
           key: 0,
           matches: [
-            '@[text="暂不开启"][vid="not_open"][clickable=true] - [text="开启安全备份"][vid="btn_text"] < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
+            '@[text="暂不开启"][vid="not_open"][clickable=true] - [text="开启安全备份"][vid="btn_text"] <n ViewGroup < FrameLayout < * < [id="android:id/content"]',
           ],
         },
         {
@@ -2135,7 +2135,7 @@ export default defineGkdApp({
     },
     {
       key: 406,
-      name: '开启推送提醒-暂不开启',
+      name: '开启推送提醒-暂不开启-×',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
@@ -2144,7 +2144,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="暂不开启"][vid="dialog_button_cancel"][clickable=true] <  [vid="dialog_footer"] -n [text="开启推送提醒"][vid="title"]',
+            '@[vid="dialog_close"][clickable=true] - [text="开启推送提醒"][vid="title"] < FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
           activityIds: [
             '.ui.MainActivity',
