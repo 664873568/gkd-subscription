@@ -275,7 +275,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [70, 71,80, 81],
+          preKeys: [70, 71, 80, 81],
           key: 2,
           action: 'back',
           actionDelay: 20000,
@@ -290,7 +290,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 40, 50,70, 71, 80, 81, 90, 110, 120, 130, 140, 160, 200],
+      scopeKeys: [30, 40, 50, 70, 71, 80, 81, 90, 110, 120, 130, 140, 160, 200],
       key: 14,
       name: '通用-返回-活动会场页',
       forcedTime: 60000,
@@ -386,7 +386,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3,4,5,6],
+          preKeys: [3, 4, 5, 6],
           key: 6,
           anyMatches: [
             '@[text="暂时离开"][clickable=true] < View <n View < View <n View <n [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
@@ -506,7 +506,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 2, 3, 4,5,6],
+          preKeys: [1, 2, 3, 4, 5, 6],
           key: 6,
           name: '直接离开',
           matches: [
@@ -880,7 +880,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [4,5,6],
+          preKeys: [4, 5, 6],
           key: 6,
           name: '逛看病买药频道-暂时离开',
           anyMatches: [
