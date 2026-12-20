@@ -29,9 +29,8 @@ export default defineGkdApp({
         {
           key: 1,
           action: 'back',
-          anyMatches: [
+          matches: [
             '[text~="京东AI购|看视频赚现金|去京东金融领京豆|.*签到领现金|京东金融｜能赚又能花"] < RelativeLayout -n @[desc="返回"] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
-            '[text="挑好物逛京东特价版"] < RelativeLayout -n @[desc="返回"] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -369,8 +368,18 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [50],
+          preKeys: [70],
           key: 5,
+          name: '京东特价版签到领现金-<',
+          action: 'back',
+          actionDelay: 11000,
+          matches: [
+            '@[desc="返回"] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [50],
+          key: 6,
           action: 'back',
           actionDelay: 15000,
           anyMatches: [
@@ -386,7 +395,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [80, 81],
-          key: 6,
+          key: 7,
           action: 'back',
           actionDelay: 20000,
           anyMatches: [
@@ -401,8 +410,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 4, 5, 6, 7],
-          key: 7,
+          preKeys: [3, 4, 5, 6, 7,8],
+          key: 8,
           name: '放弃优惠|*离开',
           anyMatches: [
             '@Button[text="放弃优惠"] <n View < Dialog < View <n View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
