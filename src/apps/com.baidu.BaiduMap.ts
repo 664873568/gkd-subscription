@@ -666,7 +666,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1],
+          preKeys: [0,1,2],
           key: 2,
           name: '返回',
           action: 'back',
@@ -788,7 +788,14 @@ export default defineGkdApp({
           key: 1,
           name: '(*领|膨胀到)*金币',
           matches: [
-            '[text~="(.*领|膨胀到)[0-9]{3,}金币"] < @View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@[text~="(.*领|膨胀到)[0-9]{3,}金币"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 2,
+          name: '恭喜获得金币奖励 已膨胀*金币-开心收下',
+          matches: [
+            '@[text="开心收下"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
@@ -1777,10 +1784,13 @@ export default defineGkdApp({
           key: 2,
           name: '继续播放视频内容',
           matches: [
+            '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < [id="ad_area"] < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@[text="继续播放视频内容"][clickable=true] - [id="lottie-container"] < View < View <n [id="ad_area"] < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < [id="ad_area"] < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*秒领取奖励"] <n View  < [id="ad_area"] < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*s后获取奖励"][clickable=true] <n View < [id="ad_area"] < View <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '[text="aperture"] - TextView < @View[clickable=true] <n View < View < View <n [id="ad_area"] < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
