@@ -1852,7 +1852,7 @@ export default defineGkdApp({
           name: '弹窗-×-恭喜获得',
           position: {
             left: 'width * 0.5',
-            top: 'height * 0.666',
+            top: 'height * 0.675',
           },
           actionDelay: 1000,
           matches: [
