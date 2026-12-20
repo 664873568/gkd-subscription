@@ -2732,7 +2732,7 @@ export default defineGkdApp({
     },
     {
       key: 231,
-      name: '小金库-弹窗广告-×',
+      name: '小金库-半屏弹窗-×',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -2742,7 +2742,7 @@ export default defineGkdApp({
           key: 0,
           actionDelay: 2000,
           matches: [
-            '@ImageButton[clickable=true] < View < View <n View < View <n WebView < * < [vid="webview"]',
+            '[id="main-button-pay-in"] <n View - @ImageButton[clickable=true] < View < View <n View < View <n WebView < * < [vid="webview"]',
           ],
           activityIds: ['.bm.common.web.ui.WebActivity'],
         },
