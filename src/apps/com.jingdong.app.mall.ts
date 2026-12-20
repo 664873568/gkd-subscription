@@ -22,15 +22,17 @@ export default defineGkdApp({
           key: 0,
           action: 'back',
           matches: [
-            '[desc="返回"] +n * [text*="金融" || text*="京东特价版" || text="加载页面" || text=" "]',
+            '[desc="返回"] +n * [text*="金融" || text*="京东特价版" || text="加载页面"]',
             '[text="点击立即返回"] - [getChild(0).getChild(0).text="已完成"] < LinearLayout <n RelativeLayout < @RelativeLayout <n [id="android:id/content"]',
           ],
         },
         {
           key: 1,
           action: 'back',
-          matches: [
+          actionDelay: 5000,
+          anyMatches: [
             '[text~="京东AI购|看视频赚现金|去京东金融领京豆|.*签到领现金|京东金融｜能赚又能花"] < RelativeLayout -n @[desc="返回"] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
+            '[text="挑好物逛京东特价版"] < RelativeLayout -n @[desc="返回"] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -45,6 +47,7 @@ export default defineGkdApp({
           key: 3,
           name: '京东健康-限时福利',
           action: 'back',
+          actionDelay: 5000,
           matches: [
             '@[text="back"] < View < View < View < View < View < View < View < View < View < View < View <n View < [id*="JDHDownloadLark"] < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
@@ -53,6 +56,7 @@ export default defineGkdApp({
           key: 4,
           name: '彩票券',
           action: 'back',
+          actionDelay: 5000,
           matches: [
             '[text="03e61e2045a1599e"] < View - @TextView < View <n View < View < View < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
