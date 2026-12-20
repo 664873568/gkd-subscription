@@ -666,7 +666,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1,2],
+          preKeys: [0, 1, 2],
           key: 2,
           name: '返回',
           action: 'back',
