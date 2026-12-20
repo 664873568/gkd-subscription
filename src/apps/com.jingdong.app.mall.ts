@@ -2714,20 +2714,29 @@ export default defineGkdApp({
           name: '立即前往',
           actionDelay: 2000,
           matches: [
-            '@[text="立即前往"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="立即前往"] <n View +n [text="赚取更多充值金"] <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] - TextView <n View < View <n View <n [id^="bab_aid"] < WebView < *',
-            '@View[index=parent.childCount.minus(1)] - View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@[text="立即签到"] <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@[text="立即领取"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="立即签到"] <n +n [text="赚取更多充值金"] View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="立即领取"] <n View +n [text="赚取更多充值金"] <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
         {
           key: 11,
           name: '立即领取',
           matches: [
-            '@[text="立即领取"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="立即领取"] <n View +n [text="赚取更多充值金"] <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 12,
+          name: '赚取更多充值金',
+          matches: [
+            '@[text="赚取更多充值金"] <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[text="立即签到"] <n +n [text="赚取更多充值金"] View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text~="立即前往|立即领取"] <n View +n [text="赚取更多充值金"] <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
@@ -2749,11 +2758,13 @@ export default defineGkdApp({
           key: 0,
           name: '立即签到',
           matches: [
-            '@[text="立即签到"] <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="立即签到"] <n +n [text="赚取更多充值金"] View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] - TextView <n View < View <n View <n [id^="bab_aid"] < WebView < *',
-            '@View[index=parent.childCount.minus(1)] - View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@TextView[index=parent.childCount.minus(1)] - TextView <n View < View - [id="babelFeedsTab"] <n [id^="bab_aid"] < WebView < *',
+            '@TextView[index=parent.childCount.minus(1)] - TextView <n View < View <n View - [id="babelFeedsTab"] <n [id^="bab_aid"] < WebView < *',
+            '@View - [desc="签到领京豆马上签到"] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@View - [desc="签到领京豆马上签到"] < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
