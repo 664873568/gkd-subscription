@@ -1579,7 +1579,7 @@ export default defineGkdApp({
           key: 0,
           name: '弹窗-×',
           matches: [
-            '[id="home"] > View > View > @TextView[clickable=true] - * [text="1京豆膨胀红包"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n [id="home"] < View <n WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -1590,7 +1590,7 @@ export default defineGkdApp({
             '@[text="去完成"] - [text!~="去移动领话费"] <n View <n View <n [id="home"] < View <n WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '[id="home"] > View > View > @TextView[clickable=true] - * [text="1京豆膨胀红包"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n [id="home"] < View <n WebView < * < [vid="webview"]',
           ],
         },
         {
