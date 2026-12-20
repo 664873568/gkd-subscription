@@ -410,7 +410,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 4, 5, 6, 7,8],
+          preKeys: [3, 4, 5, 6, 7, 8],
           key: 8,
           name: '放弃优惠|*离开',
           anyMatches: [
