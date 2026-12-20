@@ -63,7 +63,7 @@ export default defineGkdApp({
     {
       scopeKeys: [
         5, 14, 20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 140,
-        150, 190,199, 200,213,
+        150, 190, 199, 200, 213,
       ],
       key: 11,
       name: '通用-返回-scopeKeys',
@@ -97,8 +97,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 1, 2, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 150,190,
-            199, 200,213,
+            0, 1, 2, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 150,
+            190, 199, 200, 213,
           ],
           key: 1,
           name: '已完成 点击立即返回',
@@ -110,7 +110,7 @@ export default defineGkdApp({
         {
           preKeys: [
             0, 1, 2, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 150,
-            199, 200,213,
+            199, 200, 213,
           ],
           key: 2,
           name: '已完成 点击立即返回-加载',
@@ -401,7 +401,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 4, 5, 6,7],
+          preKeys: [3, 4, 5, 6, 7],
           key: 7,
           name: '放弃优惠|*离开',
           anyMatches: [
@@ -465,7 +465,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1,2, 30, 40, 60, 80, 90, 130, 160, 200],
+          preKeys: [0, 1, 2, 30, 40, 60, 80, 90, 130, 160, 200],
           key: 2,
           name: '频道页-<-6s',
           action: 'back',
@@ -495,7 +495,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1,50],
+          preKeys: [0, 1, 50],
           key: 4,
           name: '频道页-<-15s',
           action: 'back',
@@ -592,7 +592,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 80, 130, 140, 150, 200,213],
+      scopeKeys: [30, 80, 130, 140, 150, 200, 213],
       key: 16,
       name: '通用-返回-看直播',
       forcedTime: 60000,
@@ -605,7 +605,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [30, 80, 130, 140, 150, 200,213],
+          preKeys: [30, 80, 130, 140, 150, 200, 213],
           key: 0,
           name: '建议开启边看边听-暂不开启',
           matches: [
@@ -617,7 +617,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 30, 80, 130, 150, 200,213],
+          preKeys: [0, 1, 30, 80, 130, 150, 200, 213],
           key: 1,
           action: 'back',
           actionDelay: 6000,
@@ -959,9 +959,7 @@ export default defineGkdApp({
         {
           key: 10,
           name: '去完成',
-          matches: [
-            '[getChild(2).text="coin"] + @[text!~="去邀请|已完成"]',
-          ],
+          matches: ['[getChild(2).text="coin"] + @[text!~="去邀请|已完成"]'],
         },
         {
           preKeys: [10],
@@ -987,17 +985,13 @@ export default defineGkdApp({
         {
           key: 0,
           name: '兑换',
-          matches: [
-            '[text="汪贝日每天10点抢"] +2 @[text="兑换"]',
-          ],
+          matches: ['[text="汪贝日每天10点抢"] +2 @[text="兑换"]'],
         },
         {
           preKeys: [0],
           key: 1,
           name: '确认',
-          matches: [
-            '[text="是否确认兑换"] +n [text="取消"] + @[text="确认"]',
-          ],
+          matches: ['[text="是否确认兑换"] +n [text="取消"] + @[text="确认"]'],
         },
       ],
     },
@@ -1505,9 +1499,7 @@ export default defineGkdApp({
         {
           preKeys: [2],
           key: 3,
-          matches: [
-            '[text="互动游戏"] >n @View > [text="点击返回"]',
-          ],
+          matches: ['[text="互动游戏"] >n @View > [text="点击返回"]'],
         },
       ],
     },
@@ -2024,9 +2016,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 1],
           key: 2,
-          matches: [
-            '@[desc="月黑风高"] > ViewGroup > [text="月黑风高"]',
-          ],
+          matches: ['@[desc="月黑风高"] > ViewGroup > [text="月黑风高"]'],
           activityIds: ['.MainFrameActivity'],
         },
         {
@@ -2205,9 +2195,7 @@ export default defineGkdApp({
           preKeys: [1],
           key: 2,
           name: '京东首页-秒杀',
-          matches: [
-            '@[desc="秒杀"] > ViewGroup > [text="秒杀"]',
-          ],
+          matches: ['@[desc="秒杀"] > ViewGroup > [text="秒杀"]'],
           activityIds: ['.MainFrameActivity'],
         },
         {
@@ -2266,12 +2254,10 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1],
+          preKeys: [0, 1],
           key: 2,
           name: '京东首页-看病买药',
-          matches: [
-            '@[desc="看病买药"] > ViewGroup > [text="看病买药"]',
-          ],
+          matches: ['@[desc="看病买药"] > ViewGroup > [text="看病买药"]'],
           activityIds: ['.MainFrameActivity'],
         },
         {
@@ -2870,7 +2856,7 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.aigc.activity.AiHelpHomeActivity'],
         },
         {
-          preKeys: [11,12,180],
+          preKeys: [11, 12, 180],
           key: 13,
           name: '返回<',
           action: 'back',
@@ -2892,9 +2878,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        'com.jd.lib.babel.view.activity.BabelActivity',
-      ],
+      activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
       rules: [
         {
           key: 190,
@@ -3060,9 +3044,7 @@ export default defineGkdApp({
           preKeys: [0],
           key: 1,
           name: '京东首页-东东农场',
-          matches: [
-            '@[desc="东东农场"] > ViewGroup > [text="东东农场"]',
-          ],
+          matches: ['@[desc="东东农场"] > ViewGroup > [text="东东农场"]'],
           excludeMatches: [
             '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1] - * < [id="android:id/content"]',
