@@ -1577,15 +1577,17 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '弹窗-×',
           matches: [
             '[id="home"] > View > View > @TextView[clickable=true] - * [text="1京豆膨胀红包"]',
           ],
         },
         {
           key: 50,
+          name: '去完成',
           actionDelay: 2000,
           matches: [
-            '[getChild(0).text="更多优惠"] +n @[getChild(3).text!~="去移动领话费"][clickable=true] > [text="去完成"]',
+            '@[text="去完成"] - [text!~="去移动领话费"] <n View <n View <n [id="home"] < View <n WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
             '[id="home"] > View > View > @TextView[clickable=true] - * [text="1京豆膨胀红包"]',
@@ -1598,7 +1600,7 @@ export default defineGkdApp({
             '[id="home"] < View <n WebView < * < [vid="webview"] < [vid="web_all"] < * @Button[clickable=true] < [vid="common_webview_navbar_left"]',
           ],
           excludeMatches: [
-            '[getChild(0).text="更多优惠"] +n @[getChild(3).text!~="去移动领话费"][clickable=true] > [text="去完成"]',
+            '@[text="去完成"] - [text!~="去移动领话费"] <n View <n View <n [id="home"] < View <n WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -2743,6 +2745,24 @@ export default defineGkdApp({
           actionDelay: 2000,
           matches: [
             '[id="main-button-pay-in"] <n View - @ImageButton[clickable=true] < View < View <n View < View <n WebView < * < [vid="webview"]',
+          ],
+          activityIds: ['.bm.common.web.ui.WebActivity'],
+        },
+      ],
+    },
+    {
+      key: 232,
+      name: '白条-半屏弹窗-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          key: 0,
+          actionDelay: 2000,
+          matches: [
+            '@ImageButton[clickable=true] - ImageButton[text="06405c0630ae32a8"][id="popupImage"] < View < View < View <n View < WebView < * < [vid="webview"]',
           ],
           activityIds: ['.bm.common.web.ui.WebActivity'],
         },
