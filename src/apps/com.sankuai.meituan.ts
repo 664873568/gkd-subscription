@@ -760,10 +760,12 @@ export default defineGkdApp({
       rules: [
         {
           anyMatches: [
-            '@[id$="ms_skipView"] < RelativeLayout <n RelativeLayout < FrameLayout < [vid="fl_template_ad"]',
             '@View[clickable=true] < [vid="fl_template_ad"]',
             '@[text~="跳过.*"][clickable=true] < [vid="fl_template_ad"]',
-            '[text~=".*跳过"][id$="sdm_myoffer_splash_skip"] < @[id$="sdm_myoffer_splash_skip_area"][clickable=true] < [vid="fl_template_ad"]',
+            '@View[width=height] <n RelativeLayout < [vid="fl_template_ad"]',
+            '[text~=".*跳过"] < @ViewGroup[clickable=true] < [vid="fl_template_ad"]',
+            '@[text="跳过"] < ViewGroup < ViewGroup <n ViewGroup < FrameLayout < [vid="fl_template_ad"]',
+            '@[id$="ms_skipView"] < RelativeLayout <n RelativeLayout < FrameLayout < [vid="fl_template_ad"]',
           ],
           activityIds: ['.msv.page.outsidead.splashad.MSVSplashAdActivity'],
         },
