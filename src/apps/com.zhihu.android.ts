@@ -585,7 +585,7 @@ export default defineGkdApp({
     //看视频-.service.zh_sdk_base.adbase.router.ZhSdkLandingActivity
     {
       key: 40,
-      name: '看视频-奖励将于打开APP浏览*秒后发放',
+      name: '看视频-立即下载',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
