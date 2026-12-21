@@ -15,7 +15,7 @@ export default defineGkdApp({
         {
           key: 0,
           name: '去提问',
-          action:'clickNode',
+          action: 'clickNode',
           actionDelay: 2000,
           matches: [
             '@[text="去提问"] <n View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
@@ -66,7 +66,7 @@ export default defineGkdApp({
         {
           key: 0,
           name: '去体验',
-          action:'clickNode',
+          action: 'clickNode',
           actionDelay: 2000,
           anyMatches: [
             '@[text="去体验"] -3 [text!~="去试试金牌导购"] - View < View < View <n View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
