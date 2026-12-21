@@ -1026,7 +1026,7 @@ export default defineGkdApp({
           name: '去浏览|去玩儿|去观看',
           actionDelay: 2000,
           matches: [
-            '@[text~="去浏览|去玩儿|去观看"] <n View -n [text="赚更多汪贝"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text~="去浏览|去加购|去玩儿|去观看"] <n View -n [text="赚更多汪贝"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
         {
@@ -1040,7 +1040,7 @@ export default defineGkdApp({
     },
     {
       key: 21,
-      name: '京东超市-每日签到-签到得卡|奖',
+      name: '每日签到-签到得卡|奖',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -1053,6 +1053,7 @@ export default defineGkdApp({
         {
           key: 0,
           name: '签到得卡|奖',
+          actionDelay: 2000,
           anyMatches: [
             '@[text="去签到"] <n [id="blackFiveSignInFloor"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '@[text~="签到得(卡|奖)"] <n [id="follow-signin-business-floor"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] <n [id^="bab_aid"] < WebView < *',
@@ -1061,19 +1062,21 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '半屏弹窗-×',
+          name: '签到有奖',
+          actionDelay: 2000,
           matches: [
-            '@[name*="Image"] -n [getChild(1).text="汪贝"] <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-          ],
-          excludeMatches: [
-            '@[text~="去浏览|去玩儿|去观看"] <n View -n [text="赚更多汪贝"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去签到"] <n [id="blackFiveSignInFloor"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
         {
           key: 2,
-          name: '来每日签到-我知道了',
-          matches: [
+          name: '半屏弹窗-×-每日签到',
+          anyMatches: [
             '@[name*="Image"] < View - [text="赚汪贝"] <n View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[name*="Image"] -n [getChild(1).text="汪贝"] <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[text~="去浏览|去加购|去玩儿|去观看"] <n View -n [text="赚更多汪贝"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
@@ -1106,7 +1109,7 @@ export default defineGkdApp({
     //来赚钱-限时秒杀
     //https://pro.m.jd.com/mall/active/kyQuYENcpSTbAcsdQXKHaa9oCdG/index.html
     {
-      key: 24,
+      key: 23,
       name: '限时秒杀-立即抢',
       forcedTime: 60000,
       matchRoot: true,
@@ -1134,7 +1137,7 @@ export default defineGkdApp({
     //https://pro.m.jd.com/mall/active/6g7nXqEqSD9FXFB4cStkfWD47qJ/index.html
     {
       key: 25,
-      name: '京东超市-黑色星期五-领券抢',
+      name: '黑色星期五-领券抢',
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
@@ -1149,28 +1152,6 @@ export default defineGkdApp({
           activityIds: [
             'com.jd.lib.ttt.page.TTTMultiPageActivity',
             'com.jd.lib.babel.view.activity.BabelActivity',
-          ],
-        },
-      ],
-    },
-    {
-      key: 26,
-      name: '京东超市-黑色星期五-签到有奖',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        'com.jd.lib.ttt.page.TTTMultiPageActivity',
-        'com.jd.lib.babel.view.activity.BabelActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          name: '去签到',
-          actionDelay: 2000,
-          matches: [
-            '@[text="去签到"] <n [id="blackFiveSignInFloor"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
