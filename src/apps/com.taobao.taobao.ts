@@ -225,6 +225,13 @@ export default defineGkdApp({
         },
         {
           key: 2,
+          name: '淘宝福利红包-恭喜获得-去会场逛逛-×',
+          matches: [
+            '@TextView[index=parent.childCount.minus(1)] -n [text="恭喜获得"] <n View < View <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+          ],
+        },
+        {
+          key: 3,
           name: '一键领取优惠|领取',
           anyMatches: [
             '@TextView - [id$="One-coupons-boom-container"] < View <n View < [id="J_u_root"] < View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
@@ -234,10 +241,11 @@ export default defineGkdApp({
           excludeMatches: [
             '@TextView - [id="J_red_dlg_wrap"] <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
             '@[text="正在跳转详情页..."] -n [text="恭喜你, 获得优惠"] <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
+            '@TextView[index=parent.childCount.minus(1)] -n [text="恭喜获得"] <n View < View <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
           ],
         },
         {
-          key: 3,
+          key: 4,
           name: '商品弹窗',
           fastQuery: true,
           action: 'back',
@@ -249,8 +257,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3],
-          key: 4,
+          preKeys: [4],
+          key: 5,
           name: '淘金币-返回-<',
           action: 'back',
           actionDelay: 2000,
@@ -260,8 +268,8 @@ export default defineGkdApp({
           activityIds: ['com.taobao.themis.container.app.TMSActivity'],
         },
         {
-          preKeys: [2],
-          key: 5,
+          preKeys: [3],
+          key: 6,
           name: '商品页-<',
           action: 'back',
           actionDelay: 2000,
@@ -271,7 +279,7 @@ export default defineGkdApp({
           activityIds: ['com.taobao.themis.container.app.TMSActivity'],
         },
         {
-          key: 6,
+          key: 7,
           name: '任务已完成',
           matches: [
             '@[text="返回"][clickable=true] <n LinearLayout < ScrollView <n LinearLayout < [id="android:id/content"]',
