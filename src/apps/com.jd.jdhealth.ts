@@ -5,7 +5,7 @@ export default defineGkdApp({
   name: '京东健康',
   groups: [
     {
-      scopeKeys:[10,20],
+      scopeKeys: [10, 20],
       key: 1,
       name: '通用-返回-',
       forcedTime: 60000,
