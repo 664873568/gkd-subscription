@@ -135,8 +135,9 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          matches: [
+          anyMatches: [
             '@ImageView[width=height] - ImageView < ViewGroup - ScrollView < ViewGroup <n FrameLayout < FrameLayout',
+            '[index=parent.childCount.minus(1)]ViewGroup - ViewGroup - ViewGroup - @ImageView[width=height] < ViewGroup - ScrollView < ViewGroup <n FrameLayout < FrameLayout',
           ],
           activityIds: [
             '.bullet.ui.BulletContainerActivity',
