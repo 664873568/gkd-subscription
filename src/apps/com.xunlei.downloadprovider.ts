@@ -84,7 +84,7 @@ export default defineGkdApp({
         {
           anyMatches: [
             '@[text^="跳过"][clickable=true] <n FrameLayout < [vid="native_container"]',
-            '@[text="跳过"] <n FrameLayout <n FrameLayout < FrameLayout < [vid="native_container"]',
+            '@[text="跳过"] <n * <n FrameLayout < FrameLayout < [vid="native_container"]',
           ],
           activityIds: ['.launch.LaunchActivity'],
         },
