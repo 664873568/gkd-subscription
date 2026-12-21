@@ -226,6 +226,11 @@ export default defineGkdApp({
         {
           key: 2,
           name: '淘宝福利红包-恭喜获得-去会场逛逛-×',
+          position: {
+            left: 'width * 0.5',
+            top: 'height * 0.5',
+          },
+          actionDelay: 1000,
           matches: [
             '@TextView[index=parent.childCount.minus(1)] -n [text="恭喜获得"] <n View < View <n View < View <n View < WebView < * <n [id="com.taobao.taobao.triver_taobao:id/triver_webview_id"]',
           ],
