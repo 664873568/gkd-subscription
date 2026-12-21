@@ -3140,7 +3140,7 @@ export default defineGkdApp({
           name: '点击领奖',
           actionDelay: 2000,
           matches: [
-            '@[id="signIn-float-wrapper"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text*="点击领奖"][id="signIn-float-wrapper"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
             '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout <n [id="android:id/content"]',
