@@ -3557,6 +3557,22 @@ export default defineGkdApp({
     },
     {
       key: 402,
+      name: '定位服务未开启-取消',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="取消"][clickable=true] < LinearLayout -n [text="定位服务未开启"] < LinearLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.jd.lib.ttt.page.TTTMultiPageActivity'],
+        },
+      ],
+    },
+    {
+      key: 403,
       name: '去开启通知-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -3571,7 +3587,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 403,
+      key: 404,
       name: '申请通知权限-确定',
       forcedTime: 60000,
       matchRoot: true,
@@ -3591,7 +3607,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 404,
+      key: 405,
       name: '手机存储空间*不足-稍后处理',
       forcedTime: 60000,
       matchRoot: true,
