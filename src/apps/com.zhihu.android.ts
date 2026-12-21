@@ -550,9 +550,68 @@ export default defineGkdApp({
         },
       ],
     },
-    //功能应用类
+    //看视频-.sdk.reward.view.ZHRewardAdActivity
+    {
+      key: 30,
+      name: '看视频-奖励将于打开APP浏览*秒后发放',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.sdk.reward.view.ZHRewardAdActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '查看详情',
+          matches: [
+            '@[text="查看详情"][vid="zh_sdk_btn_cta"] <n LinearLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~="您已获得奖励"][vid="zh_sdk_btn_reward_countdown"] < LinearLayout < FrameLayout <n LinearLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '您已获得奖励-×',
+          matches: [
+            '@[desc="关闭"][vid="zh_sdk_btn_close"][clickable=true] <n LinearLayout < FrameLayout <n LinearLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~="奖励将于打开APP浏览.*秒后发放"][vid="zh_sdk_btn_reward_countdown"] < LinearLayout < FrameLayout <n LinearLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    //看视频-.service.zh_sdk_base.adbase.router.ZhSdkLandingActivity
     {
       key: 40,
+      name: '看视频-奖励将于打开APP浏览*秒后发放',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.service.zh_sdk_base.adbase.router.ZhSdkLandingActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '立即下载',
+          matches: [
+            '@[text="立即下载"][vid="zh_download_btn"][clickable=true] <n RelativeLayout < ScrollView < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 0,
+          name: '返回',
+          actionDelay: 5000,
+          matches: [
+            '@[desc="返回"][vid="zh_back_btn"][clickable=true] <n RelativeLayout < ScrollView < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    //功能应用类
+    {
+      key: 400,
       name: '个人信息保护指引-同意并继续',
       forcedTime: 60000,
       matchRoot: true,
@@ -570,7 +629,7 @@ export default defineGkdApp({
     },
     //首页广告类
     {
-      key: 50,
+      key: 500,
       name: '首页广告-跳过',
       forcedTime: 60000,
       matchRoot: true,
@@ -590,7 +649,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 51,
+      key: 501,
       name: '弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
