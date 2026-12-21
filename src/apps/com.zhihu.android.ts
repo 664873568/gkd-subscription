@@ -600,7 +600,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 0,
+          key: 1,
           name: '返回',
           actionDelay: 5000,
           matches: [
