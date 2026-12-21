@@ -27,11 +27,11 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      resetMatch: 'app',
+      resetMatch: 'activity',
       rules: [
         {
           matches: [
-            '@ImageView[vid="popup_close_imgid"][clickable=true] <<n RelativeLayout < [id="android:id/content"]',
+            '@ImageView[vid="popup_close_imgid"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['.modules.main.SlidingTabActivity'],
         },
