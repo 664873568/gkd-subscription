@@ -87,7 +87,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [40,50,80, 81, 140,150],
+      scopeKeys: [40, 50, 80, 81, 140, 150],
       key: 6,
       name: '通用-返回-其他',
       forcedTime: 60000,
@@ -337,8 +337,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            10, 11, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 150,
-            190, 199, 200, 213,
+            10, 11, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130,
+            150, 190, 199, 200, 213,
           ],
           key: 11,
           name: '已完成 点击立即返回',
@@ -349,8 +349,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            10, 11, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 150,
-            199, 200, 213,
+            10, 11, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130,
+            150, 199, 200, 213,
           ],
           key: 12,
           name: '已完成 点击立即返回-加载',
@@ -389,7 +389,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0,10, 30, 40, 60, 80, 90, 130, 160, 200],
+          preKeys: [0, 10, 30, 40, 60, 80, 90, 130, 160, 200],
           key: 0,
           name: '频道页-<-6s',
           action: 'back',
@@ -434,7 +434,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1, 2, 3],
+          preKeys: [0, 1, 2, 3],
           key: 3,
           name: '直接离开|京东服务',
           anyMatches: [
@@ -542,7 +542,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [40,90, 130, 150, 160, 170, 200],
+          preKeys: [40, 90, 130, 150, 160, 170, 200],
           key: 0,
           action: 'back',
           actionDelay: 6000,
