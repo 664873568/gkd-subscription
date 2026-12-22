@@ -1068,6 +1068,7 @@ export default defineGkdApp({
           key: 20,
           name: '去浏览|去玩儿|去观看',
           actionDelay: 2000,
+          anyMatches: [
             '@[text="去浏览"] -3 [text="浏览5S以上，可获得"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '@[text~="去浏览|去加购|去玩儿|去观看"] <n View -n [text="赚更多汪贝"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
