@@ -123,7 +123,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [1,2],
+      scopeKeys: [1, 2],
       key: 3,
       name: '点金币-做任务领奖励-浏览完成',
       forcedTime: 60000,
@@ -145,7 +145,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1,2],
+          preKeys: [1, 2],
           key: 11,
           name: '浏览完成-加载',
           action: 'back',
