@@ -656,7 +656,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '弹窗-×',
           actionDelay: 2000,
