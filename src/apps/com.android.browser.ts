@@ -15,7 +15,7 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="允许"][clickable=true] - [text="拒绝"] < [vid="buttonPanel"] - * [text~=".*QQ阅读|.*阿里巴巴|.*飞猪旅行|.*快影|.*芒果TV|.*闲鱼|.*携程旅行|.*星图金融|.*一刻相册|.*一淘"][vid="message"]',
+            '@[text="允许"][clickable=true] <n LinearLayout - * [text~="当前网站请求打开(QQ阅读|阿里巴巴|飞猪旅行|快影|芒果TV|闲鱼|携程旅行|星图金融|一刻相册|一淘|支付宝)"][vid="message"]',
           ],
           activityIds: ['.BrowserActivity'],
         },
