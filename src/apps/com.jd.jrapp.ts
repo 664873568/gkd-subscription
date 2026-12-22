@@ -237,6 +237,26 @@ export default defineGkdApp({
       ],
     },
     {
+      scopeKeys: [200],
+      key: 17,
+      name: '通用-返回-逛逛理财频道领黄金豆',
+      forcedTime: 60000,
+      matchRoot: true,
+      resetMatch: 'activity',
+      activityIds: [
+        '.bm.mainbox.main.finance.ui.WealthV3SingleChannelActivity',
+      ],
+      rules: [
+        {
+          preKeys: [200],
+          key: 0,
+          matches: [
+            '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]',
+          ],
+        },
+      ],
+    },
+    {
       scopeKeys: [20, 30, 40, 200],
       key: 18,
       name: '通用-返回-市民服务',
