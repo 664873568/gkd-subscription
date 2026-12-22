@@ -863,9 +863,8 @@ export default defineGkdApp({
         {
           key: 1,
           name: '看视频积分翻倍',
-          anyMatches: [
-            '@Image[text="new-sign-pop-btn-double"][clickable=false] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-            '@ImageButton[text="new-sign-pop-btn-double"][clickable=true] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+          matches: [
+            '@[name*="Image"][text="new-sign-pop-btn-double"] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
           ],
           excludeMatches: [
             '@[text="点击领取"][clickable=false] < View <n View <n View <n View < View < View <n View < View <n WebView < * < [vid="content_webview"]',
@@ -873,10 +872,9 @@ export default defineGkdApp({
         },
         {
           key: 2,
-          name: '今日积分已翻倍',
-          anyMatches: [
-            '@Image[text="c"][clickable=false] < View +n [text="new-sign-pop-btn-double-suc"] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-            '@ImageButton[text="c"][clickable=true] < View +n [text="new-sign-pop-btn-double-suc"] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+          name: '今日积分已翻倍-×',
+          matches: [
+            '@[name*="Image"][text="c"] < View +n [text="new-sign-pop-btn-double-suc"] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
           ],
         },
         {
@@ -914,7 +912,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '[text="领签到奖"] <n @View[clickable=true] <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@ImageButton[text="c"][clickable=true] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
           ],
         },
         {
@@ -924,7 +922,7 @@ export default defineGkdApp({
             '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
           ],
           excludeMatches: [
-            '@ImageButton[text="c"][clickable=true] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
             '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]', //恭喜获得
           ],
         },
@@ -995,7 +993,7 @@ export default defineGkdApp({
             '@[text="去完成"] <n View <n View -n [text="每日打卡领好礼"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
           ],
           excludeMatches: [
-            '@ImageButton[text="low-version-close"][clickable=true] < View < View <n WebView < * < [vid="content_webview"]',
+            '@[name*="Image"][text="low-version-close"][clickable=true] < View < View <n WebView < * < [vid="content_webview"]',
           ],
         },
       ],
@@ -1025,7 +1023,7 @@ export default defineGkdApp({
           name: '去完成',
           actionDelay: 2000,
           matches: [
-            '@[text="去完成"][clickable=true] -n ImageButton[text="low-version-close"] < View < View <n WebView < * < [vid="content_webview"]',
+            '@[text="去完成"][clickable=true] -n [name*="Image"][text="low-version-close"] < View < View <n WebView < * < [vid="content_webview"]',
           ],
         },
       ],
@@ -1090,8 +1088,8 @@ export default defineGkdApp({
           key: 11,
           name: '领取奖励/任务已完成 点击去领奖',
           anyMatches: [
-            'View > View[clickable=true] > TextView + @ImageButton[clickable=true]', //领取奖励-去看看会员福利日-去看看开学季特惠
-            'View > View > @ImageButton[clickable=true] + TextView + ImageButton', //任务已完成 点击去领奖-去看看会员福利日
+            'View > View[clickable=true] > TextView + @[name*="Image"][clickable=true]', //领取奖励-去看看会员福利日-去看看开学季特惠
+            'View > View > @[name*="Image"][clickable=true] + TextView + [name*="Image"]', //任务已完成 点击去领奖-去看看会员福利日
           ],
         },
         {
@@ -1190,7 +1188,7 @@ export default defineGkdApp({
           key: 1,
           anyMatches: [
             '@View[clickable=true] > TextView + [text="已完成点击领奖"]',
-            '@View[clickable=true] > [getChild(0).text="task-close"] + ImageButton[text="done"][clickable=true]',
+            '@View[clickable=true] > [getChild(0).text="task-close"] + [name*="Image"][text="done"][clickable=true]',
           ],
         },
         {
@@ -1211,7 +1209,7 @@ export default defineGkdApp({
           preKeys: [3],
           key: 4,
           matches: [
-            '@View[clickable=true] - View > ImageButton[clickable=true]',
+            '@View[clickable=true] - View > [name*="Image"][clickable=true]',
           ],
         },
       ],
@@ -1255,7 +1253,7 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '[text="领签到奖"] <n @View[clickable=true] <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@ImageButton[text="c"][clickable=true] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
             '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
             '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
             '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]',
@@ -1270,11 +1268,11 @@ export default defineGkdApp({
           name: '领取奖励/任务已完成 点击去领奖',
           anyMatches: [
             'View > View[getChild(0).text="task-close"] + @[text="lingqujiangli"][clickable=true]',
-            'View > View[clickable=true] > TextView + @ImageButton[clickable=true]',
-            'View > View > @ImageButton[clickable=true] + TextView + ImageButton',
-            'View > View > @[text="lingqujiangli"][clickable=true] + TextView + ImageButton',
+            'View > View[clickable=true] > TextView + @[name*="Image"][clickable=true]',
+            'View > View > @[name*="Image"][clickable=true] + TextView + [name*="Image"]',
+            'View > View > @[text="lingqujiangli"][clickable=true] + TextView + [name*="Image"]',
             'View > [getChild(0).text="task-close"] + @[getChild(0).text="lingqujiangli"][clickable=true]',
-            'TextView - @ImageButton[clickable=true] < View <n [id="app"] < WebView < * < [vid="content_webview"]', //去玩游戏赢SVIP
+            'TextView - @[name*="Image"][clickable=true] < View <n [id="app"] < WebView < * < [vid="content_webview"]', //去玩游戏赢SVIP
             '[desc="close"] - @[getChild(0).text="wenzihou"][clickable=true] < View < View - [id="app"] < WebView < * < [vid="content_webview"]',
           ],
         },
@@ -1381,7 +1379,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text~="观看.*"] -n [text="日常任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
           ],
           excludeMatches: [
-            'ImageButton[text="c"][clickable=true] < View + Image +n ImageButton[clickable=true]',
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
             '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
             '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
             '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]', //恭喜获得
@@ -1417,7 +1415,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n [text="最新AI功能"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
           ],
           excludeMatches: [
-            '@ImageButton[text="c"][clickable=true] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
             '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
             '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
             '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]', //恭喜获得
@@ -1487,7 +1485,7 @@ export default defineGkdApp({
           key: 2,
           action: 'clickCenter',
           matches: [
-            '@ImageButton[clickable=true] < LinearLayout < [vid="item_right"] -n [text="Z 侏罗纪：重生"] <n RelativeLayout < RelativeLayout <n RecyclerView < FrameLayout <n [vid="root"] < FrameLayout < FrameLayout <n ViewGroup < ViewGroup < [vid="content"] <n [vid="root"] < FrameLayout < LinearLayout < FrameLayout <n [vid="content_view"]',
+            '@[name*="Image"][clickable=true] < LinearLayout < [vid="item_right"] -n [text="Z 侏罗纪：重生"] <n RelativeLayout < RelativeLayout <n RecyclerView < FrameLayout <n [vid="root"] < FrameLayout < FrameLayout <n ViewGroup < ViewGroup < [vid="content"] <n [vid="root"] < FrameLayout < LinearLayout < FrameLayout <n [vid="content_view"]',
           ],
         },
         {
@@ -1848,7 +1846,7 @@ export default defineGkdApp({
             '@[text="去完成"][clickable=true] -4 [text="+"] - TextView -n [text="功能任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
           ],
           excludeMatches: [
-            '@ImageButton[text="c"][clickable=true] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
             '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
             '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
             '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]', //恭喜获得
