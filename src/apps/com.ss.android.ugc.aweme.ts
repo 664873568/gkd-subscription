@@ -130,14 +130,13 @@ export default defineGkdApp({
       name: '理财-弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
-      actionMaximum: 1,
       matchDelay: 1000,
       resetMatch: 'activity',
       rules: [
         {
           anyMatches: [
             '@ImageView[width=height] - ImageView < ViewGroup - ScrollView < ViewGroup <n FrameLayout < FrameLayout',
-            '[index=parent.childCount.minus(1)]ViewGroup - ViewGroup - ViewGroup - @ImageView[width=height] < ViewGroup - ScrollView < ViewGroup <n FrameLayout < FrameLayout',
+            'ViewGroup[index=parent.childCount.minus(1)] - ViewGroup - ViewGroup - @ImageView[width=height] < ViewGroup - ScrollView < ViewGroup <n FrameLayout < FrameLayout',
           ],
           activityIds: [
             '.bullet.ui.BulletContainerActivity',
