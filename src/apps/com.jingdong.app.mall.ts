@@ -225,6 +225,16 @@ export default defineGkdApp({
             '[text="03e6058058b35dde"] < @View < View <n View < View < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
+        {
+          preKeys: [220],
+          key: 11,
+          name: '京东新品-<',
+          action: 'back',
+          actionDelay: 30000,
+          matches: [
+            'TextView[index=parent.childCount.minus(1)] - TextView - @TextView[width=height] < View - TextView < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
       ],
     },
     {
