@@ -6,7 +6,7 @@ export default defineGkdApp({
   groups: [
     {
       scopeKeys: [10, 20],
-      key: 1,
+      key: 0,
       name: '通用-返回-',
       forcedTime: 60000,
       matchRoot: true,
@@ -15,19 +15,20 @@ export default defineGkdApp({
       activityIds: ['com.jd.health.webplugin.web.WebActivity'],
       rules: [
         {
-          preKeys: [10],
-          key: 1,
+          preKeys: [10,20],
+          key: 0,
           name: '返回-<-',
           action: 'back',
           actionDelay: 6000,
           anyMatches: [
             '@ImageView[id$="ivBack"][width=height][clickable=true] < ViewGroup <n ViewGroup <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
             '@TextView[width=height][clickable=true] < NavigationView < View < View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
+            '@TextView[width=height][clickable=true] < View < View < View < View < View < View <n View < View < View <n WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [10],
-          key: 2,
+          preKeys: [10,20],
+          key: 1,
           name: '返回-<-商品页',
           action: 'back',
           actionDelay: 6000,
@@ -61,10 +62,29 @@ export default defineGkdApp({
           name: '立即抽奖',
           actionDelay: 2000,
           matches: [
-            '@[desc="立即抽奖"][clickable=true] <n View <n View <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup <  FrameLayout <n ViewGroup < [id="android:id/content"]',
+            '@[desc="抽奖"][clickable=true] <n View <n View <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup <  FrameLayout <n ViewGroup < [id="android:id/content"]',
           ],
           excludeMatches: [
             '@[text="去查看"][clickable=true] <n View <n [id="task-list"] <n View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 11,
+      name: '减重年终奖-弹窗-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.jd.health.webplugin.web.WebActivity'],
+      rules: [
+        {
+          key: 10,
+          name: '恭喜你获得-去查看-×',
+          actionDelay: 2000,
+          matches: [
+            '@[desc="关闭弹窗"][clickable=true] <n View <n AlertDialog < View <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < LinearLayout <n ViewGroup < FrameLayout <n ViewGroup < [id="android:id/content"]',
           ],
         },
       ],
