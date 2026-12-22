@@ -59,12 +59,12 @@ export default defineGkdApp({
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
-      resetMatch: 'activity',
+      resetMatch: 'app',
       rules: [
         {
           anyMatches: [
             '@[vid="tv_splash_ad_skip"][clickable=true] - [vid="img_splash_ad"]',
-            '@[text^="跳过"][clickable=true] <n FrameLayout < [vid="img_splash_ad"]',
+            '@[text^="跳过"][clickable=true] <n * < [vid="img_splash_ad"]',
             '[vid="ms_skipView"] < RelativeLayout <n RelativeLayout < FrameLayout < [vid="img_splash_ad"]',
             '[text^="跳过"] <n View < WebView < WebView < RelativeLayout <n RelativeLayout < FrameLayout < [vid="img_splash_ad"]',
             '[text="跳过"][vid="fanti_ad_txt_skip"] < [vid="fanti_ad_count_and_skip_container"] < @[desc="CLOSE_AD"][clickable=true] <n [vid="img_splash_ad"]',
