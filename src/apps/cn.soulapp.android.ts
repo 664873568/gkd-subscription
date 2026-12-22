@@ -18,7 +18,10 @@ export default defineGkdApp({
           matches: [
             '@[text="同意"][vid="tv_agree"][clickable=true] <n LinearLayout -n [text="温馨提示"][vid="tv_tip"] < RelativeLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['.component.startup.main.MainActivity'],
+          activityIds: [
+            '.ui.main.TrampolineActivity',
+            '.component.startup.main.MainActivity',
+          ],
         },
       ],
     },
