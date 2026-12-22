@@ -129,7 +129,9 @@ export default defineGkdApp({
           matches: [
             '@[text="残忍离开"] < [desc="残忍离开"] < ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.jingdong.app.mall.bundle.aigclib.poplayer.JDAiChatActivity'],
+          activityIds: [
+            'com.jingdong.app.mall.bundle.aigclib.poplayer.JDAiChatActivity',
+          ],
         },
       ],
     },
