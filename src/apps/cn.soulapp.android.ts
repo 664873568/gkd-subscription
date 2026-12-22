@@ -7,7 +7,7 @@ export default defineGkdApp({
     //功能应用类
     {
       key: 40,
-      name: '开启消息通知-×',
+      name: '温馨提示-同意',
       forcedTime: 60000,
       matchRoot: true,
       actionMaximum: 1,
