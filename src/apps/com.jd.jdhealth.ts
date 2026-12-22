@@ -15,7 +15,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.health.webplugin.web.WebActivity'],
       rules: [
         {
-          preKeys: [10,20],
+          preKeys: [10, 20],
           key: 0,
           name: '返回-<-',
           action: 'back',
@@ -27,7 +27,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [10,20],
+          preKeys: [10, 20],
           key: 1,
           name: '返回-<-商品页',
           action: 'back',

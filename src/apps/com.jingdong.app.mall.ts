@@ -96,7 +96,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [40, 50, 80, 81, 140, 150,220],
+      scopeKeys: [40, 50, 80, 81, 140, 150, 220],
       key: 7,
       name: '通用-返回-其他',
       forcedTime: 60000,
@@ -228,7 +228,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [80, 81, 90, 200,220],
+      scopeKeys: [80, 81, 90, 200, 220],
       key: 8,
       name: '通用-返回-返回按钮',
       forcedTime: 60000,
@@ -242,7 +242,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [90, 200,220],
+          preKeys: [90, 200, 220],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -264,7 +264,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,1],
+          preKeys: [0, 1],
           key: 2,
           name: '去领取',
           matches: [
@@ -302,8 +302,9 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 140,
-        150, 190, 199, 200, 213,
+      scopeKeys: [
+        20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 140, 150, 190,
+        199, 200, 213,
       ],
       key: 10,
       name: '通用-返回-scopeKeys',
@@ -324,7 +325,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [50, 80, 90,130],
+          preKeys: [50, 80, 90, 130],
           key: 10,
           name: '半屏弹窗-×',
           actionDelay: 1000,
@@ -338,8 +339,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            10, 11, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130,
-            150, 190, 199, 200, 213,
+            10, 11, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 150,
+            190, 199, 200, 213,
           ],
           key: 11,
           name: '已完成 点击立即返回',
@@ -350,8 +351,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            10, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130,
-            150, 199, 200, 213,
+            10, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 120, 130, 150,
+            199, 200, 213,
           ],
           key: 12,
           name: '已完成 点击立即返回-加载',
@@ -375,7 +376,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 20, 30, 40, 50, 60, 80, 81, 90, 130, 140, 150, 160,170, 180, 200,220,
+        10, 20, 30, 40, 50, 60, 80, 81, 90, 130, 140, 150, 160, 170, 180, 200,
+        220,
       ],
       key: 11,
       name: '通用-返回-频道页',
@@ -390,7 +392,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0, 10, 30, 40, 60, 90, 130, 160,170, 200,220],
+          preKeys: [0, 10, 30, 40, 60, 90, 130, 160, 170, 200, 220],
           key: 0,
           name: '频道页-<-6s',
           action: 'back',
@@ -450,7 +452,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2, 3,4],
+          preKeys: [0, 1, 2, 3, 4],
           key: 4,
           name: '直接离开|京东服务',
           anyMatches: [
@@ -490,7 +492,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 30, 40, 50, 60, 70, 71, 80, 81, 90,110, 130, 150, 180, 199, 200,
+        20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 110, 130, 150, 180, 199, 200,
       ],
       key: 13,
       name: '通用-返回-商品页',
@@ -515,7 +517,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [80, 81,110],
+          preKeys: [80, 81, 110],
           key: 2,
           action: 'back',
           actionDelay: 10000,
@@ -734,7 +736,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [50, 70, 80,110, 130, 140, 150, 200,220],
+      scopeKeys: [50, 70, 80, 110, 130, 140, 150, 200, 220],
       key: 16,
       name: '通用-返回-看视频|看小说',
       forcedTime: 60000,
@@ -744,7 +746,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.Discovery.view.DiscoveryActivity'],
       rules: [
         {
-          preKeys: [110,130, 150, 200,220],
+          preKeys: [110, 130, 150, 200, 220],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -791,7 +793,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 80,110, 130, 140, 150, 200, 213],
+      scopeKeys: [30, 80, 110, 130, 140, 150, 200, 213],
       key: 17,
       name: '通用-返回-看直播',
       forcedTime: 60000,
@@ -804,7 +806,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [30, 80,110, 130, 140, 150, 200, 213],
+          preKeys: [30, 80, 110, 130, 140, 150, 200, 213],
           key: 0,
           name: '建议开启边看边听-暂不开启',
           matches: [
@@ -2858,9 +2860,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        'com.jd.lib.babel.view.activity.BabelActivity',
-      ],
+      activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
       rules: [
         {
           key: 170,
@@ -2879,9 +2879,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        'com.jd.lib.babel.view.activity.BabelActivity',
-      ],
+      activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
       rules: [
         {
           key: 170,
@@ -2903,9 +2901,7 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: [
-        'com.jd.lib.babel.view.activity.BabelActivity',
-      ],
+      activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
       rules: [
         {
           key: 0,
@@ -3095,7 +3091,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3, 4, 5,6,7],
+          preKeys: [3, 4, 5, 6, 7],
           key: 7,
           name: '逛看病买药频道-暂时离开',
           anyMatches: [
@@ -3191,7 +3187,7 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.aigc.activity.AiHelpHomeActivity'],
         },
         {
-          preKeys: [0,11, 12],
+          preKeys: [0, 11, 12],
           key: 13,
           name: '返回<',
           action: 'back',
