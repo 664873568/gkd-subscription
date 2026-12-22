@@ -2768,6 +2768,28 @@ export default defineGkdApp({
         },
       ],
     },
+    //东东养宠
+    //https://u.jr.jd.com/uc-fe-wxgrowing/pet-planet/
+    {
+      scopeKeys: [20],
+      key: 240,
+      name: '东东养宠-返回-<',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          preKeys: [20],
+          key: 240,
+          actionDelay: 6000,
+          matches: [
+            '[id="GameCanvas"] < [id="Cocos3dGameContainer"] < [id="GameDiv"] < View < WebView < * < [vid="webview"]',
+          ],
+          activityIds: ['.bm.common.web.ui.WebActivity'],
+        },
+      ],
+    },
     //功能应用类
     {
       key: 400,
