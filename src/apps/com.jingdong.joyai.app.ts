@@ -123,6 +123,14 @@ export default defineGkdApp({
             '@TextView[index=parent.childCount.minus(1)] - [text="好的"] <n View < View < View < View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
         },
+        {
+          key: 6,
+          name: '去领取',
+          matches: [
+            '@[text="残忍离开"] < [desc="残忍离开"] < ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.jingdong.app.mall.bundle.aigclib.poplayer.JDAiChatActivity'],
+        },
       ],
     },
     //功能应用类
