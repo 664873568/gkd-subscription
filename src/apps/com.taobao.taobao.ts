@@ -4,7 +4,9 @@ export default defineGkdApp({
   id: 'com.taobao.taobao',
   name: '淘宝',
   groups: [
-    //天猫超市
+    //26.12.16-27.01.03 天猫超市-天天签到
+    //26.12.16|26.12.20|26.12.25|
+    //https://pages-fast.m.taobao.com/wow/an/cs/cs-main-sign-ssr/luck-sign?wh_ttid=phone
     {
       key: 10,
       name: '天猫超市-好运签-做任务',
@@ -16,35 +18,55 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '领任务',
+          actionDelay: 2000,
           matches: [
-            '[id="chaoshi-header-titlebar"] +n @View[clickable=true] > [text="领任务"]',
+            '@[text="领任务"] - [text~="分享.*"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[id="chaoshi-header-titlebar"] +n @View[clickable=true] > [text="领奖励"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
           preKeys: [0],
           key: 1,
+          name: '任务已完成 快去领奖励',
           matches: [
-            '[id="chaoshi-header-titlebar"] +n @[desc="任务已完成 快去领奖励"][clickable=true] > [text="任务已完成"] +n [text="快去领奖励"]',
+            '[text="快去领奖励"] -n [text="任务已完成"] <n @[desc="任务已完成 快去领奖励"][clickable=true] <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [1],
           key: 2,
+          name: '领奖励',
           matches: [
-            '[id="chaoshi-header-titlebar"] +n @View[clickable=true] > [text="领奖励"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
         {
-          preKeys: [2],
           key: 3,
+          name: '赚好运金 兑好礼-×',
           matches: [
-            '[id="chaoshi-header-titlebar"] +n @[text="O1CN01UKt34q1bWga0WWl5L_!!6000000003473-2-tps-80-80.png_90x90q50.jpg_"][clickable=true] <n * + [id="panel-content"] >n [text="已领奖"]',
+            '@Image[width=height][clickable=true] - [text="赚好运金 兑好礼"] < View < View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
           excludeMatches: [
-            '[id="chaoshi-header-titlebar"] +n @View[clickable=true] > [text="领任务" || text="领奖励"]',
+            '@[text~="领任务|领奖励"] - [text~="分享.*"] <n View[clickable=true] <n View <n View <n View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 4,
+          name: '去补签',
+          matches: [
+            '@Image <n View[clickable=true] - [text="赚好运金"] <n View <n View <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text="立即补签"][clickable=true] <n View <n View <n View <n View < View <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 5,
+          name: '立即补签',
+          matches: [
+            '@[text="立即补签"][clickable=true] <n View <n View <n View <n View < View <n View <n View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
           ],
         },
       ],
