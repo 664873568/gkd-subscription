@@ -48,7 +48,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 0,
+          key: 1,
           name: '必得',
           action: 'clickCenter',
           actionDelay: 2000,
@@ -64,41 +64,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
-          key: 1,
-          name: '浏览完成',
-          action: 'back',
-          matches: [
-            '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
-          ],
-          activityIds: [
-            'com.dianping.base.web.ui.NovaTitansActivity', //随Visa探英伦风情
-            'com.dianping.nova.picasso.DPPicassoBoxActivity', //浏览免费试频道//浏览当地人推荐榜
-            'com.meituan.android.mrn.container.MRNBaseActivity', //逛精选团购 享超值优惠
-            'com.meituan.android.mrnx.container.MRNXStandardActivity', //逛精选团购 享超值优惠-闪电特惠
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 2,
-          name: '浏览完成-加载',
-          action: 'back',
-          matches: [
-            '@FrameLayout[childCount=1][index=parent.childCount.minus(1)] - [vid="root_view"] < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '[text="浏览页面"] <n @FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
-            '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
-          ],
-          activityIds: [
-            'com.dianping.base.web.ui.NovaTitansActivity', //随Visa探英伦风情
-            'com.dianping.nova.picasso.DPPicassoBoxActivity', //浏览免费试频道//浏览当地人推荐榜
-            'com.meituan.android.mrn.container.MRNBaseActivity', //逛精选团购 享超值优惠
-            'com.meituan.android.mrnx.container.MRNXStandardActivity', //逛精选团购 享超值优惠-闪电特惠
-          ],
-        },
-        {
-          key: 3,
+          key: 11,
           name: '可领',
           action: 'clickCenter',
           anyMatches: [
@@ -123,7 +89,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 0,
+          key: 2,
           name: '去完成',
           action: 'clickCenter',
           actionDelay: 2000,
@@ -135,41 +101,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
-          key: 1,
-          name: '浏览完成',
-          action: 'back',
-          matches: [
-            '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
-          ],
-          activityIds: [
-            'com.dianping.base.web.ui.NovaTitansActivity', //随Visa探英伦风情
-            'com.dianping.nova.picasso.DPPicassoBoxActivity', //浏览免费试频道//浏览当地人推荐榜
-            'com.meituan.android.mrn.container.MRNBaseActivity', //逛精选团购 享超值优惠
-            'com.meituan.android.mrnx.container.MRNXStandardActivity', //逛精选团购 享超值优惠-闪电特惠
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 2,
-          name: '浏览完成-加载',
-          action: 'back',
-          matches: [
-            '@FrameLayout[childCount=1][index=parent.childCount.minus(1)] - [vid="root_view"] < [id="android:id/content"]',
-          ],
-          excludeMatches: [
-            '[text="浏览页面"] <n @FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
-            '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
-          ],
-          activityIds: [
-            'com.dianping.base.web.ui.NovaTitansActivity', //随Visa探英伦风情
-            'com.dianping.nova.picasso.DPPicassoBoxActivity', //浏览免费试频道//浏览当地人推荐榜
-            'com.meituan.android.mrn.container.MRNBaseActivity', //逛精选团购 享超值优惠
-            'com.meituan.android.mrnx.container.MRNXStandardActivity', //逛精选团购 享超值优惠-闪电特惠
-          ],
-        },
-        {
-          key: 3,
+          key: 11,
           name: '立即领',
           action: 'clickCenter',
           matches: [
@@ -177,7 +109,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 4,
+          key: 12,
           name: '×',
           actionDelay: 5000,
           matches: [
@@ -186,6 +118,43 @@ export default defineGkdApp({
           excludeMatches: [
             '@[text="浏览页面"] <n FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
             '[text~="去完成|立即领"] <n @FrameLayout[clickable=true] <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < ViewGroup <n RecyclerView <n FrameLayout <n FrameLayout < FrameLayout <n FrameLayout <n FrameLayout <n FrameLayout < [vid="picasso_view"]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [1,2],
+      key: 3,
+      name: '点金币-做任务领奖励-浏览完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.dianping.base.web.ui.NovaTitansActivity',
+        'com.dianping.nova.picasso.DPPicassoBoxActivity',
+        'com.meituan.android.mrn.container.MRNBaseActivity',
+        'com.meituan.android.mrnx.container.MRNXStandardActivity',
+      ],
+      rules: [
+        {
+          key: 3,
+          name: '浏览完成',
+          action: 'back',
+          matches: [
+            '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [1,2],
+          key: 11,
+          name: '浏览完成-加载',
+          action: 'back',
+          matches: [
+            '@FrameLayout[childCount=1][index=parent.childCount.minus(1)] - [vid="root_view"] < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '[text="浏览页面"] <n @FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
+            '[text="浏览完成"] <n @FrameLayout[clickable=true] < FrameLayout < FrameLayout < FrameLayout <n [id="android:id/content"]',
           ],
         },
       ],
@@ -232,6 +201,24 @@ export default defineGkdApp({
             '@[vid="update_close_icon"][clickable=true] + [text="新版本抢先体验"][vid="update_title"]',
           ],
           activityIds: ['.NovaMainActivity'],
+        },
+      ],
+    },
+    //首页广告类
+    {
+      key: 51,
+      name: '半屏弹窗-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          name: '我知道了-×',
+          matches: [
+            '@ImageView[width=height] < [desc="home-entry-task-guide-close"] + [text="每日首次从首页进入可得"] +n [desc="home-entry-task-guide-go"] > [text="我知道了"]',
+          ],
+          activityIds: ['com.dianping.nova.picasso.DPPicassoBoxActivity'],
         },
       ],
     },
