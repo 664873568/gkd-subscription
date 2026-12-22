@@ -324,7 +324,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [50, 80, 90, 130],
+          preKeys: [50, 80, 90,130],
           key: 10,
           name: '半屏弹窗-×',
           actionDelay: 1000,
@@ -490,7 +490,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 30, 40, 50, 60, 70, 71, 80, 81, 90,110, 120, 130, 150, 180, 199, 200,
+        20, 30, 40, 50, 60, 70, 71, 80, 81, 90,110, 130, 150, 180, 199, 200,
       ],
       key: 13,
       name: '通用-返回-商品页',
@@ -501,7 +501,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
       rules: [
         {
-          preKeys: [20, 60, 90, 120, 130, 150, 180, 199, 200],
+          preKeys: [20, 60, 90, 130, 150, 180, 199, 200],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -2374,33 +2374,39 @@ export default defineGkdApp({
         },
       ],
     },
-    //26.05.14-27.05.13 领券中心-天天领京豆
+    //26.05.14-27.05.13 领券中心-天天领京豆25.12.29起
     //https://pro.m.jd.com/mall/active/VAjs3vpayA513UwxL5XC4eGBXqY/index.html?babelChannel=ttt128&linkTopTab=best&jumpTab=1&visitScene=page1
     {
       key: 120,
-      name: '天天领京豆-弹窗-×',
+      name: '天天领京豆-去完成',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        '.MainFrameActivity',
         'com.jd.lib.ttt.page.TTTMultiPageActivity',
         'com.jd.lib.babel.view.activity.BabelActivity',
       ],
       rules: [
         {
-          key: 0,
+          key: 120,
           name: '去完成',
-          actionDelay: 2000,
+          actionDelay: 3000,
           matches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] <n [id="dev-popup-main"] < View < View <n View < View < View < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"] < View[clickable=true] <n View < View < View < View < View <n View < View < View <n View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[desc="关闭"] < FrameLayout[clickable=true] <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n ViewPager < RelativeLayout <n ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
+            '@[desc="关闭"] < FrameLayout[clickable=true] <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < ViewPager < RelativeLayout <n ViewGroup < RelativeLayout < ViewPager < RelativeLayout < LinearLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 1,
-          name: '弹窗-×-开启定位领更多神券-去开启',
-          matches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] - TextView < View < View <n [id^="bab_aid"] < WebView < *',
+          key: 11,
+          name: '恭喜抽中*-开心收下-×',
+          anyMatches: [
+            '@[desc="关闭"] < FrameLayout[clickable=true] <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout <n ViewPager < RelativeLayout <n ViewGroup < LinearLayout < ViewGroup < [id="android:id/content"]',
+            '@[desc="关闭"] < FrameLayout[clickable=true] <n ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout <n FrameLayout < ViewPager < RelativeLayout <n ViewGroup < RelativeLayout < ViewPager < RelativeLayout < LinearLayout < FrameLayout <n RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -2413,6 +2419,7 @@ export default defineGkdApp({
       matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
+        '.MainFrameActivity',
         'com.jd.lib.ttt.page.TTTMultiPageActivity',
         'com.jd.lib.babel.view.activity.BabelActivity',
       ],
