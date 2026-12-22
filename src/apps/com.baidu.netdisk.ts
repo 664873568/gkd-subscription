@@ -718,10 +718,10 @@ export default defineGkdApp({
           action: 'back',
           anyMatches: [
             'TextView - @[name*="Image"][clickable=true] < View <n [id="app"] < WebView < * < [vid="content_webview"]', //去玩游戏赢SVIP
-            '[text="task-close"] < View + @[name*="Image"][clickable=true] <n View <n WebView < * [vid="content_webview"]',//任务完成 点击领奖
-            '@[name*="Image"][width=height][clickable=true] - TextView[width=height] < View < View <n WebView < * < [vid="content_webview"]',//领取奖励
-            '[name*="Image"][desc="close"] - @[getChild(0).text="wenzihou"][clickable=true] < View < View - [id="app"] < WebView < * < [vid="content_webview"]',//砍树3次
-            '[name*="Image"][width=height] - TextView - @[name*="Image"][width=height][clickable=true] < View < View <n View < View < View < View < WebView < * < [vid="content_webview"]',//领取奖励
+            '[text="task-close"] < View + @[name*="Image"][clickable=true] <n View <n WebView < * [vid="content_webview"]', //任务完成 点击领奖
+            '@[name*="Image"][width=height][clickable=true] - TextView[width=height] < View < View <n WebView < * < [vid="content_webview"]', //领取奖励
+            '[name*="Image"][desc="close"] - @[getChild(0).text="wenzihou"][clickable=true] < View < View - [id="app"] < WebView < * < [vid="content_webview"]', //砍树3次
+            '[name*="Image"][width=height] - TextView - @[name*="Image"][width=height][clickable=true] < View < View <n View < View < View < View < WebView < * < [vid="content_webview"]', //领取奖励
           ],
         },
         {
