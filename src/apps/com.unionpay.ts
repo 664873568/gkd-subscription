@@ -130,6 +130,22 @@ export default defineGkdApp({
     },
     //首页广告类
     {
+      key: 50,
+      name: '首页广告-跳过',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      matchTime: 10000,
+      resetMatch: 'app',
+      rules: [
+        {
+          matches: [
+            '@[text^="跳过"][vid="jump"] < RelativeLayout[clickable=true] <n [vid="rl_outview"]',
+          ],
+        },
+      ],
+    },
+    {
       key: 51,
       name: '弹窗广告-×',
       forcedTime: 60000,
