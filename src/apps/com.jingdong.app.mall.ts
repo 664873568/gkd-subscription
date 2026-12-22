@@ -763,7 +763,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [80],
-          key: 0,
+          key: 2,
           action: 'back',
           actionDelay: 10000,
           matches: [
@@ -772,7 +772,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [50],
-          key: 2,
+          key: 3,
           action: 'back',
           actionDelay: 15000,
           matches: [
@@ -781,7 +781,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [70],
-          key: 0,
+          key: 4,
           action: 'back',
           actionDelay: 20000,
           matches: [
