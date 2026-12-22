@@ -240,6 +240,26 @@ export default defineGkdApp({
         },
       ],
     },
+    //看视频-com.taobao.fleamarket.rewardad.RewardAdActivity
+    {
+      key: 70,
+      name: '点击广告，即可解锁奖励-×',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          actionDelay: 5000,
+          matches: [
+            '@[desc="关闭广告"][vid="reward_ad_close_icon"][clickable=true] <n LinearLayout <n FrameLayout <n [id="android:id/content"]',
+          ],
+          activityIds: [
+            'com.taobao.fleamarket.rewardad.RewardAdActivity',
+          ],
+        },
+      ],
+    },
     //首页广告类
     {
       key: 501,
