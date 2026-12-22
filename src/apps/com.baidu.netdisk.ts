@@ -154,7 +154,6 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          actionDelay: 200,
           matches: [
             '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @View[clickable=true] > [text="10元现金红包"] +n [text=" 兑换"]',
           ],
@@ -193,7 +192,6 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          actionDelay: 200,
           matches: [
             '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @View[clickable=true] > [text="1元现金红包"] +n [text=" 兑换"]',
           ],
@@ -232,7 +230,6 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          actionDelay: 200,
           matches: [
             '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @[id="recoItem1721908159"][clickable=true] > [text="8点开抢"] + [text="5元京东卡"]',
           ],
@@ -271,7 +268,6 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          actionDelay: 200,
           anyMatches: [
             '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @View[clickable=true] > [text="5元京东卡"] +n [text=" 兑换"]',
             '[getChild(0).text="08点即将开抢"&&getChild(1).text="00:00:00"] +n * @[id="recoItem1785406918"][clickable=true] > [text="会员可兑"] + [text="5元京东卡"]',
@@ -311,7 +307,6 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          actionDelay: 200,
           anyMatches: [
             '[getChild(0).text="18点即将开抢"&&getChild(1).text="00:00:00"] +n * @View[clickable=true] > [text="5元京东卡"] +n [text=" 兑换"]',
             '[getChild(0).text="18点即将开抢"&&getChild(1).text="00:00:00"] +n * @[id="recoItem1721907899"][clickable=true] > [text="18点秒杀"] + [text="5元京东卡"]',
@@ -340,9 +335,1060 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.baidu.mobads.sdk.api.MobRewardVideoActivity
+    //任务中心-.ui.cloudp2p.RichMediaActivity
+    //25.09.28-25.12.26 任务中心 90天/轮
+    //每日签到
+    {
+      key: 10,
+      name: '任务中心-每日签到',
+      forcedTime: 60000,
+      matchRoot: true,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          name: '领签到奖',
+          matches: [
+            '[text="领签到奖"] <n @View[clickable=true] <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '看视频积分翻倍',
+          matches: [
+            '@[name*="Image"][text="new-sign-pop-btn-double"] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[text="点击领取"][clickable=false] < View <n View <n View <n View < View < View <n View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 2,
+          name: '今日积分已翻倍-×',
+          matches: [
+            '@[name*="Image"][text="c"] < View +n [text="new-sign-pop-btn-double-suc"] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '点击领取',
+          matches: [
+            '@[text="点击领取"][clickable=false] < View <n View <n View <n View < View < View <n View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 4,
+          name: '恭喜获得-我知道了-×',
+          matches: [
+            '@TextView[clickable=false] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 11,
+      name: '任务中心-开宝箱',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          matches: [
+            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '[text="领签到奖"] <n @View[clickable=true] <n View < View < WebView < * < [vid="content_webview"]',
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 1,
+          actionDelay: 1000,
+          matches: [
+            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '@TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    //积分领好礼
+    {
+      key: 12,
+      name: '积分领好礼-领取',
+      forcedTime: 60000,
+      matchRoot: true,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          name: '领取',
+          matches: [
+            '@[text="领取"][clickable=true] < View <n View < View <n View <n View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '恭喜获得-知道了-×',
+          matches: [
+            'TextView[index=parent.childCount.minus(1)] -n @TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    //做任务赚积分
+    //每日打卡领好礼
+    {
+      key: 13,
+      name: '每日打卡领好礼-去完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 11,
+          name: '恭喜解锁-彩蛋打卡玩法-我要开启打卡',
+          matches: [
+            '@TextView[index=parent.childCount.minus(1)][clickable=true] < View < View < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 13,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"] <n View <n View -n [text="每日打卡领好礼"] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[name*="Image"][text="low-version-close"][clickable=true] < View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 14,
+      name: '每日打卡领好礼-去补卡',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 11,
+          name: '去补卡',
+          actionDelay: 1000,
+          matches: [
+            '@[text="去补卡"] -n [text="每日打卡领好礼"] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 14,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] -n [name*="Image"][text="low-version-close"] < View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    //成长值任务
+    {
+      key: 15,
+      name: '成长值任务-会员频道',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          actionDelay: 5000,
+          matches: [
+            '@TextView[text=""][clickable=true] <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n TextView < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '会员等级体系新升级-×',
+          matches: ['@TextView[clickable=true] -2 [text="会员等级体系新升级"]'],
+        },
+      ],
+    },
+    {
+      key: 16,
+      name: '成长值任务-去完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 16,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] -8 [text~="去看看.*|每日答题|做广告任务"] <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[text~="是|我知道了|开心收下"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] -8 TextView <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [16],
+          key: 11,
+          name: '领取奖励/任务已完成 点击去领奖',
+          anyMatches: [
+            'View > View[clickable=true] > TextView + @[name*="Image"][clickable=true]', //领取奖励-去看看会员福利日-去看看开学季特惠
+            'View > View > @[name*="Image"][clickable=true] + TextView + [name*="Image"]', //任务已完成 点击去领奖-去看看会员福利日
+          ],
+        },
+        {
+          key: 12,
+          name: '领取',
+          actionDelay: 2000,
+          matches: [
+            '@[text="领取"][clickable=true] -8 TextView <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[text~="我知道了|开心收下"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 13,
+          name: '点击领取',
+          matches: [
+            '@[text="点击领取"][clickable=true] < View <n View <n View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[text~="领取|去完成"][clickable=true] -8 [text~="去看看.*|每日答题|做广告任务"] <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 14,
+          name: '恭喜获得-我知道了-×',
+          matches: [
+            '@TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 15,
+          actionDelay: 5000,
+          matches: [
+            '[text="任务中心"] < @View[clickable=true] < View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[text~="领取|去完成"][clickable=true] -8 [text~="去看看.*|每日答题|做广告任务"] <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+            '@[text="点击领取"][clickable=true] < View <n View <n View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 17,
+      name: '成长值任务-去完成-每日答题',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          matches: [
+            '@[text="是"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 1,
+          matches: [
+            '@[text="开心收下"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 18,
+      name: '任务中心-刷新',
+      forcedTime: 60000,
+      matchRoot: true,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="刷新"][vid="btn_refresh"][clickable=true] <n [vid="empty_layout"] < [vid="empty_view"] - [vid="content_webview"]',
+          ],
+          activityIds: [
+            '.ui.cloudp2p.RichMediaActivity',
+            '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+          ],
+        },
+      ],
+    },
+    {
+      key: 19,
+      name: '任务中心-通用',
+      forcedTime: 60000,
+      matchRoot: true,
+      resetMatch: 'activity',
+      rules: [
+        {
+          key: 0,
+          name: '领取',
+          actionDelay: 2000,
+          matches: [
+            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    //日常任务
     {
       key: 20,
+      name: '日常任务-去完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 20,
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text!~=".*(观看|邀请|图文).*"] -n [text="日常任务"] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '[text="领签到奖"] <n @View[clickable=true] <n View < View < WebView < * < [vid="content_webview"]',
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] < View <n View < View <n View <n View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < View < WebView < * < [vid="content_webview"]',
+            '[text="close"] < @View[clickable=true] < View < View <n WebView < WebView < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [20],
+          key: 11,
+          name: '领取奖励/任务完成 点击领奖',
+          action: 'back',
+          anyMatches: [
+            'TextView - @[name*="Image"][clickable=true] < View <n [id="app"] < WebView < * < [vid="content_webview"]', //去玩游戏赢SVIP
+            '[text="task-close"] < View + @[name*="Image"][clickable=true] <n View <n WebView < * [vid="content_webview"]',//任务完成 点击领奖
+            '@[name*="Image"][width=height][clickable=true] - TextView[width=height] < View < View <n WebView < * < [vid="content_webview"]',//领取奖励
+            '[name*="Image"][desc="close"] - @[getChild(0).text="wenzihou"][clickable=true] < View < View - [id="app"] < WebView < * < [vid="content_webview"]',//砍树3次
+            '[name*="Image"][width=height] - TextView - @[name*="Image"][width=height][clickable=true] < View < View <n View < View < View < View < WebView < * < [vid="content_webview"]',//领取奖励
+          ],
+        },
+        {
+          key: 12,
+          name: '体验一刻相册',
+          matches: [
+            '[text="福利来袭X-永久无限空间限时抢"][vid="middle_title_text"] -n @[vid="left_button"][clickable=true] < [vid="title_bar_root_view"]',
+          ],
+        },
+        {
+          key: 13,
+          name: '去登陆网盘pc端',
+          matches: [
+            '@TextView[clickable=true] - TextView < View -n [getChild(0).text="close"] < View < View <n WebView < WebView < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 21,
+      name: '日常任务-去完成-图文广告',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 21,
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text~=".*图文.*"] -n [text="日常任务"] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text!~=".*(观看|邀请|图文).*"] -n [text="日常任务"] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] < View <n View < View <n View <n View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < View < WebView < * < [vid="content_webview"]',
+            '[text="close"] < @View[clickable=true] < View < View <n WebView < WebView < [vid="content_webview"]',
+          ],
+        },
+        {
+          key: 11,
+          name: '小程序浏览图文|点2次图文领奖',
+          actionDelay: 3000,
+          matches: [
+            '[text^="支付宝点"][vid="middle_title_text"] -n @[vid="left_button"][clickable=true] < [vid="title_bar_root_view"]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [20],
+      key: 22,
+      name: '日常任务-去玩游戏合成3次',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.ui.cloudp2p.RichMediaActivity'],
+      rules: [
+        {
+          preKeys: [20],
+          key: 0,
+          name: '允许授权',
+          matches: [
+            '@[text="允许授权"][clickable=true] -n TextView < * <n * <n * < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [0, 1, 20],
+          key: 1,
+          name: '已完成去领奖',
+          position: {
+            left: 'width * 0.91',
+            top: 'height * 0.86',
+          },
+          actionDelay: 30000,
+          matches: [
+            '@[id="GameCanvas"] < [id="Cocos2dGameContainer"] < View < View < [id="game"] < [id="app"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 23,
+      name: '日常任务-观看广告视频',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          key: 0,
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text~="观看.*"] -n [text="日常任务"] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] < View <n View < View <n View <n View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text!~=".*(观看|邀请|图文).*"] -n [text="日常任务"] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n [text="最新AI功能"] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView -n [text="功能任务"] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          activityIds: [
+            '.ui.cloudp2p.RichMediaActivity',
+            '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+          ],
+        },
+      ],
+    },
+    //最新AI功能
+    {
+      key: 30,
+      name: '最新AI功能-去完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+      ],
+      rules: [
+        {
+          key: 30,
+          matches: [
+            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n [text="最新AI功能"] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] < View <n View < View <n View <n View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text!~=".*(观看|邀请|图文).*"] -n [text="日常任务"] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [30],
+      key: 31,
+      name: '最新AI功能-体验AI学习服务/体验拍证件照',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          preKeys: [30],
+          key: 0,
+          name: '领取奖励',
+          matches: [
+            '[vid="tv_title"] - [vid="gif_lottie_view"] - [vid="iv_close"] < [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+          excludeMatches: [
+            '[text="点击查看试卷"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"]',
+            '[text^="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+          activityIds: [
+            '.scan.paper.learn.LearnWebViewActivity',
+            '.scan.ui.webview.ScanIdPhotoWebViewActivity',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [30, 403, 500],
+      key: 32,
+      name: '最新AI功能-云一朵文件智能整理',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.ui.MainActivity', '.aigc.ui.activity.AigcChatActivity'],
+      rules: [
+        {
+          preKeys: [30, 403, 500],
+          key: 0,
+          action: 'clickCenter',
+          actionDelay: 3000,
+          matches: [
+            '@[vid="view_anchor"] -n [text="点击勾选文件"][vid="tv_tip"] - [vid="iv_close"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          action: 'clickCenter',
+          matches: [
+            '@[vid="view_anchor"] - [vid="iv_close"] -n [text="点击智能整理"][vid="tv_tip"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
+          ],
+        },
+        {
+          preKeys: [30, 403, 500],
+          key: 2,
+          action: 'clickCenter',
+          matches: [
+            '@[name*="Image"][clickable=true] < LinearLayout < [vid="item_right"] -n [text="Z 侏罗纪：重生"] <n RelativeLayout < RelativeLayout <n RecyclerView < FrameLayout <n [vid="root"] < FrameLayout < FrameLayout <n ViewGroup < ViewGroup < [vid="content"] <n [vid="root"] < FrameLayout < LinearLayout < FrameLayout <n [vid="content_view"]',
+          ],
+        },
+        {
+          preKeys: [2],
+          key: 3,
+          action: 'clickCenter',
+          actionDelay: 3000,
+          matches: [
+            '[text="智能整理"] <n @RelativeLayout[clickable=true] <n GridView <n FrameLayout < LinearLayout < LinearLayout < FrameLayout <n [vid="root"] < FrameLayout < FrameLayout <n ViewGroup < ViewGroup < [vid="content"] <n [vid="root"] < FrameLayout < LinearLayout < FrameLayout <n [vid="content_view"]',
+          ],
+        },
+        {
+          preKeys: [1, 3],
+          key: 4,
+          matches: [
+            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [30],
+      key: 33,
+      name: '最新AI功能-体验AI笔记',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.servicepage.video.ui.VideoServiceActivity',
+        '.video.VideoPlayerActivity',
+      ],
+      rules: [
+        {
+          preKeys: [30],
+          key: 0,
+          matches: [
+            '[vid="recent_pager"] <<n * +n * [text="选视频生成ai笔记"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] -n * @RelativeLayout[clickable=true] > [vid="cover"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          matches: [
+            '[getChild(1).getChild(2).text="选视频生成ai笔记"] - ImageView -n * @LinearLayout[clickable=true] > RelativeLayout > [text="笔记"][vid="view_video_content_child_tab_item_layout_text"]',
+          ],
+        },
+        {
+          preKeys: [1],
+          key: 2,
+          matches: [
+            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [30],
+      key: 34,
+      name: '最新AI功能-浏览试卷中心',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.scan.paper.learn.LearnWebViewActivity'],
+      rules: [
+        {
+          preKeys: [30],
+          key: 0,
+          matches: [
+            '[text="点击查看试卷"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * [text="搜索试卷"] +n [index=parent.childCount.minus(1)] > @View[index=0][clickable=true]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '任务已完成      点击领奖',
+          matches: [
+            '[text="任务已完成      点击领奖"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [30],
+      key: 35,
+      name: '最新AI功能-体验AI拍一拍|去水印|变清晰|消除|去手写',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ocr.OCRTakePhotoActivity',
+        'com.baidu.flutter.netdisk.documentscan.OCRRectifyActivity',
+        '.scan.ai.camera.ui.classifyscenepage.ScanAiCameraClassifySceneActivity',
+      ],
+      rules: [
+        {
+          preKeys: [30],
+          key: 0,
+          name: '拍照',
+          matches: [
+            '[vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * @[vid~="take_.*photo_button"][clickable=true]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '任务完成',
+          matches: [
+            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [30],
+      key: 36,
+      name: '最新AI功能-体验AI照相馆',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.scan.ui.aiphotostudio.AiPhotoStudioWebViewActivity'],
+      rules: [
+        {
+          preKeys: [30],
+          key: 0,
+          matches: [
+            '[text="点击写真模板"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * @View[text=""][clickable=true] > [text="dyr-dt"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          matches: [
+            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [30],
+      key: 37,
+      name: '最新AI功能-去体验错题收集',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ocr.OCRTakePhotoActivity',
+        '.kmp.bridge.KmpSharedActivity',
+        '.ui.localfile.selectfile.LocalImageSelectActivity',
+        'com.baidu.flutter.netdisk.documentscan.OCRRectifyActivity',
+        '.scan.paper.learn.LearnWebViewActivity',
+      ],
+      rules: [
+        {
+          preKeys: [30],
+          key: 0,
+          matches: [
+            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * @[text="相册导入"][vid="question_collect_gallery"]',
+          ],
+        },
+        {
+          preKeys: [0, 1, 2],
+          key: 1,
+          swipeArg: {
+            start: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.75',
+            },
+            end: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.35',
+            },
+            duration: 1000,
+          },
+          actionDelay: 3000,
+          matches: [
+            '@[vid="image_recycler_view"] <n * [text="确定（0/99）"][vid="btn_confirm"]',
+          ],
+        },
+        {
+          preKeys: [0, 1],
+          key: 2,
+          anyMatches: [
+            '[text~="4月25日|2025年12月27日"][vid="text_view_date"] < LinearLayout + @ViewGroup[clickable=true] <n [vid="image_recycler_view"] <n * [text="确定（0/99）"][vid="btn_confirm"]',
+            '[text="已选：0/99"][vid="select_count_text"] < [vid="bottom_bar"] - [vid="fragment_container"] >n [vid="grid_item_layout"][index=1] >n @[vid="imageview_checkbox"]',
+          ],
+        },
+        {
+          preKeys: [2],
+          key: 3,
+          anyMatches: [
+            '@[text="确定（1/99）"][vid="btn_confirm"][clickable=true]',
+            '@[text="完成"][vid="done_button"] - [text="已选：1/99"][vid="select_count_text"]',
+          ],
+        },
+        {
+          preKeys: [3],
+          key: 4,
+          matches: [
+            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * [getChild(0).getChild(0).name$="ImageView"] - [getChild(2).desc="去手写"] > @Switch[clickable=true]',
+          ],
+        },
+        {
+          preKeys: [4],
+          key: 5,
+          matches: [
+            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * ImageView + View + @ImageView[clickable=true] + ImageView',
+          ],
+        },
+        {
+          preKeys: [3],
+          key: 6,
+          matches: [
+            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * View + ImageView + @ImageView[clickable=true] + ImageView',
+          ],
+        },
+        {
+          preKeys: [5, 6],
+          key: 7,
+          matches: [
+            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * [desc="已选择 1 道题目"] +n @[desc="录入错题"][clickable=true]',
+          ],
+        },
+        {
+          preKeys: [7],
+          key: 8,
+          matches: [
+            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [30],
+      key: 38,
+      name: '最新AI功能-去体验拍题解题',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ocr.OCRTakePhotoActivity',
+        'com.baidu.flutter.netdisk.documentscan.OCRRectifyActivity',
+      ],
+      rules: [
+        {
+          preKeys: [30],
+          key: 0,
+          matches: [
+            '[text="拍摄题目并解题"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * @[vid="take_photo_button"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          matches: [
+            '[text="拍摄题目并解题"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * [desc="每次只框一题，识别更准确"] +2 @ImageView[clickable=true]',
+          ],
+        },
+        {
+          preKeys: [1],
+          key: 2,
+          matches: [
+            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    //功能任务
+    {
+      key: 40,
+      name: '功能任务-去完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        '.ui.cloudp2p.RichMediaActivity',
+        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
+        '.bdreader.ui.view.NovelMainActivity',
+        'org.geometerplus.android.fbreader.FBReader',
+        '.playerlet.ui.ShortPlayServiceActivity',
+      ],
+      rules: [
+        {
+          key: 40,
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView -n [text="功能任务"] < View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
+            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] < View <n View < View <n View <n View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n [text="最新AI功能"] < View <n View < View < WebView < * < [vid="content_webview"]',
+            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < View < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [40],
+          key: 11,
+          name: '浏览书城小说30s',
+          matches: [
+            '[vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
+          ],
+          excludeMatches: [
+            '[text~=".*s.*"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+        {
+          preKeys: [40],
+          key: 12,
+          name: '去逛逛游戏频道',
+          matches: [
+            '@TextView[clickable=true] - TextView[clickable=true] < View <n WebView < * < [vid="content_webview"]',
+          ],
+          excludeMatches: [
+            '@View[clickable=true] - TextView[clickable=true] < View <n WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [40],
+          key: 13,
+          name: '浏览短剧30s',
+          matches: [
+            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
+          ],
+          excludeMatches: [
+            '[text~="浏览.*s短剧"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [40, 500],
+      key: 41,
+      name: '功能任务-去刷一刷首页',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.ui.MainActivity'],
+      rules: [
+        {
+          preKeys: [40, 500],
+          key: 0,
+          swipeArg: {
+            start: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.75',
+            },
+            end: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.25',
+            },
+            duration: 1000,
+          },
+          matches: [
+            '[text="浏览15s feed"] <n ViewGroup <n ViewGroup <n FrameLayout - * @[vid="stickyContentView"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          matches: [
+            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
+          ],
+          excludeMatches: [
+            '[text~="浏览.*s feed"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
+          ],
+        },
+      ],
+    },
+    {
+      scopeKeys: [40],
+      key: 42,
+      name: '功能任务-去体验云打印',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.ui.cloudp2p.RichMediaActivity'],
+      rules: [
+        {
+          preKeys: [40],
+          key: 0,
+          matches: [
+            '[text="上传照片"] < View < @View[clickable=true] <n [id="top-banner"] < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          matches: [
+            '[text="网盘相册"] < @View[clickable=true] < ListView <n View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [1, 2, 3],
+          key: 2,
+          swipeArg: {
+            start: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.75',
+            },
+            end: {
+              x: 'screenWidth*0.5',
+              y: 'screenHeight*0.35',
+            },
+            duration: 1000,
+          },
+          actionDelay: 3000,
+          matches: [
+            '[text="立即上传"] < View - @View - View < View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [1, 2],
+          key: 3,
+          matches: [
+            '@View[clickable=true] - * [text="2026年06月28日 星期六"] < View < View <n View <n View <n View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [3],
+          key: 4,
+          matches: [
+            '@[text="立即上传(1/99)"][clickable=true] < View <n View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [4],
+          key: 5,
+          actionDelay: 2000,
+          matches: [
+            '@[text="确定"][clickable=true] <n View <n View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+        {
+          preKeys: [5],
+          key: 6,
+          matches: [
+            '[text="任务完成领奖"] - TextView < @View[clickable=true] <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
+          ],
+        },
+      ],
+    },
+    //看视频-com.baidu.mobads.sdk.api.MobRewardVideoActivity
+    {
+      key: 100,
       name: '看视频-跳过-去体验*秒可立即领奖bms',
       forcedTime: 60000,
       matchRoot: true,
@@ -373,7 +1419,7 @@ export default defineGkdApp({
     },
     //看视频-com.byazt.*.Stub_Standard_Portrait_Activity
     {
-      key: 30,
+      key: 110,
       name: '看视频-跳过',
       forcedTime: 60000,
       matchRoot: true,
@@ -474,12 +1520,9 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.kwad.sdk.api.proxy.app.AdWebViewActivity
-    //看视频-com.kwad.sdk.api.proxy.app.FeedDownloadActivity
-    //看视频-com.kwad.sdk.api.proxy.app.KsRewardVideoActivity
-    //看视频-com.kwad.sdk.api.proxy.app.KSRewardLandScapeVideoActivity
+    //看视频-com.kwad.sdk.api.proxy.app.*
     {
-      key: 40,
+      key: 120,
       name: '看视频-跳过-礼包-kwad',
       forcedTime: 60000,
       matchRoot: true,
@@ -586,9 +1629,9 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.qq.e.ads.PortraitADActivity-微信
+    //看视频-com.qq.e.ads.PortraitADActivity
     {
-      key: 50,
+      key: 130,
       name: '看视频-×-微信',
       forcedTime: 60000,
       matchRoot: true,
@@ -606,7 +1649,7 @@ export default defineGkdApp({
             '@[text~=".*微信.*(看|玩).*"][index=parent.childCount.minus(1)] <n FrameLayout <n LinearLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
-            'FrameLayout - @ImageView < LinearLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]', //恭喜获得奖励
+            'FrameLayout - @ImageView < LinearLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout < [id="android:id/content"]',奖励
           ],
         },
         {
@@ -622,7 +1665,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 51,
+      key: 131,
       name: '看视频-微信-阅读小说 可获得奖励',
       forcedTime: 60000,
       matchRoot: true,
@@ -677,7 +1720,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 52,
+      key: 132,
       name: '看视频-×-qq',
       forcedTime: 60000,
       matchRoot: true,
@@ -823,7 +1866,7 @@ export default defineGkdApp({
     },
     //看视频-.platform.business.incentive.advertise.ui.AdvertiseActivity
     {
-      key: 60,
+      key: 140,
       name: '看视频-关闭广告',
       forcedTime: 60000,
       matchRoot: true,
@@ -835,1171 +1878,6 @@ export default defineGkdApp({
           matches: ['@[text="关闭广告"][vid="btn_close"]'],
           activityIds: [
             '.platform.business.incentive.advertise.ui.AdvertiseActivity',
-          ],
-        },
-      ],
-    },
-    //任务中心-.ui.cloudp2p.RichMediaActivity
-    //25.09.28-25.12.26 任务中心 90天/轮
-    //每日签到
-    {
-      key: 200,
-      name: '任务中心-每日签到',
-      forcedTime: 60000,
-      matchRoot: true,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          name: '领签到奖',
-          matches: [
-            '[text="领签到奖"] <n @View[clickable=true] <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 1,
-          name: '看视频积分翻倍',
-          matches: [
-            '@[name*="Image"][text="new-sign-pop-btn-double"] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[text="点击领取"][clickable=false] < View <n View <n View <n View < View < View <n View < View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 2,
-          name: '今日积分已翻倍-×',
-          matches: [
-            '@[name*="Image"][text="c"] < View +n [text="new-sign-pop-btn-double-suc"] <n View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 3,
-          name: '点击领取',
-          matches: [
-            '@[text="点击领取"][clickable=false] < View <n View <n View <n View < View < View <n View < View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 4,
-          name: '恭喜获得-我知道了-×',
-          matches: [
-            '@TextView[clickable=false] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 201,
-      name: '任务中心-开宝箱',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          matches: [
-            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '[text="领签到奖"] <n @View[clickable=true] <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 1,
-          actionDelay: 1000,
-          matches: [
-            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-            '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]', //恭喜获得
-          ],
-        },
-      ],
-    },
-    //积分领好礼
-    {
-      key: 202,
-      name: '积分领好礼-领取',
-      forcedTime: 60000,
-      matchRoot: true,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          name: '领取',
-          matches: [
-            '[getChild(1).text="金币兑换 "] +n * @[text="领取"][clickable=true]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          name: '恭喜获得-知道了-×',
-          matches: [
-            '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]',
-          ],
-        },
-        {
-          key: 2,
-          actionDelay: 2000,
-          matches: [
-            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    //做任务赚积分
-    //每日打卡领好礼
-    {
-      key: 203,
-      name: '每日打卡领好礼-去完成',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          name: '恭喜解锁-彩蛋打卡玩法-我要开启打卡',
-          matches: [
-            '@TextView[index=parent.childCount.minus(1)][clickable=true] < View < View < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 203,
-          name: '去完成',
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"] <n View <n View -n [text="每日打卡领好礼"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[name*="Image"][text="low-version-close"][clickable=true] < View < View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 204,
-      name: '每日打卡领好礼-去补卡',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          name: '去补卡',
-          actionDelay: 1000,
-          matches: [
-            '@[text="去补卡"] -n [text="每日打卡领好礼"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 204,
-          name: '去完成',
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"][clickable=true] -n [name*="Image"][text="low-version-close"] < View < View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    //成长值任务
-    {
-      key: 205,
-      name: '成长值任务-会员频道',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 5000,
-          matches: [
-            '@TextView[text=""][clickable=true] <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n TextView < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 1,
-          name: '会员等级体系新升级-×',
-          matches: ['@TextView[clickable=true] -2 [text="会员等级体系新升级"]'],
-        },
-      ],
-    },
-    {
-      key: 206,
-      name: '成长值任务-去完成',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 206,
-          name: '去完成',
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"][clickable=true] -8 [text~="去看看.*|每日答题|做广告任务"] -n [getChild(0).getChild(0).text="任务中心"] <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[text="是"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-            '@[text~="我知道了|开心收下"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-            '@[text="领取"][clickable=true] -8 TextView -n [getChild(0).getChild(0).text="任务中心"] <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [206],
-          key: 11,
-          name: '领取奖励/任务已完成 点击去领奖',
-          anyMatches: [
-            'View > View[clickable=true] > TextView + @[name*="Image"][clickable=true]', //领取奖励-去看看会员福利日-去看看开学季特惠
-            'View > View > @[name*="Image"][clickable=true] + TextView + [name*="Image"]', //任务已完成 点击去领奖-去看看会员福利日
-          ],
-        },
-        {
-          key: 12,
-          name: '领取',
-          actionDelay: 2000,
-          matches: [
-            '@[text="领取"][clickable=true] -8 TextView -n [getChild(0).getChild(0).text="任务中心"] <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[text~="我知道了|开心收下"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 13,
-          name: '点击领取',
-          matches: [
-            '@[text="点击领取"][clickable=true] < View <n View <n View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[text~="领取|去完成"][clickable=true] -8 [text~="去看看.*|每日答题|做广告任务"] -n [getChild(0).getChild(0).text="任务中心"] <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [13],
-          key: 14,
-          name: '恭喜获得-我知道了-×',
-          matches: [
-            '@TextView[clickable=true] - [text="reward-pop-title"] < View < View < View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 15,
-          actionDelay: 5000,
-          matches: [
-            '[text="任务中心"] < @View[clickable=true] < View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[text~="领取|去完成"][clickable=true] -8 [text~="去看看.*|每日答题|做广告任务"] -n [getChild(0).getChild(0).text="任务中心"] <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-            '@[text="点击领取"][clickable=true] < View <n View <n View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [206],
-      key: 207,
-      name: '成长值任务-去完成-每日答题',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          preKeys: [206],
-          key: 0,
-          matches: [
-            '@[text="是"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '@[text="开心收下"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    //会员福利日
-    {
-      key: 208,
-      name: '会员福利日-去完成',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          matches: [
-            '[id="task-list"] > View > [text="renwu"] +n View >n [getChild(1).text!~="购买SVIP年卡"] > @View[clickable=true] > [text$="quwancbg"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          anyMatches: [
-            '@View[clickable=true] > TextView + [text="已完成点击领奖"]',
-            '@View[clickable=true] > [getChild(0).text="task-close"] + [name*="Image"][text="done"][clickable=true]',
-          ],
-        },
-        {
-          key: 2,
-          excludeMatches: [
-            '[id="task-list"] > View > [text="renwu"] +n View >n [getChild(1).text!~="购买SVIP年卡"] > @View[clickable=true] > [text$="quwancbg"]',
-          ],
-          matches: [
-            '[id="task-list"] > View > [text="renwu"] + @View[clickable=true] > Image',
-          ],
-        },
-        {
-          preKeys: [2, 4],
-          key: 3,
-          matches: ['View > @View[clickable=true] > [text="lijichoujiang"]'],
-        },
-        {
-          preKeys: [3],
-          key: 4,
-          matches: [
-            '@View[clickable=true] - View > [name*="Image"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 209,
-      name: '任务中心-刷新',
-      forcedTime: 60000,
-      matchRoot: true,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: [
-            '@[text="刷新"][vid="btn_refresh"][clickable=true] <n [vid="empty_layout"] < [vid="empty_view"] - [vid="content_webview"]',
-          ],
-          activityIds: [
-            '.ui.cloudp2p.RichMediaActivity',
-            '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-          ],
-        },
-      ],
-    },
-    //日常任务
-    {
-      key: 210,
-      name: '日常任务-去完成',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 210,
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text!~="观看.*|邀请.*|.*图文.*"] -n [text="日常任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '[text="领签到奖"] <n @View[clickable=true] <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]',
-            '[getChild(1).text="金币兑换 "] +n * @[text="领取"][clickable=true]',
-            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text="close"] < @View[clickable=true] < View < View <n WebView < WebView < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [210],
-          key: 1,
-          name: '领取奖励/任务已完成 点击去领奖',
-          anyMatches: [
-            'View > View[getChild(0).text="task-close"] + @[text="lingqujiangli"][clickable=true]',
-            'View > View[clickable=true] > TextView + @[name*="Image"][clickable=true]',
-            'View > View > @[name*="Image"][clickable=true] + TextView + [name*="Image"]',
-            'View > View > @[text="lingqujiangli"][clickable=true] + TextView + [name*="Image"]',
-            'View > [getChild(0).text="task-close"] + @[getChild(0).text="lingqujiangli"][clickable=true]',
-            'TextView - @[name*="Image"][clickable=true] < View <n [id="app"] < WebView < * < [vid="content_webview"]', //去玩游戏赢SVIP
-            '[desc="close"] - @[getChild(0).text="wenzihou"][clickable=true] < View < View - [id="app"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          key: 2,
-          name: '体验一刻相册',
-          matches: [
-            '[text="福利来袭X-永久无限空间限时抢"][vid="middle_title_text"] -n @[vid="left_button"][clickable=true] < [vid="title_bar_root_view"]',
-          ],
-        },
-        {
-          key: 3,
-          name: '去登陆网盘pc端',
-          matches: [
-            '@TextView[clickable=true] - TextView < View -n [getChild(0).text="close"] < View < View <n WebView < WebView < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [300],
-      key: 211,
-      name: '日常任务-去完成-图文广告',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 211,
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text~=".*图文.*"] -n [text="日常任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text!~="观看.*|邀请.*|.*图文.*"] -n [text="日常任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]',
-            '[getChild(1).text="金币兑换 "] +n * @[text="领取"][clickable=true]',
-            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text="close"] < @View[clickable=true] < View < View <n WebView < WebView < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [300],
-          key: 0,
-          name: '支付宝点图文/广告',
-          matches: [
-            '[text^="支付宝点"][vid="middle_title_text"] -n @[vid="left_button"][clickable=true] < [vid="title_bar_root_view"]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [210],
-      key: 212,
-      name: '日常任务-去玩游戏合成3次',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.ui.cloudp2p.RichMediaActivity'],
-      rules: [
-        {
-          preKeys: [210],
-          key: 0,
-          name: '允许授权',
-          matches: [
-            '@[text="允许授权"][clickable=true] -n TextView < * <n * <n * < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [0, 1, 210],
-          key: 1,
-          name: '已完成去领奖',
-          position: {
-            left: 'width * 0.91',
-            top: 'height * 0.86',
-          },
-          actionDelay: 30000,
-          matches: [
-            '@[id="GameCanvas"] < [id="Cocos2dGameContainer"] < View < View < [id="game"] < [id="app"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 213,
-      name: '日常任务-观看广告视频',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          key: 0,
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text~="观看.*"] -n [text="日常任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]', //恭喜获得
-            '[getChild(1).text="金币兑换 "] +n * @[text="领取"][clickable=true]',
-            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text!~="观看.*|邀请.*|.*图文.*"] -n [text="日常任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n [text="最新AI功能"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView -n [text="功能任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          activityIds: [
-            '.ui.cloudp2p.RichMediaActivity',
-            '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-          ],
-        },
-      ],
-    },
-    //最新AI功能
-    {
-      key: 220,
-      name: '最新AI功能-去完成',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-      ],
-      rules: [
-        {
-          key: 220,
-          matches: [
-            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n [text="最新AI功能"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]', //恭喜获得
-            '[getChild(1).text="金币兑换 "] +n * @[text="领取"][clickable=true]',
-            '@[text="去完成"][clickable=true] -(4,5) [text="+"] - TextView[text!~="观看.*|邀请.*|.*图文.*"] -n [text="日常任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220],
-      key: 221,
-      name: '最新AI功能-体验AI学习服务/体验拍证件照',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          preKeys: [220],
-          key: 0,
-          name: '领取奖励',
-          matches: [
-            '[vid="tv_title"] - [vid="gif_lottie_view"] - [vid="iv_close"] < [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-          excludeMatches: [
-            '[text="点击查看试卷"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"]',
-            '[text^="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-          activityIds: [
-            '.scan.paper.learn.LearnWebViewActivity',
-            '.scan.ui.webview.ScanIdPhotoWebViewActivity',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220, 403, 500],
-      key: 222,
-      name: '最新AI功能-云一朵文件智能整理',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.ui.MainActivity', '.aigc.ui.activity.AigcChatActivity'],
-      rules: [
-        {
-          preKeys: [220, 403, 500],
-          key: 0,
-          action: 'clickCenter',
-          actionDelay: 3000,
-          matches: [
-            '@[vid="view_anchor"] -n [text="点击勾选文件"][vid="tv_tip"] - [vid="iv_close"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          action: 'clickCenter',
-          matches: [
-            '@[vid="view_anchor"] - [vid="iv_close"] -n [text="点击智能整理"][vid="tv_tip"] < ViewGroup < FrameLayout - [vid="fl_main_container"] < [id="android:id/content"]',
-          ],
-        },
-        {
-          preKeys: [220, 403, 500],
-          key: 2,
-          action: 'clickCenter',
-          matches: [
-            '@[name*="Image"][clickable=true] < LinearLayout < [vid="item_right"] -n [text="Z 侏罗纪：重生"] <n RelativeLayout < RelativeLayout <n RecyclerView < FrameLayout <n [vid="root"] < FrameLayout < FrameLayout <n ViewGroup < ViewGroup < [vid="content"] <n [vid="root"] < FrameLayout < LinearLayout < FrameLayout <n [vid="content_view"]',
-          ],
-        },
-        {
-          preKeys: [2],
-          key: 3,
-          action: 'clickCenter',
-          actionDelay: 3000,
-          matches: [
-            '[text="智能整理"] <n @RelativeLayout[clickable=true] <n GridView <n FrameLayout < LinearLayout < LinearLayout < FrameLayout <n [vid="root"] < FrameLayout < FrameLayout <n ViewGroup < ViewGroup < [vid="content"] <n [vid="root"] < FrameLayout < LinearLayout < FrameLayout <n [vid="content_view"]',
-          ],
-        },
-        {
-          preKeys: [1, 3],
-          key: 4,
-          matches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220],
-      key: 223,
-      name: '最新AI功能-体验AI笔记',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.servicepage.video.ui.VideoServiceActivity',
-        '.video.VideoPlayerActivity',
-      ],
-      rules: [
-        {
-          preKeys: [220],
-          key: 0,
-          matches: [
-            '[vid="recent_pager"] <<n * +n * [text="选视频生成ai笔记"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] -n * @RelativeLayout[clickable=true] > [vid="cover"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '[getChild(1).getChild(2).text="选视频生成ai笔记"] - ImageView -n * @LinearLayout[clickable=true] > RelativeLayout > [text="笔记"][vid="view_video_content_child_tab_item_layout_text"]',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          matches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220],
-      key: 224,
-      name: '最新AI功能-浏览试卷中心',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.scan.paper.learn.LearnWebViewActivity'],
-      rules: [
-        {
-          preKeys: [220],
-          key: 0,
-          matches: [
-            '[text="点击查看试卷"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * [text="搜索试卷"] +n [index=parent.childCount.minus(1)] > @View[index=0][clickable=true]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          name: '任务已完成      点击领奖',
-          matches: [
-            '[text="任务已完成      点击领奖"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220],
-      key: 225,
-      name: '最新AI功能-体验AI拍一拍|去水印|变清晰|消除|去手写',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ocr.OCRTakePhotoActivity',
-        '.scan.ai.camera.ui.classifyscenepage.ScanAiCameraClassifySceneActivity',
-      ],
-      rules: [
-        {
-          preKeys: [220],
-          key: 0,
-          matches: [
-            '[text="去体验"][vid="btn_ok"] <n [vid="cl_card"] - @[vid="iv_close"][clickable=true] < [vid="cl_ai_photo_studio_guide_root"] < [id="android:id/content"]',
-          ],
-          activityIds: ['null'],
-        },
-        {
-          preKeys: [0, 220],
-          key: 1,
-          matches: [
-            '[vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * @[vid="take_ai_photo_button"][clickable=true]',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          matches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 3,
-          actionDelay: 10000,
-          matches: [
-            '@ImageView[clickable=true] + [desc="自动消除"] + [desc="手动消除"]',
-          ],
-          excludeMatches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-        {
-          preKeys: [3],
-          key: 4,
-          matches: [
-            '@[desc="确认退出"][clickable=true] - [desc="再考虑下"] < * - [desc="提示"]',
-          ],
-        },
-        {
-          preKeys: [3, 4],
-          key: 5,
-          matches: ['@ImageView[clickable=true] +2 [desc="保存"]'],
-        },
-        {
-          preKeys: [4, 5, 6],
-          key: 6,
-          action: 'back',
-          matches: [
-            '@ImageView[clickable=true] < LinearLayout < [vid="ocr_title_bar"]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220],
-      key: 226,
-      name: '最新AI功能-体验AI照相馆',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.scan.ui.aiphotostudio.AiPhotoStudioWebViewActivity'],
-      rules: [
-        {
-          preKeys: [220],
-          key: 0,
-          matches: [
-            '[text="点击写真模板"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * @View[text=""][clickable=true] > [text="dyr-dt"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220],
-      key: 227,
-      name: '最新AI功能-去体验错题收集',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ocr.OCRTakePhotoActivity',
-        '.kmp.bridge.KmpSharedActivity',
-        '.ui.localfile.selectfile.LocalImageSelectActivity',
-        'com.baidu.flutter.netdisk.documentscan.OCRRectifyActivity',
-        '.scan.paper.learn.LearnWebViewActivity',
-      ],
-      rules: [
-        {
-          preKeys: [220],
-          key: 0,
-          matches: [
-            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * @[text="相册导入"][vid="question_collect_gallery"]',
-          ],
-        },
-        {
-          preKeys: [0, 1, 2],
-          key: 1,
-          swipeArg: {
-            start: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.75',
-            },
-            end: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.35',
-            },
-            duration: 1000,
-          },
-          actionDelay: 3000,
-          matches: [
-            '@[vid="image_recycler_view"] <n * [text="确定（0/99）"][vid="btn_confirm"]',
-          ],
-        },
-        {
-          preKeys: [0, 1],
-          key: 2,
-          anyMatches: [
-            '[text~="4月25日|2025年12月27日"][vid="text_view_date"] < LinearLayout + @ViewGroup[clickable=true] <n [vid="image_recycler_view"] <n * [text="确定（0/99）"][vid="btn_confirm"]',
-            '[text="已选：0/99"][vid="select_count_text"] < [vid="bottom_bar"] - [vid="fragment_container"] >n [vid="grid_item_layout"][index=1] >n @[vid="imageview_checkbox"]',
-          ],
-        },
-        {
-          preKeys: [2],
-          key: 3,
-          anyMatches: [
-            '@[text="确定（1/99）"][vid="btn_confirm"][clickable=true]',
-            '@[text="完成"][vid="done_button"] - [text="已选：1/99"][vid="select_count_text"]',
-          ],
-        },
-        {
-          preKeys: [3],
-          key: 4,
-          matches: [
-            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * [getChild(0).getChild(0).name$="ImageView"] - [getChild(2).desc="去手写"] > @Switch[clickable=true]',
-          ],
-        },
-        {
-          preKeys: [4],
-          key: 5,
-          matches: [
-            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * ImageView + View + @ImageView[clickable=true] + ImageView',
-          ],
-        },
-        {
-          preKeys: [3],
-          key: 6,
-          matches: [
-            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * View + ImageView + @ImageView[clickable=true] + ImageView',
-          ],
-        },
-        {
-          preKeys: [5, 6],
-          key: 7,
-          matches: [
-            '[text="拍摄错题并录入"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * [desc="已选择 1 道题目"] +n @[desc="录入错题"][clickable=true]',
-          ],
-        },
-        {
-          preKeys: [7],
-          key: 8,
-          matches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220],
-      key: 228,
-      name: '最新AI功能-去体验拍题解题',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ocr.OCRTakePhotoActivity',
-        'com.baidu.flutter.netdisk.documentscan.OCRRectifyActivity',
-      ],
-      rules: [
-        {
-          preKeys: [220],
-          key: 0,
-          matches: [
-            '[text="拍摄题目并解题"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * @[vid="take_photo_button"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '[text="拍摄题目并解题"][vid="tv_title"] <n [vid="layout_content"] <n [vid="layout_drag"] - * [desc="每次只框一题，识别更准确"] +2 @ImageView[clickable=true]',
-          ],
-        },
-        {
-          preKeys: [1],
-          key: 2,
-          matches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [220],
-      key: 229,
-      name: '最新AI功能-×',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          preKeys: [220],
-          key: 0,
-          action: 'back',
-          actionDelay: 5000,
-          matches: [
-            '[desc="保存"] -n @ImageView[clickable=true] <<n [vid="content_scene"]',
-          ],
-        },
-        {
-          preKeys: [0, 220],
-          key: 1,
-          action: 'back',
-          actionDelay: 5000,
-          matches: [
-            '@ImageView[clickable=true] < LinearLayout < [vid="ocr_title_bar"] < [vid="ocr_title_bar_container"] < [vid="root"]',
-          ],
-        },
-      ],
-    },
-    //功能任务
-    {
-      key: 230,
-      name: '功能任务-去完成',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: [
-        '.ui.cloudp2p.RichMediaActivity',
-        '.operation.ui.offlinepkg.coincenter.CoinCenterActivity',
-        '.bdreader.ui.view.NovelMainActivity',
-        'org.geometerplus.android.fbreader.FBReader',
-        '.playerlet.ui.ShortPlayServiceActivity',
-      ],
-      rules: [
-        {
-          key: 230,
-          actionDelay: 2000,
-          matches: [
-            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView -n [text="功能任务"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@[name*="Image"][text="c"] < View < View < View < View <n View <n View <n WebView < * < [vid="content_webview"]',
-            '[text="+5积分"] - [text="开宝箱"] < View <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text~=".*后开启点我减.*分钟"] <n @View[clickable=true] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '[text="reward-pop-title"] + @TextView[clickable=true] +n TextView[index=parent.childCount.minus(1)]', //恭喜获得
-            '[getChild(1).text="金币兑换 "] +n * @[text="领取"][clickable=true]',
-            '@[text="去完成"][clickable=true] -4 [text="+"] - TextView[text!~="去领取AI修图券"] -n [text="最新AI功能"] < View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-            '@[text="领取"][clickable=true] -4 [text="+"] - TextView <n View <n View < [id="task-system-main"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [230],
-          key: 1,
-          name: '浏览书城小说30s',
-          matches: [
-            '[vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
-          ],
-          excludeMatches: [
-            '[text~=".*s.*"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-        {
-          preKeys: [230],
-          key: 2,
-          name: '去逛逛游戏频道',
-          matches: [
-            '@TextView[clickable=true] - TextView[clickable=true] < View <n WebView < * < [vid="content_webview"]',
-          ],
-          excludeMatches: [
-            '@View[clickable=true] - TextView[clickable=true] < View <n WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [230],
-          key: 3,
-          name: '浏览短剧30s',
-          matches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
-          ],
-          excludeMatches: [
-            '[text~="浏览.*s短剧"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [230, 500],
-      key: 231,
-      name: '功能任务-去刷一刷首页',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.ui.MainActivity'],
-      rules: [
-        {
-          preKeys: [230, 500],
-          key: 0,
-          swipeArg: {
-            start: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.75',
-            },
-            end: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.25',
-            },
-            duration: 1000,
-          },
-          matches: [
-            '[text="浏览15s feed"] <n ViewGroup <n ViewGroup <n FrameLayout - * @[vid="stickyContentView"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '[text="任务完成"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
-          ],
-          excludeMatches: [
-            '[text~="浏览.*s feed"][vid="tv_title"] <n [vid="layout_content"] <n ViewGroup <n @[vid="layout_drag"][clickable=true]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [230],
-      key: 232,
-      name: '功能任务-去体验云打印',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['.ui.cloudp2p.RichMediaActivity'],
-      rules: [
-        {
-          preKeys: [230],
-          key: 0,
-          matches: [
-            '[text="上传照片"] < View < @View[clickable=true] <n [id="top-banner"] < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [0],
-          key: 1,
-          matches: [
-            '[text="网盘相册"] < @View[clickable=true] < ListView <n View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [1, 2, 3],
-          key: 2,
-          swipeArg: {
-            start: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.75',
-            },
-            end: {
-              x: 'screenWidth*0.5',
-              y: 'screenHeight*0.35',
-            },
-            duration: 1000,
-          },
-          actionDelay: 3000,
-          matches: [
-            '[text="立即上传"] < View - @View - View < View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [1, 2],
-          key: 3,
-          matches: [
-            '@View[clickable=true] - * [text="2026年06月28日 星期六"] < View < View <n View <n View <n View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [3],
-          key: 4,
-          matches: [
-            '@[text="立即上传(1/99)"][clickable=true] < View <n View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [4],
-          key: 5,
-          actionDelay: 2000,
-          matches: [
-            '@[text="确定"][clickable=true] <n View <n View < View < View < View <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
-          ],
-        },
-        {
-          preKeys: [5],
-          key: 6,
-          matches: [
-            '[text="任务完成领奖"] - TextView < @View[clickable=true] <n [id="main-app"] < [id="app"] < WebView < * < [vid="content_webview"]',
           ],
         },
       ],
