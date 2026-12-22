@@ -161,7 +161,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [80, 81],
-          key: 4,
+          key: 5,
           name: '笔笔返现-10s',
           action: 'back',
           actionDelay: 10000,
