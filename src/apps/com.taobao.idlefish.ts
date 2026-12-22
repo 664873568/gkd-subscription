@@ -254,9 +254,7 @@ export default defineGkdApp({
           matches: [
             '@[desc="关闭广告"][vid="reward_ad_close_icon"][clickable=true] <n LinearLayout <n FrameLayout <n [id="android:id/content"]',
           ],
-          activityIds: [
-            'com.taobao.fleamarket.rewardad.RewardAdActivity',
-          ],
+          activityIds: ['com.taobao.fleamarket.rewardad.RewardAdActivity'],
         },
       ],
     },
