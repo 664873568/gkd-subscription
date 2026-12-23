@@ -1058,6 +1058,7 @@ export default defineGkdApp({
           key: 1,
           name: '关闭-⊙-6s',
           actionDelay: 6000,
+          anyMatches: [
             '@[desc="关闭"] <n LinearLayout <n LinearLayout < LinearLayout <n RelativeLayout <n LinearLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[desc="关闭"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout <n LinearLayout <n RelativeLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
@@ -1077,6 +1078,7 @@ export default defineGkdApp({
           key: 3,
           name: '关闭-⊙-50s',
           actionDelay: 50000,
+          anyMatches: [
             '@[desc="关闭"] <n LinearLayout <n LinearLayout < LinearLayout <n RelativeLayout <n LinearLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
             '@[desc="关闭"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout <n LinearLayout <n RelativeLayout < FrameLayout < LinearLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
