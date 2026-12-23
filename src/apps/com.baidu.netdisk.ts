@@ -1051,7 +1051,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,30],
+          preKeys: [0, 30],
           key: 1,
           name: '拍照',
           matches: [
