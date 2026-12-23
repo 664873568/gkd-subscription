@@ -48,7 +48,10 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [10, 30, 40, 50, 60, 61, 62, 71, 80,100, 110,131, 200,312,402,403,404],
+      scopeKeys: [
+        10, 30, 40, 50, 60, 61, 62, 71, 80, 100, 110, 131, 200, 312, 402, 403,
+        404,
+      ],
       key: 1,
       name: '通用-返回-其他',
       forcedTime: 60000,
@@ -63,7 +66,10 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0,10, 30, 40, 50, 60, 61, 62, 71, 80, 100, 110, 131,200, 312,402,403,404],
+          preKeys: [
+            0, 10, 30, 40, 50, 60, 61, 62, 71, 80, 100, 110, 131, 200, 312, 402,
+            403, 404,
+          ],
           key: 0,
           name: '返回-<',
           action: 'back',
@@ -114,7 +120,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [10, 18, 20, 40, 50, 60, 61, 62, 71, 80,90, 110, 130],
+      scopeKeys: [10, 18, 20, 40, 50, 60, 61, 62, 71, 80, 90, 110, 130],
       key: 2,
       name: '通用-返回-scopeKeys',
       forcedTime: 60000,
@@ -179,7 +185,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 5, 50, 60, 61,62],
+          preKeys: [0, 5, 50, 60, 61, 62],
           key: 5,
           name: '已浏览完成 返回>',
           action: 'back',
@@ -210,7 +216,7 @@ export default defineGkdApp({
           key: 8,
           name: '浏览*秒得奖励-任务完成 返回领奖>',
           action: 'back',
-         matches: [
+          matches: [
             '@TextView < View -n [id="peiqi-root"] < WebView < WebView <n [desc*="180020570000041693"] < FrameLayout <n [id="android:id/content"]',
           ],
         },
@@ -1177,7 +1183,9 @@ export default defineGkdApp({
           matches: [
             '@[text="完成"][clickable=true] <n LinearLayout - FrameLayout > LinearLayout > [text="编辑首页服务"]',
           ],
-          activityIds: ['com.alipay.android.phone.home.market.AddToHomeActivity'],
+          activityIds: [
+            'com.alipay.android.phone.home.market.AddToHomeActivity',
+          ],
         },
         {
           preKeys: [0],
