@@ -115,7 +115,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [10, 18, 20, 40, 50, 60, 61, 62, 71, 80,90, 110, 130],
-      key: 1,
+      key: 2,
       name: '通用-返回-scopeKeys',
       forcedTime: 60000,
       matchRoot: true,
