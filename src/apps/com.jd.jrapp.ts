@@ -2181,6 +2181,7 @@ export default defineGkdApp({
         {
           key: 0,
           name: '赚次数',
+          actionDelay: 1000,
           anyMatches: [
             '@TextView[clickable=true] - [getChild(0).text~="摇黄金 x[1-9]"] <n View <n View < View <n WebView < * < [vid="webview"]',
             '@TextView[clickable=true] - [getChild(0).text~="摇黄金 x[1-9]"] <n View <n View < View <n View < WebView < * < [vid="webview"]',
