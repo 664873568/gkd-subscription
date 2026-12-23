@@ -36,9 +36,7 @@ export default defineGkdApp({
           preKeys: [1],
           key: 2,
           name: '京东首页-京喜自营',
-          matches: [
-            '@[desc="京喜自营"] > ViewGroup > [text="京喜自营"]',
-          ],
+          matches: ['@[desc="京喜自营"] > ViewGroup > [text="京喜自营"]'],
           activityIds: ['.MainFrameActivity'],
         },
         {
@@ -119,7 +117,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20,40, 50, 80, 81, 150, 160, 320],
+      scopeKeys: [20, 40, 50, 80, 81, 150, 160, 320],
       key: 7,
       name: '通用-返回-其他',
       forcedTime: 60000,
@@ -291,7 +289,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [50,80, 81, 90, 110,300, 320],
+      scopeKeys: [50, 80, 81, 90, 110, 300, 320],
       key: 8,
       name: '通用-返回-返回按钮',
       forcedTime: 60000,
@@ -338,7 +336,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1,2],
+          preKeys: [0, 1, 2],
           key: 3,
           name: '去领取',
           matches: [
@@ -377,8 +375,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110,122, 130, 140, 150, 160, 200,
-        299, 300, 313,
+        20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 122, 130, 140, 150,
+        160, 200, 299, 300, 313,
       ],
       key: 10,
       name: '通用-返回-scopeKeys',
@@ -399,7 +397,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20,50, 80, 90, 110, 140],
+          preKeys: [20, 50, 80, 90, 110, 140],
           key: 10,
           name: '半屏弹窗-×',
           actionDelay: 1000,
@@ -412,8 +410,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            10, 11, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110,122, 130, 140, 160,
-            200, 299, 300, 313,
+            10, 11, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 122, 130,
+            140, 160, 200, 299, 300, 313,
           ],
           key: 11,
           name: '已完成 点击立即返回',
@@ -424,8 +422,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            10, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 130, 140, 160,
-            200, 299, 200, 213,
+            10, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 130, 140,
+            160, 200, 299, 200, 213,
           ],
           key: 12,
           name: '已完成 点击立即返回-加载',
@@ -449,8 +447,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10,13, 20, 30, 40, 50, 60, 80, 81, 90, 140, 150, 160, 170, 180, 190, 300,
-        320,330,
+        10, 13, 20, 30, 40, 50, 60, 80, 81, 90, 140, 150, 160, 170, 180, 190,
+        300, 320, 330,
       ],
       key: 11,
       name: '通用-返回-频道页',
@@ -465,7 +463,9 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0, 10,13,20, 30, 40, 60, 90, 140, 170, 180, 300, 320,330],
+          preKeys: [
+            0, 10, 13, 20, 30, 40, 60, 90, 140, 170, 180, 300, 320, 330,
+          ],
           key: 0,
           name: '频道页-<-6s',
           action: 'back',
@@ -565,7 +565,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 110, 140, 160, 190, 299, 300,330,
+        20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 110, 140, 160, 190, 299, 300,
+        330,
       ],
       key: 13,
       name: '通用-返回-商品页',
@@ -576,7 +577,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
       rules: [
         {
-          preKeys: [20, 60, 90, 140, 160, 190, 299, 300,330],
+          preKeys: [20, 60, 90, 140, 160, 190, 299, 300, 330],
           key: 13,
           action: 'back',
           actionDelay: 6000,
@@ -706,7 +707,9 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20,40, 50, 70, 71, 80, 81, 90, 140, 150, 160, 170, 190, 300,330],
+      scopeKeys: [
+        20, 40, 50, 70, 71, 80, 81, 90, 140, 150, 160, 170, 190, 300, 330,
+      ],
       key: 15,
       name: '通用-返回-活动会场页-长',
       forcedTime: 60000,
@@ -720,7 +723,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20,40, 90, 140, 160, 170, 190, 300,330],
+          preKeys: [20, 40, 90, 140, 160, 170, 190, 300, 330],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -814,7 +817,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20,50, 70, 80, 110, 140, 150, 160, 300, 320,330],
+      scopeKeys: [20, 50, 70, 80, 110, 140, 150, 160, 300, 320, 330],
       key: 16,
       name: '通用-返回-看视频|看小说',
       forcedTime: 60000,
@@ -824,7 +827,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.Discovery.view.DiscoveryActivity'],
       rules: [
         {
-          preKeys: [20,110, 140, 160, 300, 320,330],
+          preKeys: [20, 110, 140, 160, 300, 320, 330],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -964,7 +967,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1,3],
+          preKeys: [1, 3],
           key: 2,
           name: '继续看书赚钱-×',
           position: {
@@ -1030,7 +1033,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20,50, 140, 300],
+      scopeKeys: [20, 50, 140, 300],
       key: 19,
       name: '通用-返回-游戏',
       forcedTime: 60000,
@@ -1045,7 +1048,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [0,20, 50, 140, 300],
+          preKeys: [0, 20, 50, 140, 300],
           key: 0,
           name: '获取位置-拒绝',
           anyMatches: [
@@ -1054,7 +1057,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0,20, 140],
+          preKeys: [0, 20, 140],
           key: 1,
           name: '关闭-⊙-6s',
           actionDelay: 6000,
@@ -1109,7 +1112,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 2, 3, 4,5,6],
+          preKeys: [1, 2, 3, 4, 5, 6],
           key: 7,
           action: 'back',
           actionDelay: 1000,
@@ -1121,7 +1124,7 @@ export default defineGkdApp({
           activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
         },
         {
-          preKeys: [1, 2, 3, 4,5,6],
+          preKeys: [1, 2, 3, 4, 5, 6],
           key: 8,
           action: 'back',
           actionDelay: 1000,
@@ -1131,7 +1134,7 @@ export default defineGkdApp({
           activityIds: ['.WebActivity'],
         },
         {
-          preKeys: [1, 2, 3, 4,5,6],
+          preKeys: [1, 2, 3, 4, 5, 6],
           key: 9,
           action: 'back',
           actionDelay: 1000,
@@ -3230,7 +3233,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20,40, 50, 70, 71, 80, 90, 140, 160, 300],
+      scopeKeys: [20, 40, 50, 70, 71, 80, 90, 140, 160, 300],
       key: 189,
       name: '通用-返回-逛看病买药频道',
       forcedTime: 60000,
@@ -3254,7 +3257,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [20,40, 50, 70, 71, 80, 90, 140, 160, 300],
+          preKeys: [20, 40, 50, 70, 71, 80, 90, 140, 160, 300],
           key: 1,
           name: '弹窗广告-×',
           position: {
@@ -3267,7 +3270,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [20,40, 50, 70, 71, 80, 90, 140, 160, 300],
+          preKeys: [20, 40, 50, 70, 71, 80, 90, 140, 160, 300],
           key: 2,
           name: '弹窗广告-×<0',
           position: {
@@ -3280,7 +3283,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2, 20,40, 90, 140, 160, 300],
+          preKeys: [0, 1, 2, 20, 40, 90, 140, 160, 300],
           key: 3,
           name: '逛看病买药频道-<-6s',
           action: 'back',
@@ -4005,7 +4008,9 @@ export default defineGkdApp({
           matches: [
             '@[text="管理"] < LinearLayout <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.jd.lib.setting.view.activity.PersonalMultiTabActivity'],
+          activityIds: [
+            'com.jd.lib.setting.view.activity.PersonalMultiTabActivity',
+          ],
         },
       ],
     },
