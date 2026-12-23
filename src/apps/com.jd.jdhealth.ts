@@ -39,6 +39,33 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 9,
+      name: '京东健康-看病买药',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          key: 0,
+          name: '点商城有机会领*京豆',
+          matches: [
+            'ImageView[index=parent.childCount.minus(1)] - ImageView - @ImageView < ViewGroup + ViewGroup[index=parent.childCount.minus(1)] <n ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['.ui.activity.MainActivity'],
+        },
+        {
+          preKeys: [0],
+          key: 1,
+          name: '恭喜您领取成功-开心收下',
+          matches: [
+            'ImageView[index=parent.childCount.minus(1)] < ViewGroup - @ViewGroup - [text="京豆"] - TextView - ImageView < ViewGroup < ViewGroup < ViewGroup < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.jd.health.react.JDReactMainActivity'],
+        },
+      ],
+    },
     //26.12.17-27.01.10 减重年终奖
     {
       key: 10,
