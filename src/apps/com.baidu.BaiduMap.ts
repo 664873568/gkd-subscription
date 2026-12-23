@@ -106,9 +106,9 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '恭喜获得任务奖励-弹窗-×',
+          name: '恭喜获得(金币|任务)奖励-弹窗-×',
           matches: [
-            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text="恭喜获得任务奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] -n [text~="恭喜获得(金币|任务)奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
