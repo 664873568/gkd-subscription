@@ -16,9 +16,8 @@ export default defineGkdApp({
       rules: [
         {
           matches: [
-            '@[text="同意"][vid="tv_statement_accept"][clickable=true] <n LinearLayout -n [text="用户服务政策提示"][vid="tv_statement"] < LinearLayout < [id="android:id/content"]',
+            '@[text="同意"][vid="tv_statement_accept"][clickable=true] <n LinearLayout -n ScrollView > LinearLayout > [text="用户服务政策提示"][vid="tv_statement"]',
           ],
-          activityIds: ['null'],
         },
       ],
     },
