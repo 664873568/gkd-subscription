@@ -23,12 +23,12 @@ export default defineGkdApp({
           activityIds: ['com.jingdong.app.mall.WebActivity'],
         },
         {
-          preKeys: [0],
+          preKeys: [0,1],
           key: 1,
           name: '发送',
           anyMatches: [
             '@[desc="发送"][clickable=true] <n ViewGroup <n ViewGroup < ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < FrameLayout < RecyclerView < ViewPager <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
-            '@ImageView < [desc="ja_input_send_btn"][clickable=true] <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < RelativeLayout <n RecyclerView < ViewPager < RelativeLayout < ViewGroup <n ViewGroup < FrameLayout <n ViewGroup < FrameLayout < ViewGroup <n ViewGroup < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            'ImageView < @[desc="ja_input_send_btn"][clickable=true] <n ViewGroup <n ViewGroup < ViewGroup < ViewGroup < RelativeLayout <n RecyclerView < ViewPager < RelativeLayout < ViewGroup <n ViewGroup < FrameLayout <n ViewGroup < FrameLayout < ViewGroup <n ViewGroup < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: [
             'com.jingdong.joyai.aimodule.MainActivity',
@@ -46,6 +46,7 @@ export default defineGkdApp({
           activityIds: [
             'com.jingdong.joyai.aimodule.MainActivity',
             'com.jingdong.app.mall.taronativeImpl.layer.TnPopLayerActivity',
+            'com.jingdong.app.mall.bundle.aigclib.poplayer.JDAiChatActivity',
           ],
         },
       ],
@@ -111,6 +112,7 @@ export default defineGkdApp({
         {
           key: 4,
           name: '去领取',
+          action: 'clickNode',
           matches: [
             '@[text="去领取"] <n View < View <n View <n View < View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
@@ -125,7 +127,7 @@ export default defineGkdApp({
         },
         {
           key: 6,
-          name: '去领取',
+          name: '残忍离开',
           matches: [
             '@[text="残忍离开"] < [desc="残忍离开"] < ViewGroup <n ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
