@@ -1853,6 +1853,7 @@ export default defineGkdApp({
             '@TextView[clickable=true] - [text="反馈"] < View < View < View < WebView < WebView < FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@TextView[clickable=true] - [text="反馈"] < View < View < View < WebView < WebView < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@ImageView[width=height][index=parent.childCount.minus(1)] < RelativeLayout - View[clickable=true] - FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[id="close_btn"][clickable=true] <n View < View <n View < View < WebView < WebView < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@[id="close_btn"][clickable=true] < View < View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
