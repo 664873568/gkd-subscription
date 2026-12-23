@@ -303,7 +303,10 @@ export default defineGkdApp({
           matches: [
             '@[desc="返回，按钮"][clickable=true] < FrameLayout < LinearLayout < FrameLayout < LinearLayout < [vid="actionbar_layout"]',
           ],
-          activityIds: ['com.taobao.themis.container.app.TMSActivity'],
+          activityIds: [
+            'com.taobao.themis.container.app.TMSActivity',
+            'com.taobao.android.detail.alittdetail.TTDetailActivity',
+          ],
         },
         {
           key: 7,
