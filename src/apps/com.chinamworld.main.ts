@@ -38,7 +38,7 @@ export default defineGkdApp({
           key: 0,
           name: '立即签到',
           matches: [
-            '@[desc="立即签到 按钮"][clickable=true] <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
+            '@[desc="立即签到 按钮"][clickable=true] <n View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
