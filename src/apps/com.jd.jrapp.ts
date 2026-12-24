@@ -146,8 +146,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 23, 27, 30, 33, 35, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140,150,
-        200, 210, 211, 220,
+        20, 23, 27, 30, 33, 35, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140,
+        150, 200, 210, 211, 220,
       ],
       key: 11,
       name: '通用-返回-scopeKeys',
@@ -172,7 +172,7 @@ export default defineGkdApp({
           activityIds: ['.bm.common.web.ui.WebFreeSizeActivity'],
         },
         {
-          preKeys: [0, 1, 20, 30, 40, 50, 70, 90, 120, 140,150, 200, 220],
+          preKeys: [0, 1, 20, 30, 40, 50, 70, 90, 120, 140, 150, 200, 220],
           key: 1,
           action: 'back',
           matches: [
