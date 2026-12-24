@@ -117,7 +117,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20, 40, 50, 80, 81, 150, 160, 320],
+      scopeKeys: [20, 40, 50, 80, 81, 160, 170, 320],
       key: 7,
       name: '通用-返回-其他',
       forcedTime: 60000,
@@ -151,7 +151,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [150],
+          preKeys: [160],
           key: 2,
           name: '圈子-8s',
           action: 'back',
@@ -171,7 +171,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [160],
+          preKeys: [170],
           key: 4,
           name: '笔笔返现-6s',
           action: 'back',
@@ -375,8 +375,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 122, 130, 140, 150,
-        160, 200, 299, 300, 313,
+        20, 22, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 122, 130, 140, 160,
+        170, 210, 299, 300, 313,
       ],
       key: 10,
       name: '通用-返回-scopeKeys',
@@ -411,7 +411,7 @@ export default defineGkdApp({
         {
           preKeys: [
             10, 11, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 122, 130,
-            140, 160, 200, 299, 300, 313,
+            140, 170, 210, 299, 300, 313,
           ],
           key: 11,
           name: '已完成 点击立即返回',
@@ -423,7 +423,7 @@ export default defineGkdApp({
         {
           preKeys: [
             10, 12, 20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 94, 110, 130, 140,
-            160, 200, 299, 200, 213,
+            170, 210, 299, 210, 213,
           ],
           key: 12,
           name: '已完成 点击立即返回-加载',
@@ -447,7 +447,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 13, 20, 30, 40, 50, 60, 80, 81, 90, 140, 150, 160, 170, 180, 190,
+        10, 13, 20, 30, 40, 50, 60, 80, 81, 90, 140, 160, 170, 180, 190, 200,
         300, 320, 330,
       ],
       key: 11,
@@ -464,7 +464,7 @@ export default defineGkdApp({
       rules: [
         {
           preKeys: [
-            0, 10, 13, 20, 30, 40, 60, 90, 140, 170, 180, 300, 320, 330,
+            0, 10, 13, 20, 30, 40, 60, 90, 140, 180, 190, 300, 320, 330,
           ],
           key: 0,
           name: '频道页-<-6s',
@@ -480,7 +480,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [1, 10, 150],
+          preKeys: [1, 10, 160],
           key: 1,
           name: '频道页-<-8s',
           action: 'back',
@@ -537,7 +537,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [90, 150, 300],
+      scopeKeys: [90, 160, 300],
       key: 12,
       name: '通用-返回-back',
       forcedTime: 60000,
@@ -551,7 +551,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [90, 150, 300],
+          preKeys: [90, 160, 300],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -565,7 +565,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 110, 140, 160, 190, 299, 300,
+        20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 110, 140,150,151, 170, 200, 299, 300,
         330,
       ],
       key: 13,
@@ -577,7 +577,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
       rules: [
         {
-          preKeys: [20, 60, 90, 140, 160, 190, 299, 300, 330],
+          preKeys: [20, 60, 90, 140,150,151, 170, 200, 299, 300, 330],
           key: 13,
           action: 'back',
           actionDelay: 6000,
@@ -639,7 +639,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 70, 71, 80, 81, 90, 140, 150, 190],
+      scopeKeys: [30, 70, 71, 80, 81, 90, 140, 160, 200],
       key: 14,
       name: '通用-返回-活动会场页',
       forcedTime: 60000,
@@ -653,7 +653,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [30, 90, 140, 190],
+          preKeys: [30, 90, 140, 200],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -666,7 +666,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [150],
+          preKeys: [160],
           key: 1,
           action: 'back',
           actionDelay: 8000,
@@ -708,7 +708,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 40, 50, 70, 71, 80, 81, 90, 140, 150, 160, 170, 190, 300, 330,
+        20, 40, 50, 70, 71, 80, 81, 90, 140,150,151, 160, 170, 180, 200, 300, 330,
       ],
       key: 15,
       name: '通用-返回-活动会场页-长',
@@ -723,7 +723,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20, 40, 90, 140, 160, 170, 190, 300, 330],
+          preKeys: [20, 40, 90, 140,150,151, 170, 180, 200, 300, 330],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -740,7 +740,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [150],
+          preKeys: [160],
           key: 1,
           action: 'back',
           actionDelay: 8000,
@@ -817,7 +817,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20, 50, 70, 80, 110, 140, 150, 160, 300, 320, 330],
+      scopeKeys: [20, 50, 70, 80, 110, 140,150, 160, 170, 300, 320, 330],
       key: 16,
       name: '通用-返回-看视频|看小说',
       forcedTime: 60000,
@@ -827,7 +827,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.Discovery.view.DiscoveryActivity'],
       rules: [
         {
-          preKeys: [20, 110, 140, 160, 300, 320, 330],
+          preKeys: [20, 110, 140,150, 170, 300, 320, 330],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -836,7 +836,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [150],
+          preKeys: [160],
           key: 1,
           action: 'back',
           actionDelay: 8000,
@@ -874,7 +874,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 80, 110, 140, 150, 160, 300, 313],
+      scopeKeys: [30, 80, 110, 140, 150,160, 170, 300, 313],
       key: 17,
       name: '通用-返回-看直播',
       forcedTime: 60000,
@@ -887,19 +887,15 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [30, 80, 110, 140, 150, 160, 300, 313],
+          preKeys: [30, 80, 110, 140, 160, 170, 300, 313],
           key: 0,
           name: '建议开启边看边听-暂不开启',
           matches: [
             '@[text="暂不开启"] < LinearLayout -n [text="建议开启边看边听"] < LinearLayout < [id="android:id/content"]',
           ],
-          activityIds: [
-            'com.jd.lib.mylive.view.activity.VideoLiveRoomActivity',
-            'null',
-          ],
         },
         {
-          preKeys: [0, 1, 30, 140, 160, 300, 313],
+          preKeys: [0, 1, 30, 140, 170, 300, 313],
           key: 1,
           action: 'back',
           actionDelay: 6000,
@@ -908,7 +904,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2, 150],
+          preKeys: [0, 2, 160],
           key: 2,
           action: 'back',
           actionDelay: 8000,
@@ -937,10 +933,22 @@ export default defineGkdApp({
             'com.jd.lib.mylive.predict.view.activity.LiveNewPredictActivity',
           ],
         },
+        {
+          preKeys: [150],
+          key: 5,
+          action: 'back',
+          actionDelay: 6000,
+          matches: [
+            'ImageView - ViewGroup - @ImageView[width=height] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: [
+            'com.jd.lib.videoimmersionstyleb.view.activity.VideoImmersionStyleBActivity',
+          ],
+        },
       ],
     },
     {
-      scopeKeys: [50, 70, 140, 150],
+      scopeKeys: [50, 70, 140, 160],
       key: 18,
       name: '通用-返回-看小说赚钱',
       forcedTime: 60000,
@@ -950,7 +958,7 @@ export default defineGkdApp({
       activityIds: ['.WebActivity', '.bundle.taromodule.TaroActivity'],
       rules: [
         {
-          preKeys: [150],
+          preKeys: [160],
           key: 0,
           name: '弹窗广告-×',
           anyMatches: [
@@ -2665,13 +2673,20 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '弹窗-×-幸运惊喜奖励-开心收下',
+          matches: [
+            '@TextView[width=height][index=parent.childCount.minus(1)] -n TextView < View < View < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 1,
           name: '弹窗-×-恭喜获得',
           matches: [
             '@TextView[width=height][index=parent.childCount.minus(1)] <n [id="dev-popup-main"] < View < View <n View < View < View < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
         {
-          key: 1,
+          key: 2,
           name: '弹窗-×-开启定位领更多神券-去开启',
           matches: [
             '@TextView[width=height][index=parent.childCount.minus(1)] - TextView < View < View <n [id^="bab_aid"] < WebView < *',
@@ -2803,10 +2818,93 @@ export default defineGkdApp({
         },
       ],
     },
+    //26.08.19-27.08.19 京东拍卖-猜价格赢京豆
+    //https://pro.m.jd.com/mall/active/3xVB23LvQ7W5hEQVeMKbuu53wLn/index.html
+    {
+      key: 150,
+      name: '猜价格赢京豆-去完成-京豆',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.jd.lib.ttt.page.TTTMultiPageActivity',
+        'com.jd.lib.babel.view.activity.BabelActivity',
+      ],
+      rules: [
+        {
+          key: 150,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"] -n [text="京豆"] <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[text="展开更多任务"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="关闭"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 11,
+          name: '展开更多任务',
+          matches: [
+            '@[text="展开更多任务"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 12,
+          name: '完成浏览-开心收下',
+          matches: [
+            '@[text="开心收下"] <n View <n View + [text="关闭"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+      ],
+    },
+    {
+      key: 151,
+      name: '猜价格赢京豆-去完成-猜价次数',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.jd.lib.ttt.page.TTTMultiPageActivity',
+        'com.jd.lib.babel.view.activity.BabelActivity',
+      ],
+      rules: [
+        {
+          key: 151,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"] -n [text="猜价次数"] <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[text="展开更多任务"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="关闭"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text="去完成"] -n [text="京豆"] <n View <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 11,
+          name: '展开更多任务',
+          matches: [
+            '@[text="展开更多任务"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 12,
+          name: '完成浏览-开心收下',
+          matches: [
+            '@[text="开心收下"] <n View <n View + [text="关闭"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+      ],
+    },
     //26.08.20-27.08.18 权益中心-签到开盲盒-天天开盲盒
     //https://pro.m.jd.com/mall/active/34bpxyqcsNkowPnSfyhS1c11qwga/index.html
     {
-      key: 150,
+      key: 160,
       name: '签到开盲盒-去浏览',
       forcedTime: 60000,
       matchRoot: true,
@@ -2841,7 +2939,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 150,
+          key: 160,
           name: '去浏览',
           anyMatches: [
             '@[desc$="去浏览" || text$="去浏览"] < View <n View < View <n View <n [name$="Dialog"] < [name$="Dialog"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
@@ -2859,7 +2957,7 @@ export default defineGkdApp({
     //26.08.21-27.05.13 整点秒杀 抢20元金券-天天赚京豆
     //https://pro.m.jd.com/mall/active/3iXU1kvcZaGz6Xf9L3cJ9aCS6ShN/index.html
     {
-      key: 160,
+      key: 170,
       name: '天天赚京豆-去完成+京豆',
       forcedTime: 60000,
       matchRoot: true,
@@ -2871,7 +2969,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 160,
+          key: 170,
           name: '去完成',
           actionDelay: 2000,
           anyMatches: [
@@ -2885,7 +2983,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 161,
+      key: 171,
       name: '天天赚京豆-去完成+砸金蛋机会',
       forcedTime: 60000,
       matchRoot: true,
@@ -2897,7 +2995,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 161,
+          key: 171,
           name: '去完成',
           actionDelay: 2000,
           anyMatches: [
@@ -2912,8 +3010,8 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [160],
-      key: 162,
+      scopeKeys: [170],
+      key: 172,
       name: '天天赚京豆-去完成-完成任务',
       forcedTime: 60000,
       matchRoot: true,
@@ -2921,7 +3019,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          preKeys: [160],
+          preKeys: [170],
           key: 0,
           matches: [
             '[text="0153164076a67fc0"] < @View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
@@ -2947,7 +3045,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 163,
+      key: 173,
       name: '天天赚京豆-砸一下',
       forcedTime: 60000,
       matchRoot: true,
@@ -2982,7 +3080,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 164,
+      key: 174,
       name: '天天赚京豆-弹窗',
       forcedTime: 60000,
       matchRoot: true,
@@ -3017,7 +3115,7 @@ export default defineGkdApp({
     //26.09.18-26.12.31 赚话费
     //https://pro.m.jd.com/mall/active/eEcYM32eezJB7YX4SBihziJCiGV/index.html
     {
-      key: 170,
+      key: 180,
       name: '赚话费-立即前往',
       forcedTime: 60000,
       matchRoot: true,
@@ -3030,7 +3128,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          key: 170,
+          key: 180,
           name: '立即前往',
           actionDelay: 2000,
           matches: [
@@ -3063,7 +3161,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 171,
+      key: 181,
       name: '赚话费-立即签到',
       forcedTime: 60000,
       matchRoot: true,
@@ -3093,7 +3191,7 @@ export default defineGkdApp({
     //26.09.20-27.08.31 看病买药-天天低价
     //https://pro.m.jd.com/mall/active/3RLqT5qKR4uVAXKxezQTYL9ArSR2/index.html
     {
-      key: 180,
+      key: 190,
       name: '天天低价-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -3102,7 +3200,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
       rules: [
         {
-          key: 180,
+          key: 190,
           name: '去完成',
           actionDelay: 2000,
           matches: [
@@ -3112,7 +3210,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 181,
+      key: 191,
       name: '天天低价-去加购',
       forcedTime: 60000,
       matchRoot: true,
@@ -3121,7 +3219,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
       rules: [
         {
-          key: 180,
+          key: 190,
           name: '去加购',
           actionDelay: 2000,
           matches: [
@@ -3134,7 +3232,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 182,
+      key: 192,
       name: '天天低价-弹窗-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -3152,7 +3250,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 188,
+      key: 198,
       name: '京东首页-看病买药',
       forcedTime: 60000,
       matchRoot: true,
@@ -3236,8 +3334,8 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20, 40, 50, 70, 71, 80, 90, 140, 160, 300],
-      key: 189,
+      scopeKeys: [20, 40, 50, 70, 71, 80, 90, 140, 170, 300],
+      key: 199,
       name: '通用-返回-逛看病买药频道',
       forcedTime: 60000,
       matchRoot: true,
@@ -3249,7 +3347,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [40, 50, 70, 71, 80, 90, 140, 160, 300],
+          preKeys: [40, 50, 70, 71, 80, 90, 140, 170, 300],
           key: 0,
           name: '半屏广告-×',
           actionDelay: 1000,
@@ -3260,7 +3358,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [20, 40, 50, 70, 71, 80, 90, 140, 160, 300],
+          preKeys: [20, 40, 50, 70, 71, 80, 90, 140, 170, 300],
           key: 1,
           name: '弹窗广告-×',
           position: {
@@ -3273,7 +3371,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [20, 40, 50, 70, 71, 80, 90, 140, 160, 300],
+          preKeys: [20, 40, 50, 70, 71, 80, 90, 140, 170, 300],
           key: 2,
           name: '弹窗广告-×<0',
           position: {
@@ -3286,7 +3384,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 1, 2, 20, 40, 90, 140, 160, 300],
+          preKeys: [0, 1, 2, 20, 40, 90, 140, 170, 300],
           key: 3,
           name: '逛看病买药频道-<-6s',
           action: 'back',
@@ -3343,7 +3441,7 @@ export default defineGkdApp({
     //26.11.03-26.12.31 健康守护
     //https://pro.m.jd.com/mall/active/22waCSVVgE7bZ2PNR8EcuphmZAHd/index.html
     {
-      key: 190,
+      key: 200,
       name: '健康守护-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -3352,14 +3450,7 @@ export default defineGkdApp({
       activityIds: ['.WebActivity'],
       rules: [
         {
-          key: 11,
-          name: '弹窗广告-×',
-          matches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)] - TextView <n View < View <n View <n [id^="bab_aid"] < WebView < *',
-          ],
-        },
-        {
-          key: 190,
+          key: 200,
           name: '去完成',
           actionDelay: 2000,
           matches: [
@@ -3370,8 +3461,8 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [190],
-          key: 12,
+          preKeys: [200],
+          key: 11,
           name: '添加药师微信-关闭页面',
           actionDelay: 6000,
           matches: [
@@ -3380,10 +3471,28 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 201,
+      name: '健康守护-弹窗广告',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.WebActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '弹窗-×',
+          matches: [
+            '@TextView[width=height][index=parent.childCount.minus(1)] - TextView <n View < View <n View <n [id^="bab_aid"] < WebView < *',
+          ],
+        },
+      ],
+    },
     //26.11.23-26.12.31 美的家电套购福利专区
     //https://pro.m.jd.com/mall/active/wszNtgGCK3HW3nVckCB9V5AUuy3/index.html
     {
-      key: 191,
+      key: 201,
       name: '美的8888-去搜索',
       forcedTime: 60000,
       matchRoot: true,
@@ -3442,7 +3551,7 @@ export default defineGkdApp({
     //26.12.17-26.12.25 年度精品盛典投票
     //https://pro.jd.com/mall/active/31sdUCJd5FfCbYvFMpWVjBjZ3orb/index.html
     {
-      key: 200,
+      key: 210,
       name: '年度精品盛典投票-去完成',
       forcedTime: 60000,
       matchRoot: true,
@@ -3451,7 +3560,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.babel.view.activity.BabelActivity'],
       rules: [
         {
-          key: 200,
+          key: 210,
           name: '去完成',
           actionDelay: 2000,
           matches: [
