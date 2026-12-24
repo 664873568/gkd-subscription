@@ -1153,13 +1153,20 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '半屏弹窗-×-放心借',
+          matches: [
+            '[name*="Image"] < View -n @[name*="Image"][width=height] < View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 2,
           name: '仍要关闭',
           matches: [
             '@[desc="仍要关闭"][clickable=true] < View <n View < View < View < View <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 2,
+          key: 3,
           name: '返回商户',
           actionDelay: 5000,
           matches: [
