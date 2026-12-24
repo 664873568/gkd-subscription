@@ -216,7 +216,8 @@ export default defineGkdApp({
         {
           key: 0,
           name: '点击领取',
-          matches: [
+          anyMatches: [
+            '@Button[text~=".*点击领取"][clickable=true] <n View < View <n View < View < View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup <n [id="android:id/content"]',
             '@[text="点击领取"] <n View + Button[text~=".*点击领取"][clickable=true] <n View <n View < View <n View < View < View < View <n View < WebView < * <n WebView < RelativeLayout < RelativeLayout < ViewGroup < [vid="tms_fragment_container"]',
           ],
         },
