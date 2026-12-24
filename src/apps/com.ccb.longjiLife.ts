@@ -25,7 +25,8 @@ export default defineGkdApp({
             '@ImageButton[clickable=true] <n View < View <n [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
             '@ImageButton[clickable=true] - View < View - TextView < View <n View < WebView < WebView < [vid="ll_web_layout"]',
             '@ImageButton[text="close.5ac1f7d1"][clickable=true] < AlertDialog <n [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
-            '[text="可点亮龙门石窟"] - [id="lottie"] < View < @View[clickable=true] <n View < [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
+            '[text~="可点亮.*"] - [id="lottie"] < View < @View[clickable=true] <n View < [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
+            'ImageButton - [text*="点亮"][clickable=true] <n View < View < View <n View < View < WebView < WebView < [vid="ll_web_layout"]',
           ],
         },
         {
@@ -57,9 +58,16 @@ export default defineGkdApp({
         },
         {
           key: 4,
-          name: '可点亮龙门石窟',
+          name: '可点亮*',
           matches: [
-            '[text="可点亮龙门石窟"] - [id="lottie"] < View < @View[clickable=true] <n View < [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
+            '[text~="可点亮.*"] - [id="lottie"] < View < @View[clickable=true] <n View < [id="app"] < View < WebView < WebView < [vid="ll_web_layout"]',
+          ],
+        },
+        {
+          key: 5,
+          name: '*点亮*',
+          matches: [
+            'ImageButton - [text*="点亮"][clickable=true] <n View < View < View <n View < View < WebView < WebView < [vid="ll_web_layout"]',
           ],
         },
       ],
