@@ -279,11 +279,11 @@ export default defineGkdApp({
         {
           preKeys: [20],
           key: 14,
-          name: '京东超市-1元疯抢-<',
+          name: '京东超市-搜索-<',
           action: 'back',
           actionDelay: 6000,
           matches: [
-            '@[text="027607807829bb6f"] < View[clickable=true] < View < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@Image[width=height] < View[width=height][clickable=true] < View < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
       ],
@@ -1169,6 +1169,9 @@ export default defineGkdApp({
           anyMatches: [
             '@[text="去浏览"] -3 [text="浏览5S以上，可获得"] <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
             '@[text~="去浏览|去关注|去加购|去玩儿|去观看"] <n View -n [text="赚更多汪贝"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[text="展开任务列表"] -n [text="赚更多汪贝"] < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
         },
         {
