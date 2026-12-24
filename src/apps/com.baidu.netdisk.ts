@@ -587,7 +587,7 @@ export default defineGkdApp({
             '@[text="领取"][clickable=true] -8 TextView <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
           ],
           excludeMatches: [
-            '@[text~="我知道了|开心收下"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+            '@[text~="开心收下|我知道了"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
           ],
         },
         {
@@ -609,6 +609,7 @@ export default defineGkdApp({
         },
         {
           key: 15,
+          name: '任务中心',
           actionDelay: 5000,
           matches: [
             '[text="任务中心"] < @View[clickable=true] < View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
@@ -634,14 +635,16 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '是',
           matches: [
             '@[text="是"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
           ],
         },
         {
           key: 1,
+          name: '开心收下|我知道了',
           matches: [
-            '@[text="开心收下"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
+            '@[text~="开心收下|我知道了"][clickable=true] -n TextView < View <n View <n [id="task-system-growth"] < WebView < * < [vid="content_webview"]',
           ],
         },
       ],
