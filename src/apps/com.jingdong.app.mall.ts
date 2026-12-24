@@ -3955,6 +3955,7 @@ export default defineGkdApp({
           key: 12,
           actionDelay: 5000,
           matches: [
+            '[id="bbf-page"] < View < View < WebView < * < FrameLayout < RelativeLayout < FrameLayout < LinearLayout <n RelativeLayout < RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
             '@[desc="返回"][clickable=true] < RelativeLayout <n RelativeLayout < RelativeLayout < RelativeLayout < LinearLayout <n RelativeLayout <n FrameLayout < LinearLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
