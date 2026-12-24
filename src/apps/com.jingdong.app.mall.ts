@@ -3492,7 +3492,7 @@ export default defineGkdApp({
     //26.11.23-26.12.31 美的家电套购福利专区
     //https://pro.m.jd.com/mall/active/wszNtgGCK3HW3nVckCB9V5AUuy3/index.html
     {
-      key: 201,
+      key: 202,
       name: '美的8888-去搜索',
       forcedTime: 60000,
       matchRoot: true,
