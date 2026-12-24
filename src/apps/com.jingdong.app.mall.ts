@@ -2888,13 +2888,6 @@ export default defineGkdApp({
         },
         {
           key: 11,
-          name: '展开更多任务',
-          matches: [
-            '@[text="展开更多任务"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-          ],
-        },
-        {
-          key: 12,
           name: '完成浏览-开心收下',
           matches: [
             '@[text="开心收下"] <n View <n View + [text="关闭"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
