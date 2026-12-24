@@ -814,7 +814,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 1,
+          key: 4,
           name: '弹窗-×-恭喜获得金币奖励 已膨胀*金币',
           matches: [
             '@TextView - [getChild(0).text~=".*领[0-9]{1,2}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
