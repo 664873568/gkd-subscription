@@ -415,6 +415,7 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
+          fastQuery: true,
           matches: [
             '@[desc="关闭按钮"][clickable=true] - [vid="poplayer_native_state_id"] < FrameLayout < [vid="poplayer_inner_view"]',
           ],
