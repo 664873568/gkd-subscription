@@ -477,6 +477,7 @@ export default defineGkdApp({
           excludeMatches: [
             '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout <n [id="android:id/content"]',
             '@RelativeLayout[childCount=1] - * < [id="android:id/content"]',
+            '@[text="正在浏览"] < View - * Image < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
         {
@@ -577,7 +578,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
       rules: [
         {
-          preKeys: [20, 60, 90, 140, 150, 151, 170, 200, 299, 300, 330],
+          preKeys: [20, 60, 90, 140, 151, 170, 200, 299, 300, 330],
           key: 13,
           action: 'back',
           actionDelay: 6000,
@@ -592,7 +593,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [80, 81, 110],
+          preKeys: [80, 81, 110, 150],
           key: 1,
           action: 'back',
           actionDelay: 11000,
@@ -724,7 +725,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20, 40, 90, 140, 150, 151, 170, 180, 200, 300, 330],
+          preKeys: [20, 40, 90, 140, 151, 170, 180, 200, 300, 330],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -758,7 +759,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [80, 81],
+          preKeys: [80, 81, 150],
           key: 2,
           action: 'back',
           actionDelay: 11000,
@@ -828,7 +829,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.Discovery.view.DiscoveryActivity'],
       rules: [
         {
-          preKeys: [20, 110, 140, 150, 170, 300, 320, 330],
+          preKeys: [20, 110, 140, 170, 300, 320, 330],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -846,7 +847,7 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [80],
+          preKeys: [80, 150],
           key: 2,
           action: 'back',
           actionDelay: 11000,
