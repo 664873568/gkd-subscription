@@ -146,7 +146,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 23, 27, 30, 33, 35, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140,
+        20, 23, 27, 30, 33, 35, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140,150,
         200, 210, 211, 220,
       ],
       key: 11,
@@ -172,7 +172,7 @@ export default defineGkdApp({
           activityIds: ['.bm.common.web.ui.WebFreeSizeActivity'],
         },
         {
-          preKeys: [0, 1, 20, 30, 40, 50, 70, 90, 120, 140, 200, 220],
+          preKeys: [0, 1, 20, 30, 40, 50, 70, 90, 120, 140,150, 200, 220],
           key: 1,
           action: 'back',
           matches: [
@@ -2434,7 +2434,85 @@ export default defineGkdApp({
         },
       ],
     },
-    //https://member.jr.jd.com/activity/gold-tree/
+    //26.12.24-27.01.01 白条送你跨年好礼
+    //https://show.jd.com/n/QwMWVE50ZrndKr0x/?pageKey=QwMWVE50ZrndKr0x
+    {
+      key: 150,
+      name: '白条送你跨年好礼-去完成',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.bm.common.web.ui.WebActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '赚礼物',
+          actionDelay: 1000,
+          matches: [
+            '@[text="赚礼物"][clickable=true] - [desc~="剩余拆礼次数：[1-9]次"] <n View <n View < View < View < View < WebView < * < [vid="webview"]',
+          ],
+          excludeMatches: [
+            '@[desc~="关闭列表|关闭结果"][clickable=true] <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
+        {
+          key: 150,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '@[text="去完成"][clickable=true] <n View -2 [text!~=".*(白条|金条).*"] <n View <n View <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
+        {
+          preKeys: [150],
+          key: 11,
+          name: '与鹅宝对话3次',
+          matches: [
+            '@TextView[clickable=true] < View - [text="内容由 AI 生成，仅供参考"] < View <n View <n View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
+        {
+          preKeys: [11],
+          key: 12,
+          name: '鹅宝AI-<',
+          actionDelay: 5000,
+          matches: [
+            '@[desc="back"] < View[clickable=true] + [text="鹅宝AI"] <n View < View <n View <n View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
+      ],
+    },
+    {
+      key: 151,
+      name: '白条送你跨年好礼-拆今日礼物',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['.bm.common.web.ui.WebActivity'],
+      rules: [
+        {
+          key: 0,
+          name: '拆今日礼物',
+          actionDelay: 1000,
+          matches: [
+            '@[desc~="剩余拆礼次数：[1-9]次"][clickable=true] <n View <n View < View < View < View < WebView < * < [vid="webview"]',
+          ],
+          excludeMatches: [
+            '@[desc="关闭结果"][clickable=true] <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
+            '@[text="去完成"][clickable=true] <n View -2 [text!~=".*(白条|金条).*"] <n View <n View <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '恭喜获得-×',
+          matches: [
+            '@[desc="关闭结果"][clickable=true] -n [text="恭喜获得"] < AlertDialog < View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
+      ],
+    },
     //26.12.31 看视频 赚现金
     //https://u.jr.jd.com/downloadApp/index.html?jumpUrl=https://content.jr.jd.com/shareProject/shortVideo/vertical/index.html?contentId=824242245632133120
     //做任务赚金币
