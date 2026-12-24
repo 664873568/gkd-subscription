@@ -565,8 +565,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 110, 140,150,151, 170, 200, 299, 300,
-        330,
+        20, 30, 40, 50, 60, 70, 71, 80, 81, 90, 110, 140, 150, 151, 170, 200,
+        299, 300, 330,
       ],
       key: 13,
       name: '通用-返回-商品页',
@@ -577,7 +577,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.productdetail.ProductDetailActivity'],
       rules: [
         {
-          preKeys: [20, 60, 90, 140,150,151, 170, 200, 299, 300, 330],
+          preKeys: [20, 60, 90, 140, 150, 151, 170, 200, 299, 300, 330],
           key: 13,
           action: 'back',
           actionDelay: 6000,
@@ -708,7 +708,8 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        20, 40, 50, 70, 71, 80, 81, 90, 140,150,151, 160, 170, 180, 200, 300, 330,
+        20, 40, 50, 70, 71, 80, 81, 90, 140, 150, 151, 160, 170, 180, 200, 300,
+        330,
       ],
       key: 15,
       name: '通用-返回-活动会场页-长',
@@ -723,7 +724,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [20, 40, 90, 140,150,151, 170, 180, 200, 300, 330],
+          preKeys: [20, 40, 90, 140, 150, 151, 170, 180, 200, 300, 330],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -817,7 +818,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [20, 50, 70, 80, 110, 140,150, 160, 170, 300, 320, 330],
+      scopeKeys: [20, 50, 70, 80, 110, 140, 150, 160, 170, 300, 320, 330],
       key: 16,
       name: '通用-返回-看视频|看小说',
       forcedTime: 60000,
@@ -827,7 +828,7 @@ export default defineGkdApp({
       activityIds: ['com.jd.lib.Discovery.view.DiscoveryActivity'],
       rules: [
         {
-          preKeys: [20, 110, 140,150, 170, 300, 320, 330],
+          preKeys: [20, 110, 140, 150, 170, 300, 320, 330],
           key: 0,
           action: 'back',
           actionDelay: 6000,
@@ -874,7 +875,7 @@ export default defineGkdApp({
       ],
     },
     {
-      scopeKeys: [30, 80, 110, 140, 150,160, 170, 300, 313],
+      scopeKeys: [30, 80, 110, 140, 150, 160, 170, 300, 313],
       key: 17,
       name: '通用-返回-看直播',
       forcedTime: 60000,
