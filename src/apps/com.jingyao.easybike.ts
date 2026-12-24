@@ -107,65 +107,206 @@ export default defineGkdApp({
         },
       ],
     },
-    //[id="welfare_surprise_tasks"]
+    //[id="welfare_surprise_tasks"]-限时薅羊毛|玩游戏赚奖励金
+    //[id="welfare_advertisement_video"]-看视频赚奖励金
+    //[id="welfare_task"]-做任务赚奖励金
     {
       key: 11,
-      name: '奖励金-限时薅羊毛',
+      name: '奖励金-赚奖励金',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
+      activityIds: [
+        'com.alipay.mobile.nebulacore.ui.H5Activity',
+        'com.hellobike.bundlelibrary.web.WebActivity',
+      ],
       rules: [
         {
           key: 0,
-          name: '去浏览',
+          name: '去领取',
           actionDelay: 2000,
-          matches: [
-            '@[text="去浏览"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          anyMatches: [
+            '@[text="去领取"] <n View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="去领取"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="去领取"] <n View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="去领取"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View <n WebView < WebView < [vid="web_layout"]',
             'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text="领奖励"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="领奖励"] <n View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="领奖励"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
         {
           key: 1,
-          name: '领任务',
+          name: '去浏览',
           actionDelay: 2000,
           matches: [
-            '[text="领任务"] <n @View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="去浏览"] <n View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="去浏览"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="去浏览"] <n View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="去浏览"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View <n WebView < WebView < [vid="web_layout"]',
             'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="去浏览|领奖励"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="去领取|领奖励"] <n View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="去领取|领奖励"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="去领取|领奖励"] <n View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="去领取|领奖励"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
         {
           key: 2,
-          name: '领奖励',
+          name: '去完成',
           actionDelay: 2000,
-          matches: [
-            '@[text="领奖励"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          anyMatches: [
+            '@[text="去完成"] <n View[clickable=true] < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="去完成"] <n View[clickable=true] < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="去完成"] <n View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="去完成"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View <n WebView < WebView < [vid="web_layout"]',
             'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="去浏览|去领取|领奖励"] <n View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="去浏览|去领取|领奖励"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="去浏览|去领取|领奖励"] <n View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="去浏览|去领取|领奖励"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '领任务',
+          actionDelay: 2000,
+          anyMatches: [
+            '@[text="领任务"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="领任务"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="领任务"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="领任务"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+          excludeMatches: [
+            '[text~="还有.*个任务"] < @View[clickable=true] <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '[text~="还有.*个任务"] < @View[clickable=true] <n [id="welfare_task"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+        },
+        {
+          key: 4,
+          name: '看视频',
+          actionDelay: 2000,
+          anyMatches: [
+            '@[text="看视频"][clickable=true] <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="看视频"][clickable=true] <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+          excludeMatches: [
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+        },
+        {
+          key: 5,
+          name: '领奖励',
+          actionDelay: 2000,
+          anyMatches: [
+            '@[text="领奖励"] <n View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="领奖励"] <n View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="领奖励"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+          excludeMatches: [
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          ],
+        },
+        {
+          preKeys: [2],
+          key: 6,
+          name: '浏览租车列表页10s',
+          action: 'back',
+          actionDelay: 11000,
+          matches: [
+            '@[vid="h5_tv_nav_back_to_home"][clickable=true] < RelativeLayout <n LinearLayout < FrameLayout <n RelativeLayout < RelativeLayout <n RelativeLayout <n FrameLayout < [id="android:id/content"]',
+          ],
+          activityIds: [
+            'com.mpaas.mriver.integration.MriverActivityBase$SingletonActivity',
+          ],
+        },
+        {
+          key: 7,
+          name: '浏览微博3篇博文任务',
+          actionDelay: 3000,
+          matches: [
+            '[text="微博客户端"][vid="title"] < LinearLayout -n @[vid="left_img"][clickable=true] < RelativeLayout < RelativeLayout < [vid="rl_bar"]',
+          ],
+          activityIds: [
+            'com.hellobike.bundlelibrary.web.WebActivity',
+            'com.hellobike.bundlelibrary.web.WebThirdHttpActivity',
+            'com.hellobike.advertbundle.webview.AdvWebActivity',
+          ],
+        },
+        {
+          preKeys: [2],
+          key: 8,
+          name: '邀好友狂赚奖励金',
+          actionDelay: 5000,
+          matches: [
+            '[text=""] < @[desc="返回"][clickable=true] < RelativeLayout < LinearLayout < FrameLayout < RelativeLayout <n [vid="h5_fragment"]',
+          ],
+        },
+        {
+          key: 9,
+          name: '花2分钱，得400奖励金',
+          actionDelay: 5000,
+          matches: [
+            '@TextView < View < View <n [id="mf-app"] < WebView < WebView < [vid="web_layout"]',
+            '[vid="top_center_llt"] - @[vid="left_img"][clickable=true] < [vid="main_rlt"] < [vid="top_bar"] < [vid="rl_bar"]',
+          ],
+        },
+        {
+          key: 10,
+          name: '还有*个任务-﹀',
+          anyMatches: [
+            '[text~="还有.*个任务"] < @View[clickable=true] <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '[text~="还有.*个任务"] < @View[clickable=true] <n [id="welfare_task"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
       ],
     },
     {
       key: 12,
-      name: '奖励金-限时薅羊毛-观看10秒广告领奖励金',
+      name: '奖励金-观看10秒广告领奖励金',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -184,6 +325,7 @@ export default defineGkdApp({
             '@[text="去浏览"][vid="btnTaskAction"] <n FrameLayout <n RelativeLayout <n RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View <n WebView < WebView < [vid="web_layout"]',
             'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
@@ -212,26 +354,26 @@ export default defineGkdApp({
           matches: [
             '@[text="取消"][clickable=true] < LinearLayout < ScrollView - * [text$="已安装完成，是否立即打开？"]',
           ],
-          activityIds: ['null'],
         },
       ],
     },
     {
       key: 13,
-      name: '奖励金-限时薅羊毛-红包雨',
+      name: '奖励金-红包雨',
       forcedTime: 60000,
       matchRoot: true,
       resetMatch: 'activity',
       activityIds: [
         'com.alipay.mobile.nebulacore.ui.H5Activity',
-        'com.qq.e.ads.PortraitADActivity',
+        'com.hellobike.bundlelibrary.web.WebActivity',
       ],
       rules: [
         {
           key: 0,
           name: '接红包',
-          matches: [
-            'Image < @View[clickable=true] < View - [text~="剩余时间.*秒"] < View < View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+          anyMatches: [
+            'Image < @View[clickable=true] <n View - [text~="剩余时间.*秒"] < View < View <n View < View <n WebView < WebView < [vid="web_layout"]',
+            'Image < @View[clickable=true] <n View - [text~="剩余时间.*秒"] < View < View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
         {
@@ -252,182 +394,9 @@ export default defineGkdApp({
         },
       ],
     },
-    //[id="welfare_advertisement_video"]
     {
       key: 14,
-      name: '奖励金-看视频赚奖励金',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
-      rules: [
-        {
-          key: 0,
-          name: '看视频',
-          actionDelay: 2000,
-          matches: [
-            '@[text="看视频"][clickable=true] -n [text="看视频赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-          excludeMatches: [
-            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|领奖励"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-        },
-      ],
-    },
-    //[id="welfare_task"]
-    {
-      key: 15,
-      name: '奖励金-做任务赚奖励金',
-      forcedTime: 60000,
-      matchRoot: true,
-      matchDelay: 1000,
-      resetMatch: 'activity',
-      activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
-      rules: [
-        {
-          key: 0,
-          name: '去浏览',
-          actionDelay: 2000,
-          anyMatches: [
-            '@[text="去浏览"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text="去浏览"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-          excludeMatches: [
-            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|领奖励"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="去领取|领奖励"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="去领取|领奖励"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="去领取|领奖励"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="去领取|领奖励"] <n View <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-        },
-        {
-          key: 1,
-          name: '去完成',
-          actionDelay: 2000,
-          anyMatches: [
-            '@[text="去完成"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text="去完成"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text="去完成"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text="去完成"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-          excludeMatches: [
-            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|领奖励"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="去浏览|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="去浏览|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="去浏览|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="去浏览|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-        },
-        {
-          key: 2,
-          name: '领任务',
-          actionDelay: 2000,
-          anyMatches: [
-            '@[text="领任务"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text="领任务"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text="领任务"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text="领任务"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-          excludeMatches: [
-            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|领奖励"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-        },
-        {
-          preKeys: [2],
-          key: 3,
-          name: '浏览租车列表页10s',
-          action: 'back',
-          actionDelay: 11000,
-          matches: [
-            '@[vid="h5_tv_nav_back_to_home"][clickable=true] < RelativeLayout <n LinearLayout < FrameLayout <n RelativeLayout < RelativeLayout <n RelativeLayout <n FrameLayout < [id="android:id/content"]',
-          ],
-          activityIds: [
-            'com.mpaas.mriver.integration.MriverActivityBase$SingletonActivity',
-          ],
-        },
-        {
-          key: 4,
-          name: '浏览微博3篇博文任务',
-          actionDelay: 2000,
-          matches: [
-            '[text="微博客户端"][vid="title"] < [vid="top_center_llt"] - @[vid="left_img"][clickable=true] < [vid="main_rlt"] < [vid="top_bar"] < [vid="rl_bar"]',
-          ],
-          activityIds: [
-            'com.hellobike.bundlelibrary.web.WebActivity',
-            'com.hellobike.advertbundle.webview.AdvWebActivity',
-          ],
-        },
-        {
-          preKeys: [2],
-          key: 5,
-          name: '邀好友狂赚奖励金',
-          actionDelay: 5000,
-          matches: [
-            '[text=""] < @[desc="返回"][clickable=true] < RelativeLayout < LinearLayout < FrameLayout < RelativeLayout <n [vid="h5_fragment"]',
-          ],
-        },
-        {
-          key: 6,
-          name: '花2分钱，得400奖励金',
-          actionDelay: 5000,
-          matches: [
-            '@TextView < View < View <n [id="mf-app"] < WebView < WebView < [vid="web_layout"]',
-            '[vid="top_center_llt"] - @[vid="left_img"][clickable=true] < [vid="main_rlt"] < [vid="top_bar"] < [vid="rl_bar"]',
-          ],
-          activityIds: ['com.hellobike.bundlelibrary.web.WebActivity'],
-        },
-        {
-          key: 7,
-          name: '去领取|领奖励',
-          actionDelay: 2000,
-          anyMatches: [
-            '@[text~="去领取|领奖励"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="去领取|领奖励"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="去领取|领奖励"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="去领取|领奖励"] <n View <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-          excludeMatches: [
-            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-        },
-        {
-          key: 11,
-          name: '还有*个任务-﹀',
-          matches: [
-            '[text~="还有.*个任务"] < @View[clickable=true] <n [id="welfare_task"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-          ],
-        },
-      ],
-    },
-    {
-      key: 16,
-      name: '奖励金-做任务赚奖励金-每日领取吃饭补贴|每日领取睡觉补贴',
+      name: '奖励金-每日领取(吃饭|睡觉)补贴',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -461,30 +430,34 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 17,
-      name: '奖励金-做任务赚奖励金-点一点 领金币',
+      key: 15,
+      name: '奖励金-点一点 领金币',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.hellobike.bundlelibrary.web.WebActivity'],
+      activityIds: [
+        'com.alipay.mobile.nebulacore.ui.H5Activity',
+        'com.hellobike.bundlelibrary.web.WebActivity',
+      ],
       rules: [
         {
           key: 0,
           name: '点一点 领金币',
           actionDelay: 2000,
           anyMatches: [
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text~="点一点.*"] - TextView < @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text~="点一点.*"] - TextView < @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text~="点一点.*"] <n @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text~="点一点.*"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text~="点一点.*"] - TextView < @View[clickable=true] < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text~="点一点.*"] - TextView < @View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text~="点一点.*"] <n @View[clickable=true] < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text~="点一点.*"] <n @View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
-            '@[text="看视频"][clickable=true] -n [text="看视频赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="看视频"][clickable=true] <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="看视频"][clickable=true] <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
         {
@@ -587,13 +560,17 @@ export default defineGkdApp({
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
+      activityIds: [
+        'com.alipay.mobile.nebulacore.ui.H5Activity',
+        'com.hellobike.bundlelibrary.web.WebActivity',
+      ],
       rules: [
         {
           key: 0,
           name: '点击领',
           actionDelay: 2000,
-          matches: [
+          anyMatches: [
+            'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View <n WebView < WebView < [vid="web_layout"]',
             'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
@@ -635,10 +612,12 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="看视频"][clickable=true] <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="看视频"][clickable=true] <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
       ],
@@ -683,10 +662,10 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 2,
-          name: '半屏弹窗-×-立即下载',
+          name: '半屏弹窗-×-立即下载|下载游戏',
           actionDelay: 6000,
           matches: [
-            '[text="立即下载"] - View < @FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
+            '[text~="立即下载|下载游戏"] - View < @FrameLayout < FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
             'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < FrameLayout < [id="android:id/content"]',
           ],
         },
@@ -711,34 +690,37 @@ export default defineGkdApp({
     //游戏中心
     {
       key: 20,
-      name: '奖励金-做任务赚奖励金-玩游戏3分钟领奖励金',
+      name: '奖励金-玩游戏 *领*奖励金',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.alipay.mobile.nebulacore.ui.H5Activity'],
+      activityIds: [
+        'com.alipay.mobile.nebulacore.ui.H5Activity',
+        'com.hellobike.bundlelibrary.web.WebActivity',
+      ],
       rules: [
         {
           key: 0,
           name: '玩游戏',
           actionDelay: 2000,
           anyMatches: [
-            '[text="玩游戏"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '[text="玩游戏"] <n @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '[text="玩游戏"] <n @View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '[text="玩游戏"] <n @View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
           excludeMatches: [
             'Image < View - Image < @View[clickable=true] < [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             'TextView[index=parent.childCount.minus(1)] - @View < View - View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
             '@[text$="close_popup"][clickable=true] <n View < View <n [id="treasure_box_float"] <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|领奖励"] <n View[clickable=true] -n [text="限时薅羊毛"] < View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text="看视频"][clickable=true] -n [text="看视频赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < @View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < @View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
-            '@[text="领奖励"] <n View[clickable=true] <n View <n View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text="领奖励"] <n View[clickable=true] <n View <n View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="看视频"][clickable=true] <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="看视频"][clickable=true] <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] <n View < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] -n [text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] - TextView < View[clickable=true] < View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] <n View < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text~="领任务|去浏览|去完成|去领取|领奖励"] - [getChild(0).text!~="同程.*|点一点.*|花.*|.*订单|电商.*"] <n View[clickable=true] < View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View <n View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View <n View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
         {
@@ -747,7 +729,8 @@ export default defineGkdApp({
           name: '退出-⊙',
           action: 'back',
           actionDelay: 180000,
-          matches: [
+          anyMatches: [
+            '@[vid="game_autonym_close_iv"][clickable=true] < LinearLayout < [vid="autonmy_pop_cl"]',
             '@[vid="float_close"] < ViewGroup <n LinearLayout < RelativeLayout < [vid="float_change_view"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['com.chengle.lib.game.web.WebGameActivity'],
@@ -756,6 +739,7 @@ export default defineGkdApp({
           preKeys: [1],
           key: 2,
           anyMatches: [
+            '@[text="退出游戏"][vid="game_autonym_exit_exit_tv"][clickable=true] < ViewGroup -n [vid="game_autonym_exit_close_iv"]',
             '@[text="不用了，退出游戏"][vid="stay_exit"][clickable=true] -n [text="尝试下这些游戏吧～"][vid="stay_title"] < LinearLayout < [id="android:id/content"]',
             '@[text="评完啦 ，退出游戏"][vid="rate_sure"][clickable=true] -n [text="快给这款游戏评个分吧～告诉其他骑行侠"][vid="rate_title"] < LinearLayout < [id="android:id/content"]',
           ],
@@ -780,8 +764,8 @@ export default defineGkdApp({
           key: 5,
           name: '领奖励',
           anyMatches: [
-            '@[text="领奖励"] <n View[clickable=true] <n View <n View < View -n [text="做任务赚奖励金"] < View <n View <n View <n WebView < WebView < [vid="web_layout"]',
-            '@[text="领奖励"] <n View[clickable=true] <n View <n View < View -n [text="做任务赚奖励金"] < View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View <n View < View <n View <n View <n View <n WebView < WebView < [vid="web_layout"]',
+            '@[text="领奖励"] <n View[clickable=true] <n View <n View < View <n View <n View <n View < View <n WebView < WebView <n FrameLayout < [vid="h5_pc_container"]',
           ],
         },
       ],
@@ -815,7 +799,8 @@ export default defineGkdApp({
           name: '退出-⊙',
           action: 'back',
           actionDelay: 60000,
-          matches: [
+          anyMatches: [
+            '@[vid="game_autonym_close_iv"][clickable=true] < LinearLayout < [vid="autonmy_pop_cl"]',
             '@[vid="float_close"] < ViewGroup <n LinearLayout < RelativeLayout < [vid="float_change_view"][clickable=true] <n RelativeLayout < [id="android:id/content"]',
           ],
           activityIds: ['com.chengle.lib.game.web.WebGameActivity'],
@@ -824,6 +809,7 @@ export default defineGkdApp({
           preKeys: [1],
           key: 2,
           anyMatches: [
+            '@[text="退出游戏"][vid="game_autonym_exit_exit_tv"][clickable=true] < ViewGroup -n [vid="game_autonym_exit_close_iv"]',
             '@[text="不用了，退出游戏"][vid="stay_exit"][clickable=true] -n [text="尝试下这些游戏吧～"][vid="stay_title"] < LinearLayout < [id="android:id/content"]',
             '@[text="评完啦 ，退出游戏"][vid="rate_sure"][clickable=true] -n [text="快给这款游戏评个分吧～告诉其他骑行侠"][vid="rate_title"] < LinearLayout < [id="android:id/content"]',
           ],
@@ -1268,10 +1254,10 @@ export default defineGkdApp({
       resetMatch: 'activity',
       rules: [
         {
-          name: '二级广告页-×-快应用',
+          name: '二级广告页-×|<',
           actionDelay: 5000,
           matches: [
-            'TextView - ImageView[width=height][clickable=true] < RelativeLayout < [id="android:id/action_bar"]',
+            'TextView - @ImageView[width=height][clickable=true] < RelativeLayout < [id="android:id/action_bar"]',
           ],
           activityIds: ['com.sigmob.sdk.base.common.PortraitAdActivity'],
         },
