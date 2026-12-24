@@ -106,13 +106,21 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '恭喜获得(金币|任务)奖励-弹窗-×',
-          matches: [
-            '@TextView[index=parent.childCount.minus(1)] -n [text~="恭喜获得(金币|任务)奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+          name: '弹窗-×-恭喜获得*奖励',
+          anyMatches: [
+            '@TextView[index=parent.childCount.minus(1)] -n [text="恭喜获得金币奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView[index=parent.childCount.minus(1)] -n [getChild(0).text="恭喜获得任务奖励"] < View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
+          name: '弹窗-×-*金币已到账',
+          matches: [
+            '@TextView[index=parent.childCount.minus(1)] -n [text~=".*金币已到账"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 3,
           name: '浏览APP返回页-<',
           actionDelay: 3000,
           anyMatches: [
@@ -160,7 +168,7 @@ export default defineGkdApp({
         },
         {
           key: 2,
-          name: '我知道了-×',
+          name: '弹窗-×-我知道了',
           matches: [
             '[text="我知道了"] < @View <n View <n View <n View <n View < View <n WebView < WebView < [vid="frameLayout1"]',
           ],
@@ -220,6 +228,7 @@ export default defineGkdApp({
             '@[text~="去签到|去完成"][clickable=true] -n [text="今日打卡任务"] <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
           excludeMatches: [
+            '@[desc="关闭"][clickable=true] < View <n View < View < View <n WebView < WebView < [vid="frameLayout1"]',
             '@[text="任务换一换"][clickable=true] -2 View[text~="去(淘宝逛逛领福利红包|支付宝点商品赚现金).*"] -n [text="今日打卡任务"] <n View <n View < View < View < WebView < WebView < [vid="frameLayout1"]',
           ],
         },
@@ -785,23 +794,30 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '(*领|膨胀到)*金币',
+          name: '弹窗-×-恭喜获得*金币-(*领|膨胀到)*金币',
           matches: [
             '@[text~="(.*领|膨胀到)[0-9]{3,}金币"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 2,
-          name: '恭喜获得金币奖励 已膨胀*金币-开心收下',
+          name: '弹窗-×-恭喜获得金币奖励 已膨胀*金币-开心收下',
           matches: [
             '@[text="开心收下"] < View <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
         {
           key: 3,
-          name: '*领*金币-×',
+          name: '弹窗-×-恭喜获得金币奖励 已膨胀*金币-*领*金币',
           matches: [
-            '@TextView - [getChild(0).text~=".*领[0-9]{2,}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+            '@TextView - [getChild(0).text~=".*领[0-9]{3,}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '弹窗-×-恭喜获得金币奖励 已膨胀*金币',
+          matches: [
+            '@TextView - [getChild(0).text~=".*领[0-9]{1,2}金币"] <n View < View < AlertDialog <n View <n WebView < WebView < [vid="frameLayout1"]',
           ],
         },
       ],
@@ -1673,6 +1689,7 @@ export default defineGkdApp({
           name: '*放弃领*奖',
           anyMatches: [
             '@[text="是"][clickable=true] < View - [text="是否放弃领奖？"] < AlertDialog <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="关闭广告"][clickable=true] -n [text="要放弃领取奖励吗？"] < View <n WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '@[text="关闭广告"][clickable=true] -n [text="要放弃领取奖励吗？"] < AlertDialog <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
@@ -1684,6 +1701,7 @@ export default defineGkdApp({
             '@[id="close_btn"][clickable=true] <n View <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
           excludeMatches: [
+            '@[text$="跳过"][id="close_btn"][clickable=true] -n [text~=".*s后获取奖励"] <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
             '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
         },
