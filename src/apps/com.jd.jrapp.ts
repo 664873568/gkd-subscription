@@ -1192,6 +1192,7 @@ export default defineGkdApp({
             '[text="领奖"] < @[desc="领奖"][clickable=true] <n View <n View < View < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
             '[text="领奖"] < @[desc="领奖"][clickable=true] <n View <n View < View < View < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
             'TextView - @TextView[clickable=true] -n [text="从京东信誉分频道 进游戏"] < View < View < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@[desc="Close modal"][index=parent.childCount.minus(1)][clickable=true] <n AlertDialog < View <n View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -2867,7 +2868,7 @@ export default defineGkdApp({
         },
       ],
     },
-    //东东养宠
+    //26.07.24-26.12.31 东东养宠
     //https://u.jr.jd.com/uc-fe-wxgrowing/pet-planet/
     {
       scopeKeys: [20],
