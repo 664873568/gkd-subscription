@@ -153,5 +153,22 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 41,
+      name: '版本提示升级-"取消',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      matchTime: 10000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="取消"][vid="upgrade_cancel"][clickable=true] < LinearLayout -n [text="点击勾选后，当前版本不再提示升级。"][vid="upgrade_reject"] <n LinearLayout <n RelativeLayout < FrameLayout < FrameLayout + LinearLayout > [id="android:id/content"]',
+          ],
+          activityIds: ['com.jd.health.react.JDReactMainActivity'],
+        },
+      ],
+    },
   ],
 });
