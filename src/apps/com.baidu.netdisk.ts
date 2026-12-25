@@ -1875,9 +1875,150 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-.platform.business.incentive.advertise.ui.Advertise*
+    //看视频-com.sigmob.sdk.base.common.PortraitAdActivity
     {
       key: 140,
+      name: '看视频-跳过-×-sigmob',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.sigmob.sdk.base.common.PortraitAdActivity',
+        'com.athena.sdk.core.stub.StubActivitySingleTask2_TL_Behind',
+      ],
+      rules: [
+        {
+          key: 0,
+          name: '(浏览|试玩|再玩)*秒(领取奖励|提前领奖)',
+          anyMatches: [
+            '[text="aperture"] - TextView < @View[clickable=true] <n View < View < View <n View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '[text="aperture"] - TextView < @View[clickable=true] <n View < View < View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[id="close_btn"][clickable=true] - [text="已获得奖励"] <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '点击体验 立刻获取奖励',
+          actionDelay: 1000,
+          matches: [
+            '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@TextView[index=parent.childCount.minus(1)] <n View <n View <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~=".*秒领取奖励"] <n View  < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="继续任务"][clickable=true] <n View < View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="跳过"][clickable=true] - [text="已获得奖励"] <n View < View < View < View < WebView < WebView <n FrameLayout < RelativeLayout < [id="android:id/content"]', //*s后获取奖励
+            '@[text="跳过"][clickable=true] - [text="已获得奖励"] <n View < View < View < View < View < View < WebView < WebView <n FrameLayout < RelativeLayout < [id="android:id/content"]', //*s后获取奖励
+            '@[id="close_btn"][clickable=true] - [text="已获得奖励"] <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]', //*s
+            '@[id="close_btn"][clickable=true] -n [getChild(1).text="已获得奖励"] < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]', //浏览|试玩|再玩*秒领取奖励
+          ],
+        },
+        {
+          key: 2,
+          name: '继续播放视频内容',
+          matches: [
+            '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="继续播放视频内容"][clickable=true] - [id="lottie-container"] < View < View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~=".*秒领取奖励"] <n View  < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text~=".*s后获取奖励"][clickable=true] <n View < View < View <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '[text="aperture"] - TextView < @View[clickable=true] <n View < View < View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 3,
+          name: '已获得奖励-跳过',
+          anyMatches: [
+            '@[text="跳过"][clickable=true] - [text="已获得奖励"] <n View < View < View < View < WebView < WebView <n FrameLayout < RelativeLayout < [id="android:id/content"]', //*s后获取奖励
+            '@[text="跳过"][clickable=true] - [text="已获得奖励"] <n View < View < View < View < View < View < WebView < WebView <n FrameLayout < RelativeLayout < [id="android:id/content"]', //*s后获取奖励
+            '@[text="跳过"][clickable=true] <n [id="close_btn"][clickable=true] - [text="已获得奖励"] <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]', //*s后获取奖励
+            '@[id="close_btn"][clickable=true] - [text="已获得奖励"] <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]', //*s
+            '@[id="close_btn"][clickable=true] -n [getChild(1).text="已获得奖励"] < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]', //浏览|试玩|再玩*秒领取奖
+            '@[text$="跳过"][id="close_btn"][clickable=true] - [text="奖励已下发"] <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]', //*s后获取奖励励
+          ],
+        },
+        {
+          key: 4,
+          name: '恭喜获得奖励-×',
+          matches: [
+            '@[id="close_btn"][clickable=true] <n View <n View < View <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[text~=".*s后获取奖励"][clickable=true] <n View < View < View <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '[text$="跳过"][id="close_btn"] -n @[text="点击领取奖励"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]', //点击体验 立刻获取奖励
+          ],
+        },
+        {
+          key: 5,
+          name: '恭喜获得奖励-×-反馈',
+          matches: [
+            '[text="反馈"][id="feed"] - @TextView[clickable=true] < View < View < View < WebView < WebView <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 6,
+          name: '立即参与-×',
+          matches: [
+            '@[id="close_btn"][clickable=true] <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 7,
+          name: '下载并安装领取奖励-跳过',
+          matches: [
+            '@[text="跳过"][clickable=true] <n [id="close_btn"] <n View +n * [text="下载并安装领取奖励" || text="立即下载"]',
+          ],
+          excludeMatches: [
+            '@[text="是"][clickable=true] < View - [text="是否放弃领奖？"] < AlertDialog <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="关闭广告"][clickable=true] -n [text="要放弃领取奖励吗？"] < AlertDialog <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 8,
+          name: '*放弃领*奖',
+          anyMatches: [
+            '@[text="是"][clickable=true] < View - [text="是否放弃领奖？"] < AlertDialog <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="关闭广告"][clickable=true] -n [text="要放弃领取奖励吗？"] < View <n WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[text="关闭广告"][clickable=true] -n [text="要放弃领取奖励吗？"] < AlertDialog <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 9,
+          name: '立即下载-×',
+          anyMatches: [
+            '@[id="close_btn"][clickable=true] <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[id="close_btn"][clickable=true] <n View <n View <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+          excludeMatches: [
+            '@[id="close_btn"][clickable=true] -n [text~=".*s后获取奖励"] <n View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '@[id="close_btn"][clickable=true] -n [text~=".*s后获取奖励"] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+            '[text="跳过"] -n [text~="[0-9]+"] < @[id="close_btn"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 10,
+          name: '立即下载|立即查看-×',
+          matches: [
+            '@TextView[clickable=true] - [text="反馈"] <n View < View < WebView < WebView < FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 11,
+          name: '*s后获取奖励',
+          matches: [
+            '[text="直达试玩免看视频"] <n @View[clickable=true] < [id="close_btn"] <n View < View < View <n View < WebView < WebView < FrameLayout <n FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    //看视频-.platform.business.incentive.advertise.ui.Advertise*
+    {
+      key: 150,
       name: '看视频-关闭广告',
       forcedTime: 60000,
       matchRoot: true,
