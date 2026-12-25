@@ -109,12 +109,12 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 2,
-          name: '继续逛逛',
+          key: 1,
+          name: '正在跳转......',
           action: 'back',
           actionDelay: 5000,
           matches: [
-            '[id="imk2TipsWraper"] <n WebView < * < [vid="webview"] < [vid="web_all"] <n * @Button[clickable=true] < [vid="common_webview_navbar_left"]',
+            '[text="正在跳转......"] <n View < WebView < * < [vid="webview"] < [vid="web_all"] <n * @Button[clickable=true] < [vid="common_webview_navbar_left"]',
           ],
         },
         {
@@ -128,6 +128,13 @@ export default defineGkdApp({
         },
         {
           key: 4,
+          action: 'back',
+          matches: [
+            '@[getChild(0).text="返回上级页面"][clickable=true] - [getChild(0).getChild(1).getChild(0).text="abnormal"]',
+          ],
+        },
+        {
+          key: 5,
           name: '京东健康-限时福利',
           action: 'back',
           actionDelay: 2000,
@@ -136,10 +143,11 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 5,
+          key: 6,
+          name: '快来下载京东APP-继续逛逛',
           action: 'back',
           matches: [
-            '@[getChild(0).text="返回上级页面"][clickable=true] - [getChild(0).getChild(1).getChild(0).text="abnormal"]',
+            '[text="点击极速下载"] - @[text="继续逛逛"][clickable=true] < View -n [text="快来下载京东APP"] < View < View < View <n [id^="bab_aid"] < WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -199,7 +207,7 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 20, 23, 27, 30, 33, 35, 40, 50, 70, 90, 120, 200, 210, 211, 220,
+            0, 20, 23, 27, 30, 33, 35, 40, 50, 70, 90, 120,150, 200, 210, 211, 220,
           ],
           key: 4,
           actionDelay: 5000,
@@ -211,6 +219,25 @@ export default defineGkdApp({
             'TextView[text~="浏览完成|正在浏览|浏览页面.*完成任务|浏览.*秒|.*返回.*|京东验证"]',
           ],
         },
+      ],
+    },
+    {
+      scopeKeys: [20, 30, 35, 40, 50, 70, 90, 120, 200, 210, 220],
+      key: 12,
+      name: '通用-返回-其他',
+      forcedTime: 60000,
+      matchRoot: true,
+      resetMatch: 'activity',
+      activityIds: [
+        '.bm.common.container.ui.BaseContainerActivity',
+        '.bm.common.web.ui.WebActivity',
+        '.bm.common.web.ui.WebFreeSizeActivity',
+        '.bm.common.web.ui.landscape.WebLandscapeActivity',
+        '.bm.jrv8.JRCustomDyPageActivity',
+        '.bm.sh.jm.video.ui.VibratoActivity',
+        '.bm.mainbox.main.finance.ui.WealthV3SingleChannelActivity',
+      ],
+      rules: [
         {
           preKeys: [20, 30, 35, 40, 50, 70, 90, 120, 200, 210, 220],
           key: 5,
@@ -225,33 +252,14 @@ export default defineGkdApp({
             'TextView - @TextView < View <n View < View < View < View <n View < WebView < * < [vid="webview"]', //浏览基金圈 结交同路人
             'TextView - @Button[clickable=true] < View < View < [id="root"] < WebView < * < [vid="webview"]', //现金抽抽乐
             'TextView - @TextView[clickable=true] < View < View < [id="joyai-root"] < View < WebView < * < [vid="webview"]', //逛测财运智能体
-            '@View[index=parent.childCount.minus(1)] < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东秒杀
             '@ImageView[width=height][clickable=true] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n SlideFrameLayout < [id="android:id/content"]', //看社区达人
+            'TextView - @TextView[clickable=true] < View < View < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东图书
             'TextView[clickable=true] - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //逛家电家居频道
+            '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]',//逛逛理财频道领黄金豆
           ],
           excludeMatches: [
             'TextView[text~="浏览完成|正在浏览|浏览页面.*完成任务|浏览.*秒|.*返回.*|京东验证"]',
             '@Button[clickable=true] < [vid="common_webview_navbar_left"]',
-          ],
-        },
-      ],
-    },
-    {
-      scopeKeys: [200],
-      key: 17,
-      name: '通用-返回-逛逛理财频道领黄金豆',
-      forcedTime: 60000,
-      matchRoot: true,
-      resetMatch: 'activity',
-      activityIds: [
-        '.bm.mainbox.main.finance.ui.WealthV3SingleChannelActivity',
-      ],
-      rules: [
-        {
-          preKeys: [200],
-          key: 0,
-          matches: [
-            '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]',
           ],
         },
       ],
@@ -262,6 +270,7 @@ export default defineGkdApp({
       name: '通用-返回-市民服务',
       forcedTime: 60000,
       matchRoot: true,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
         'com.jingdong.manto.ui.MantoActivityUp',
@@ -295,6 +304,7 @@ export default defineGkdApp({
       name: '通用-返回-游戏',
       forcedTime: 60000,
       matchRoot: true,
+      matchDelay: 1000,
       resetMatch: 'activity',
       activityIds: [
         '.bm.common.web.ui.landscape.WebLandscapeActivity',
@@ -2451,10 +2461,10 @@ export default defineGkdApp({
           name: '赚礼物',
           actionDelay: 1000,
           matches: [
-            '@[text="赚礼物"][clickable=true] - [desc~="剩余拆礼次数：[1-9]次"] <n View <n View < View < View < View < WebView < * < [vid="webview"]',
+            '@[text="赚礼物"][clickable=true] - [desc~="剩余拆礼次数：0次"] <n View <n View < View < View < View < WebView < * < [vid="webview"]',
           ],
           excludeMatches: [
-            '@[desc~="关闭列表|关闭结果"][clickable=true] <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
+            '@[desc="关闭结果"][clickable=true] <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -2482,6 +2492,17 @@ export default defineGkdApp({
             '@[desc="back"] < View[clickable=true] + [text="鹅宝AI"] <n View < View <n View <n View < View < View < WebView < * < [vid="webview"]',
           ],
         },
+        {
+          key: 13,
+          name: '做任务赚礼物-×',
+          actionDelay: 5000,
+          matches: [
+            '@[desc="关闭列表"][clickable=true] <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
+          ],
+          excludeMatches: [
+            '@[text="去完成"][clickable=true] <n View -2 [text!~=".*(白条|金条).*"] <n View <n View <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
+          ],
+        },
       ],
     },
     {
@@ -2502,7 +2523,6 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[desc="关闭结果"][clickable=true] <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
-            '@[text="去完成"][clickable=true] <n View -2 [text!~=".*(白条|金条).*"] <n View <n View <n AlertDialog < View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
