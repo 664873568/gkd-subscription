@@ -166,7 +166,10 @@ export default defineGkdApp({
           matches: [
             '@[text="取消"][vid="upgrade_cancel"][clickable=true] < LinearLayout -n [text="点击勾选后，当前版本不再提示升级。"][vid="upgrade_reject"] <n LinearLayout <n RelativeLayout < FrameLayout < FrameLayout + LinearLayout > [id="android:id/content"]',
           ],
-          activityIds: ['com.jd.health.react.JDReactMainActivity'],
+          activityIds: [
+            '.ui.activity.PrivacyActivity',
+            'com.jd.health.react.JDReactMainActivity',
+          ],
         },
       ],
     },
