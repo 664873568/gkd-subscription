@@ -4,6 +4,30 @@ export default defineGkdApp({
   id: 'com.jd.jdlite',
   name: '京东特价版',
   groups: [
+    {
+      scopeKeys: [211],
+      key: 10,
+      name: '通用-返回-scopeKeys',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.jingdong.app.mall.WebActivity',
+        'com.jingdong.app.mall.personel.FloatViewActivity',
+      ],
+      rules: [
+        {
+          preKeys: [11,211],
+          key: 11,
+          name: '继续浏览*秒-已完成 点击立即返回',
+          action: 'back',
+          matches: [
+            '[text="点击立即返回"] - [getChild(0).getChild(0).text="已完成"] < LinearLayout <n RelativeLayout < @RelativeLayout <n [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
     //26.10.26-26.12.31 好礼来
     //https://pro.m.jd.com/mall/active/3t8QJTcDEcW66xFc1epvoBo16cvh/index.html
     {
@@ -42,6 +66,8 @@ export default defineGkdApp({
         },
       ],
     },
+    //东东农场
+    //https://pro.m.jd.com/mall/active/3ZGKHnzhEjaaYKd4Fdj5Uq8nDD1g/index.html
     {
       key: 211,
       name: '东东农场-签到领红包',
@@ -52,11 +78,11 @@ export default defineGkdApp({
       activityIds: ['com.jingdong.app.mall.WebActivity'],
       rules: [
         {
-          key: 0,
+          key: 11,
           name: '点击领奖',
           actionDelay: 2000,
           matches: [
-            '@[text*="点击领奖"][id="signIn-float-wrapper"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+            '@[text*="点击领奖" || desc*="点击领奖"][id="signIn-float-wrapper"] <n View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
             '[text~="继续浏览.*|已完成"] <n LinearLayout < LinearLayout < LinearLayout <n RelativeLayout < @RelativeLayout <n [id="android:id/content"]',
@@ -64,41 +90,48 @@ export default defineGkdApp({
             '@Button[width=height] <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
             '[name~=".*Button|TextView"] - @[name*="Image"] < View <n View <n [id^="bab_aid"] < WebView < *',
             '@Button[text~=".*京豆"] < View <n View < View <n View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
-            '@TextView < View < View < View < View < View < View <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
+            '@TextView[index=parent.childCount.minus(1)] < View < View < View < View < View < View < View <n View < View < View <n [id^="bab_aid"] < WebView < *',
             '@[text="关闭弹窗"] <n View < View < View <n [id^="bab_aid"] < WebView < *',
-            '@TextView < View < View < View < View < View < View < View - TextView < View < View < View <n [id^="bab_aid"] < WebView < *',
             '@[text="关闭"] <n View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
         {
-          key: 1,
+          key: 12,
           name: '7天限时礼包-*奖励*',
           matches: [
             '@[text~=".*奖励.*"] <n View - [text="7天限时礼包"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
         {
-          key: 2,
+          key: 13,
           name: '恭喜中奖啦-×',
           matches: [
-            '@TextView < View + [text="浇水次数达到1次"] <n View < View < View < View < View < View - TextView < View < View < View <n [id^="bab_aid"] < WebView < *',
+            '@TextView < View + [text~="浇水次数达到.*次"] <n View < View < View < View < View < View <n View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
         {
-          key: 3,
-          name: '精选活动推荐-×',
-          matches: [
-            '@[text="关闭"] - [text="去完成"] -n [text="精选活动推荐"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
-          ],
-        },
-        {
-          key: 4,
+          key: 14,
           name: '关闭弹窗-×',
           matches: [
             '@[text="关闭弹窗"] <n View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
           excludeMatches: [
             '@[text~=".*奖励.*"] <n View - [text="7天限时礼包"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 211,
+          name: '去完成',
+          actionDelay: 2000,
+          matches: [
+            '[text="关闭"] - @[text="去完成"] -n [text~="精选活动推荐|每日累计浇水.*次"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 15,
+          name: '恭喜获得奖励-开心收下',
+          matches: [
+            '[text="关闭"] - @[text="开心收下"] -n [text="恭喜获得奖励"] < View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
@@ -127,6 +160,49 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@[text="点击签到领水滴"][clickable=true] <n View <n View < [id="J_babelOptPage"] < [id="J_babelOpt"] < [id^="bab_aid"] < WebView < *',
+          ],
+        },
+      ],
+    },
+    //26.08.19-27.08.19 东东农场幸运转盘
+    //https://lotterydraw-new.jd.com/?id=PatLsHmXWXhIh3EMPgdTLg
+    {
+      key: 213,
+      name: '东东农场-幸运转盘',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: ['com.jingdong.app.mall.WebActivity'],
+      rules: [
+        {
+          key: 213,
+          name: '逛一逛',
+          actionDelay: 2000,
+          matches: [
+            '@[text="逛一逛"] < View <n View < View < View < View < View < View < View <n View <n View < [id="J_babelOptPage"] < [id="J_babelOpt"] <  [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 11,
+          name: '开始',
+          actionDelay: 2000,
+          matches: [
+            '@TextView[clickable=true] - View < View < View + [getChild(0).text~="[1-9]"] <n View <n View - [id="navigation"] < WebView < *',
+          ],
+          excludeMatches: [
+            '@[text="逛一逛"] < View <n View < View < View < View < View < View < View <n View <n View < [id="J_babelOptPage"] < [id="J_babelOpt"] <  [id^="bab_aid"] < WebView < *',
+            '@[text="开心收下"] -n [text~=".*奖励"] < View <n View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
+            '@[text="开心收下"] -n [text~=".*奖励"] < View < View <n View < View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
+          ],
+        },
+        {
+          key: 12,
+          name: '开心收下',
+          actionDelay: 1000,
+          anyMatches: [
+            '@[text="开心收下"] -n [text~=".*奖励"] < View <n View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
+            '@[text="开心收下"] -n [text~=".*奖励"] < View < View <n View < View < View < View < View < View < View < View < View <n [id^="bab_aid"] < WebView < *',
           ],
         },
       ],
