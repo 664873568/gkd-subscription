@@ -211,7 +211,8 @@ export default defineGkdApp({
         },
         {
           preKeys: [
-            0, 20, 23, 27, 30, 33, 35, 40, 50, 70, 90, 120,150, 200, 210, 211, 220,
+            0, 20, 23, 27, 30, 33, 35, 40, 50, 70, 90, 120, 150, 200, 210, 211,
+            220,
           ],
           key: 4,
           name: '返回-<Button',
@@ -260,7 +261,7 @@ export default defineGkdApp({
             '@ImageView[width=height][clickable=true] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n SlideFrameLayout < [id="android:id/content"]', //看社区达人
             'TextView - @TextView[clickable=true] < View < View < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东图书
             'TextView[clickable=true] - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //逛家电家居频道
-            '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]',//逛逛理财频道领黄金豆
+            '@ImageView[width=height] < ViewGroup[clickable=true] < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup < FrameLayout < [vid="fragment_container"]', //逛逛理财频道领黄金豆
           ],
           excludeMatches: [
             'TextView[text~="浏览完成|正在浏览|浏览页面.*完成任务|浏览.*秒|.*返回.*|京东验证"]',
