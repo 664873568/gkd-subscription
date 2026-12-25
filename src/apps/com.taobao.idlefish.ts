@@ -168,14 +168,14 @@ export default defineGkdApp({
           key: 2,
           name: '半屏弹窗-×',
           matches: [
-            '@ImageView[id$="beizi_download_dialog_close_iv"][width=height][clickable=true] <n RelativeLayout <n LinearLayout < FrameLayout <n [id="android:id/content"]',//[vid="beizi_download_dialog_close_iv"]
+            '@ImageView[id$="beizi_download_dialog_close_iv"][width=height][clickable=true] <n RelativeLayout <n LinearLayout < FrameLayout <n [id="android:id/content"]', //[vid="beizi_download_dialog_close_iv"]
           ],
         },
         {
           key: 3,
           name: '二级广告页-<',
           matches: [
-            '@ImageView[id$="dp_close_iv"][width=height][clickable=true] < LinearLayout < RelativeLayout <n [id="android:id/content"]',//[vid="dp_close_iv"]
+            '@ImageView[id$="dp_close_iv"][width=height][clickable=true] < LinearLayout < RelativeLayout <n [id="android:id/content"]', //[vid="dp_close_iv"]
           ],
         },
         {
