@@ -216,7 +216,7 @@ export default defineGkdApp({
         {
           key: 7,
           action: 'back',
-          actionDelay: 6000,
+          actionDelay: 15000,
           matches: [
             '@[vid="actionbar_up_indicator"][clickable=true] - RelativeLayout > LinearLayout > LinearLayout > [text="登录微信"]',
           ],
