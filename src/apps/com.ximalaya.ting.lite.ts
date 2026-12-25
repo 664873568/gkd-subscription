@@ -4,6 +4,22 @@ export default defineGkdApp({
   id: 'com.ximalaya.ting.lite',
   name: '喜马拉雅极速版',
   groups: [
+    {
+      key: 0,
+      name: '一刻相册-去喜马拉雅免费版领红包',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@[text="福利"][vid="tab_welfare"][clickable=true] <n RadioGroup <n RelativeLayout <n RelativeLayout < [id="android:id/content"]',
+          ],
+          activityIds: ['com.ximalaya.ting.android.host.activity.MainActivity'],
+        },
+      ],
+    },
     //功能应用类
     {
       key: 40,
