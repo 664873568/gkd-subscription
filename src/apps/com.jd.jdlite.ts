@@ -18,7 +18,7 @@ export default defineGkdApp({
       ],
       rules: [
         {
-          preKeys: [11,211],
+          preKeys: [11, 211],
           key: 11,
           name: '继续浏览*秒-已完成 点击立即返回',
           action: 'back',
