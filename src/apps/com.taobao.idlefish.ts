@@ -24,7 +24,7 @@ export default defineGkdApp({
     //看视频-.ads.ylh.YlhPortraitADActivity
     {
       key: 20,
-      name: '看视频-×ylh',
+      name: '看视频-×-ylh',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -104,7 +104,7 @@ export default defineGkdApp({
     //看视频-com.baidu.mobads.sdk.api.MobRewardVideoActivity
     {
       key: 30,
-      name: '看视频-跳过baidu',
+      name: '看视频-跳过-baidu',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -128,38 +128,58 @@ export default defineGkdApp({
         },
       ],
     },
+    //看视频-com.beizi.ad.v2.activity.BZDpActivity
     //看视频-com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity
+    //看视频-com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity
     {
       key: 40,
-      name: '看视频-观看*秒广告领取奖励',
+      name: '看视频-关闭广告-beizi',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
-      activityIds: ['com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity'],
+      activityIds: [
+        'com.beizi.ad.v2.activity.BZDpActivity',
+        'com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity',
+        'com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity',
+      ],
       rules: [
         {
           key: 0,
-          name: '观看*秒广告领取奖励 ｜ 关闭广告',
+          name: '(观看*秒广告领取奖励|立即领取) ｜ 关闭广告',
           actionDelay: 5000,
           matches: [
-            '@[text~="观看.*秒广告领取奖励 ｜ 关闭广告"][vid="beizi_reward_video_ad_get_rewards_close_tv"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
+            '@[text~="(观看.*秒广告领取奖励|立即领取) ｜ 关闭广告"][vid="beizi_reward_video_ad_get_rewards_close_tv"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@[text="残忍离开"][vid="beizi_reward_video_cancel_privilege_dialog_tv"][clickable=true] <n LinearLayout < RelativeLayout <n [id="android:id/content"]',
+            '@[text~="残忍离开|关闭广告"][vid="beizi_reward_video_cancel_privilege_dialog_tv"][clickable=true] <n LinearLayout <n RelativeLayout <n [id="android:id/content"]',
             '@[text="放弃奖励"][vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
           ],
         },
         {
           key: 1,
-          name: '残忍离开|放弃奖励',
+          name: '残忍离开|关闭广告|放弃奖励',
           anyMatches: [
-            '@[text="残忍离开"][vid="beizi_reward_video_cancel_privilege_dialog_tv"][clickable=true] <n LinearLayout < RelativeLayout <n [id="android:id/content"]',
+            '@[text~="残忍离开|关闭广告"][vid="beizi_reward_video_cancel_privilege_dialog_tv"][clickable=true] <n LinearLayout <n RelativeLayout <n [id="android:id/content"]',
             '@[text="放弃奖励"][vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
           ],
         },
         {
           key: 2,
+          name: '半屏弹窗-×',
+          matches: [
+            '@ImageView[id$="beizi_download_dialog_close_iv"][width=height][clickable=true] <n RelativeLayout <n LinearLayout < FrameLayout <n [id="android:id/content"]',//[vid="beizi_download_dialog_close_iv"]
+          ],
+        },
+        {
+          key: 3,
+          name: '二级广告页-<',
+          matches: [
+            '@ImageView[id$="dp_close_iv"][width=height][clickable=true] < LinearLayout < RelativeLayout <n [id="android:id/content"]',//[vid="dp_close_iv"]
+          ],
+        },
+        {
+          key: 4,
           name: '已经获得奖励 ｜ 关闭',
           matches: [
             '@[text="已经获得奖励 ｜ 关闭"][vid="beizi_reward_video_ad_end_car_close_tv"][clickable=true] <n RelativeLayout <n [id="android:id/content"]',
@@ -170,7 +190,7 @@ export default defineGkdApp({
     //看视频-com.kwad.sdk.api.proxy.app.KsRewardVideoActivity
     {
       key: 50,
-      name: '看视频-跳过kwad',
+      name: '看视频-跳过-kwad',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
@@ -220,9 +240,39 @@ export default defineGkdApp({
         },
       ],
     },
-    //看视频-com.shu.priory.internal.reward.RewardPortraitADActivity
+    //看视频-com.qq.e.ads.PortraitADActivity
     {
       key: 60,
+      name: '看视频-×-qq',
+      forcedTime: 60000,
+      matchRoot: true,
+      matchDelay: 1000,
+      resetMatch: 'activity',
+      activityIds: [
+        'com.qq.e.ads.PortraitADActivity',
+        'com.qq.e.ads.ADActivity',
+      ],
+      rules: [
+        {
+          key: 0,
+          name: '玩*秒小游戏-提前拿奖励',
+          actionDelay: 5000,
+          matches: [
+            'ImageView[width=height][index=parent.childCount.minus(1)] < @FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout <n [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
+          name: '立即退出',
+          matches: [
+            '@[text="立即退出"] <n LinearLayout < FrameLayout < FrameLayout <n FrameLayout < RelativeLayout < FrameLayout < FrameLayout < LinearLayout <n [id="android:id/content"]',
+          ],
+        },
+      ],
+    },
+    //看视频-com.shu.priory.internal.reward.RewardPortraitADActivity
+    {
+      key: 70,
       name: '*秒后即可领取奖励-×',
       forcedTime: 60000,
       matchRoot: true,
@@ -242,7 +292,7 @@ export default defineGkdApp({
     },
     //看视频-com.taobao.fleamarket.rewardad.RewardAdActivity
     {
-      key: 70,
+      key: 80,
       name: '点击广告，即可解锁奖励-×',
       forcedTime: 60000,
       matchRoot: true,
