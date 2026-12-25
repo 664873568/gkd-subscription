@@ -133,7 +133,7 @@ export default defineGkdApp({
     },
     {
       scopeKeys: [
-        10, 18, 20,30, 40, 50, 60, 61, 62, 71, 80, 90, 120, 140, 220, 402, 403,
+        10, 18, 20, 30, 40, 50, 60, 61, 62, 71, 80, 90, 120, 140, 220, 402, 403,
         404, 405, 406,
       ],
       key: 2,
@@ -2497,7 +2497,9 @@ export default defineGkdApp({
           matches: [
             '@[desc="返回"][clickable=true] < LinearLayout < RelativeLayout < RelativeLayout < RelativeLayout < [id="android:id/content"]',
           ],
-          activityIds: ['com.alipay.mobile.wallet.promo.ui.page.AppDetailsActivity'],
+          activityIds: [
+            'com.alipay.mobile.wallet.promo.ui.page.AppDetailsActivity',
+          ],
         },
         {
           key: 4,
