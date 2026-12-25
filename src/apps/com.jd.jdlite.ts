@@ -31,7 +31,7 @@ export default defineGkdApp({
     //26.10.26-26.12.31 好礼来
     //https://pro.m.jd.com/mall/active/3t8QJTcDEcW66xFc1epvoBo16cvh/index.html
     {
-      key: 10,
+      key: 20,
       name: '好礼来-去完成',
       forcedTime: 60000,
       matchRoot: true,
