@@ -405,11 +405,10 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0, 2],
           key: 1,
-          name: '弹窗广告-×',
+          name: '弹窗-×',
           matches: [
-            'Image[text^="ce22a8e2980d4d6a8a6562c3cd130b22"] < View + @[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
+            'Image[text~="(d499e8847c48402e9afe8e37eec4c877|ce22a8e2980d4d6a8a6562c3cd130b22).*"] < View + @[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
@@ -456,10 +455,9 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '弹窗广告-×',
+          name: '弹窗-×',
           anyMatches: [
             '@[desc="关闭"][clickable=true] <n View < View < View < WebView < WebView < FrameLayout < FrameLayout < FrameLayout < LinearLayout < FrameLayout < [id="android:id/content"]',
-            '@[desc="关闭"][clickable=true] <n View <n View < WebView < WebView < FrameLayout < FrameLayout <n LinearLayout <n FrameLayout < RelativeLayout < FrameLayout <n ViewGroup < FrameLayout < [id="android:id/content"]',
           ],
         },
         {
