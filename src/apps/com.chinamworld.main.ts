@@ -58,7 +58,6 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
             '@[name*="Image"][desc="关闭 按钮"][width=height] < View < View < View <n View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
-            '@[name*="Image"][width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
@@ -93,7 +92,6 @@ export default defineGkdApp({
           excludeMatches: [
             '@[name*="Image"][desc="关闭 按钮"][width=height] <n View < View < View < View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
             '@[name*="Image"][desc="关闭 按钮"][width=height] < View < View < View <n View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
-            '@[name*="Image"][width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n View < WebView < WebView < [vid="page_running_vg_webViewFrame"]',
           ],
         },
         {
