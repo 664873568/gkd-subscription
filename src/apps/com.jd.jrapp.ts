@@ -109,7 +109,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 1,
+          key: 2,
           name: '正在跳转......',
           action: 'back',
           actionDelay: 5000,
@@ -173,6 +173,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '半屏弹窗-×',
           action: 'back',
           matches: [
             '@FrameLayout[clickable=true] < LinearLayout <n RelativeLayout < RelativeLayout < [vid="ll_top_nav_bar"] - [vid="web_all"]',
@@ -182,6 +183,7 @@ export default defineGkdApp({
         {
           preKeys: [0, 1, 20, 30, 40, 50, 70, 90, 120, 140, 150, 200, 220],
           key: 1,
+          name: '返回领奖|返回签到|奖励已到账|浏览完成',
           action: 'back',
           matches: [
             '@[getChild(0).text~="返回领奖|返回签到|奖励已到账|浏览完成"] - * [text~="readMissionDown|ff776b55ee07c915"]',
@@ -193,6 +195,7 @@ export default defineGkdApp({
         {
           preKeys: [2, 20, 27, 30, 40, 70],
           key: 2,
+          name: '浏览完成-<',
           matches: [
             '@[getChild(0).text="浏览完成"][clickable=false] - [getChild(1).getChild(0).text="ff776b55ee07c915"] < View <n View < WebView < * < [vid="webview"] < [vid="web_all"] <n [vid="web_show_root"] >n @Button[clickable=true] < [vid="common_webview_navbar_left"]',
           ],
@@ -200,6 +203,7 @@ export default defineGkdApp({
         {
           preKeys: [3, 20, 30, 35, 40, 70, 120, 200],
           key: 3,
+          name: '返回领奖|返回签到|返回「打卡拿好礼」|继续做任务|继续浏览页面',
           action: 'back',
           matches: [
             'ViewGroup - ImageView -(3-n) ViewGroup > @[text="返回领奖" || text="返回签到" || text="返回「打卡拿好礼」" || text="继续做任务" || text="继续浏览页面"][clickable=true]',
@@ -210,6 +214,7 @@ export default defineGkdApp({
             0, 20, 23, 27, 30, 33, 35, 40, 50, 70, 90, 120,150, 200, 210, 211, 220,
           ],
           key: 4,
+          name: '返回-<Button',
           actionDelay: 5000,
           actionMaximum: 1,
           matches: [
@@ -246,12 +251,12 @@ export default defineGkdApp({
           anyMatches: [
             '@TextView[clickable=true] < View -n View < WebView < * < [vid="webview"]', //黄金频道页
             'View - @TextView[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //彩票频道
-            '[text="03e6058058b35dde"] < @View[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //天天来提额
             'TextView - @TextView[clickable=true] < View < View < View < WebView < * < [vid="webview"]', //对口令赢苹果18Pro
             'TextView - @TextView < View < View < View < View <n View < WebView < * < [vid="webview"]', //浏览基金圈 结交同路人
             'TextView - @TextView < View <n View < View < View < View <n View < WebView < * < [vid="webview"]', //浏览基金圈 结交同路人
             'TextView - @Button[clickable=true] < View < View < [id="root"] < WebView < * < [vid="webview"]', //现金抽抽乐
-            'TextView - @TextView[clickable=true] < View < View < [id="joyai-root"] < View < WebView < * < [vid="webview"]', //逛测财运智能体
+            'TextView - @TextView[clickable=true] < View <n View < [id="joyai-root"] < View < WebView < * < [vid="webview"]', //逛测财运智能体
+            '[text="03e6058058b35dde"] < @View[clickable=true] < View <n View < View < View < WebView < * < [vid="webview"]', //天天来提额
             '@ImageView[width=height][clickable=true] < ViewGroup < ViewGroup < ViewGroup <n ViewGroup < ViewGroup <n SlideFrameLayout < [id="android:id/content"]', //看社区达人
             'TextView - @TextView[clickable=true] < View < View < View < View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //京东图书
             'TextView[clickable=true] - @TextView[clickable=true] < View < View <n View < [id="J_babelOptPage"] <n [id="J_babelOpt"] < [id^="bab_aid"] < WebView < * < [vid="webview"]', //逛家电家居频道
@@ -2905,6 +2910,9 @@ export default defineGkdApp({
           actionDelay: 6000,
           matches: [
             '[id="GameCanvas"] < [id="Cocos3dGameContainer"] < [id="GameDiv"] < View < WebView < * < [vid="webview"]',
+          ],
+          excludeMatches: [
+            'TextView[text~="浏览完成|正在浏览|浏览页面.*完成任务|浏览.*秒|.*返回.*|京东验证"]',
           ],
           activityIds: ['.bm.common.web.ui.WebActivity'],
         },
