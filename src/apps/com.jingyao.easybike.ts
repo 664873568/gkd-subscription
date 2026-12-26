@@ -1256,7 +1256,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '二级广告页-×|<',
+          name: '×',
           matches: [
             '@[id="close_btn"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
           ],
