@@ -206,19 +206,27 @@ export default defineGkdApp({
     },
     //首页广告类
     {
-      key: 51,
-      name: '半屏弹窗-×',
+      key: 52,
+      name: '弹窗广告-×',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
+      activityIds: ['com.dianping.nova.picasso.DPPicassoBoxActivity'],
       rules: [
         {
-          name: '我知道了-×',
+          key: 0,
+          name: '半屏弹窗-×-我知道了',
           matches: [
             '@ImageView[width=height] < [desc="home-entry-task-guide-close"] + [text="每日首次从首页进入可得"] +n [desc="home-entry-task-guide-go"] > [text="我知道了"]',
           ],
-          activityIds: ['com.dianping.nova.picasso.DPPicassoBoxActivity'],
+        },
+        {
+          key: 1,
+          name: '弹窗-×-揭晓等级领好礼',
+          matches: [
+            '@ImageView[index=parent.childCount.minus(1)] -n [text="点击按钮代表已同意《大众点评隐私政策》"] <n FrameLayout < FrameLayout < [vid="picasso_view"]',
+          ],
         },
       ],
     },
