@@ -96,7 +96,7 @@ export default defineGkdApp({
           action: 'back',
           actionDelay: 2000,
           matches: [
-            'View < WebView < * < [vid="webview"] < [vid="web_all"] <n * @Button[clickable=true] < [vid="common_webview_navbar_left"] + [text="商品详情"]',
+            '[id="app"] < WebView < * < [vid="webview"] < [vid="web_all"] <n * @Button[clickable=true] < [vid="common_webview_navbar_left"] + [text="商品详情"]',
           ],
         },
         {
@@ -1037,24 +1037,15 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           matches: [
             '@[text="close1_6723ec4261"][clickable=true] <n View <n View <n View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
-          preKeys: [0],
           key: 2,
           matches: [
             '@[text~="放弃升级，只领.*元"][clickable=true] <n Image < [id="lottieRef"] < View <n View <n View < View < WebView < * < [vid="webview"]',
-          ],
-        },
-        {
-          preKeys: [0, 2],
-          key: 3,
-          matches: [
-            '@[text="开心收下"][clickable=true] <n View <n View <n View <n View < View < WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -1391,11 +1382,10 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '恭喜你获得-开心收下',
           matches: [
-            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] <n View <n View < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] - View < View <n View < View < View <n View < View < View < WebView < * < [vid="webview"]',
           ],
         },
       ],
@@ -1419,12 +1409,11 @@ export default defineGkdApp({
           ],
           excludeMatches: [
             '@TextView[clickable=true] < View + [getChild(0).getChild(0).text="可领取"] <n View < View < View < WebView < * < [vid="webview"]',
-            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] <n View <n View < View < View <n View < View < View < WebView < * < [vid="webview"]',
+            '@TextView[clickable=true] - View[clickable=true] - [text~=".*g"] - View < View <n View < View < View <n View < View < View < WebView < * < [vid="webview"]',
             '@[text="立即领取"][clickable=true] < View < View <n View < View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '登录有礼-立即领取',
           matches: [
@@ -1491,7 +1480,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [0],
           key: 1,
           name: '恭喜获得收蛋奖励-开心收下-×',
           matches: [
@@ -1515,7 +1503,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [2],
           key: 3,
           name: '恭喜你，成功收满100个蛋-立即兑换提额机会',
           matches: [
@@ -1523,7 +1510,6 @@ export default defineGkdApp({
           ],
         },
         {
-          preKeys: [3],
           key: 4,
           name: '我知道了-×',
           matches: [
@@ -1950,7 +1936,7 @@ export default defineGkdApp({
           key: 11,
           name: '任务已完成|任务未完成-×',
           matches: [
-            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View <n View <n View < View < WebView < * < [vid="webview"]',
+            '@TextView[width=height][index=parent.childCount.minus(1)][clickable=true] <n View < View -n [text="做任务赚京豆"] <n View <n View < View < WebView < * < [vid="webview"]',
           ],
         },
         {
@@ -2042,7 +2028,7 @@ export default defineGkdApp({
           actionDelay: 2000,
           actionMaximum: 1,
           anyMatches: [
-            '[getChild(0).getChild(1).getChild(0).text="领话费" || getChild(0).getChild(2).getChild(0).text="查奖励"] - [getChild(0).getChild(1).getChild(0).text="领话费" || getChild(0).getChild(2).getChild(0).text="查奖励"] < ViewGroup <n ViewGroup < ViewGroup < FrameLayout <n @[vid="page_list"]',
+            'ImageView < ViewGroup - @TextView[text="查奖励"] < ViewGroup <n ViewGroup < ViewGroup <n ViewGroup <n ViewGroup < ViewGroup < FrameLayout <n [vid="page_list"]',
           ],
         },
         {
