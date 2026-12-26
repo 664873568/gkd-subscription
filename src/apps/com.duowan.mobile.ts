@@ -177,23 +177,6 @@ export default defineGkdApp({
     },
     {
       key: 13,
-      name: '做任务-去完成-关注1位主播',
-      forcedTime: 60000,
-      matchRoot: true,
-      actionMaximum: 1,
-      matchTime: 10000,
-      resetMatch: 'activity',
-      rules: [
-        {
-          matches: [
-            '@[text="确定"][vid="btn_ok"][clickable=true] <n LinearLayout <n LinearLayout < [id="android:id/content"]',
-          ],
-          activityIds: ['com.yy.mobile.ui.common.JsSupportWebAcitivity'],
-        },
-      ],
-    },
-    {
-      key: 14,
       name: '做任务-去完成-看广告视频领金币',
       forcedTime: 60000,
       matchRoot: true,
@@ -209,6 +192,23 @@ export default defineGkdApp({
             '@[text="去完成"] < View -n [text!~="关注1位主播|直播间1次发言|充值1次|看广告视频领金币|送出0.1元礼物"] < View <n View <n [id="app"] < WebView < WebView < FrameLayout <n ViewGroup - [vid="status_layout"]',
           ],
           activityIds: ['com.yy.mobile.ui.common.JsSupportWebAcitivity'],
+        },
+      ],
+    },
+    {
+      key: 14,
+      name: '看直播·赚金币',
+      forcedTime: 60000,
+      matchRoot: true,
+      actionMaximum: 1,
+      matchTime: 10000,
+      resetMatch: 'activity',
+      rules: [
+        {
+          matches: [
+            '@TextView[clickable=true] - [text="知道了"] -n [text="恭喜获得"] <n View <n View <n View < WebView < WebView < FrameLayout <n ViewGroup - [vid="status_layout"]',
+          ],
+          activityIds: ['.basemedia.watchlive.activity.LiveTemplateActivity'],
         },
       ],
     },
