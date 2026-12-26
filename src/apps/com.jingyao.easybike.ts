@@ -1247,19 +1247,27 @@ export default defineGkdApp({
     //看视频-com.sigmob.sdk.base.common.PortraitAdActivity
     {
       key: 60,
-      name: '看视频-广告-sigmob',
+      name: '看视频-×-sigmob',
       forcedTime: 60000,
       matchRoot: true,
       matchDelay: 1000,
       resetMatch: 'activity',
+      activityIds: ['com.sigmob.sdk.base.common.PortraitAdActivity'],
       rules: [
         {
+          key: 0,
+          name: '二级广告页-×|<',
+          matches: [
+            '@[id="close_btn"][clickable=true] <n View < View < View < View < WebView < WebView < FrameLayout < FrameLayout < RelativeLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 1,
           name: '二级广告页-×|<',
           actionDelay: 5000,
           matches: [
             'TextView - @ImageView[width=height][clickable=true] < RelativeLayout < [id="android:id/action_bar"]',
           ],
-          activityIds: ['com.sigmob.sdk.base.common.PortraitAdActivity'],
         },
       ],
     },
