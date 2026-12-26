@@ -1187,7 +1187,6 @@ export default defineGkdApp({
           matches: [
             '@[text="同意"][clickable=true] <n LinearLayout - * [text="个人信息保护指引"] < LinearLayout < LinearLayout < [id="android:id/content"]',
           ],
-          activityIds: ['null'],
         },
       ],
     },
