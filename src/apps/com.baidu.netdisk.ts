@@ -1840,20 +1840,27 @@ export default defineGkdApp({
         },
         {
           key: 7,
+          name: '半屏弹窗-×',
+          matches: [
+            'ImageView[width=height][index=parent.childCount.minus(1)] < FrameLayout <n FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
+          ],
+        },
+        {
+          key: 8,
           name: '二级广告页-×打开小程序',
           matches: [
             'View - @ImageView[clickable=true] - TextView[text="打开小程序"] < FrameLayout < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 8,
+          key: 9,
           name: '确认要离开吗？-抓住奖励机会',
           matches: [
             '@[text="抓住奖励机会"][clickable=true] <n LinearLayout <n LinearLayout < [id="android:id/content"]',
           ],
         },
         {
-          key: 9,
+          key: 10,
           name: '浏览页面*秒后即可获得奖励',
           matches: [
             '@[text="恭喜获得奖励！"] < LinearLayout <n LinearLayout < RelativeLayout < FrameLayout < FrameLayout <n LinearLayout < [id="android:id/content"]',
@@ -1864,7 +1871,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 10,
+          key: 11,
           name: '*已安装完成，是否立即打开？-取消',
           actionDelay: 1000,
           matches: [
