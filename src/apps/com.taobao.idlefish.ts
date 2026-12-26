@@ -146,22 +146,22 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '(观看*秒广告领取奖励|立即领取) ｜ 关闭广告',
+          name: '(观看*秒广告领取奖励|立即领取) ｜ 关闭广告|*秒后可领取奖励 ｜ 跳过',
           actionDelay: 5000,
           matches: [
-            '@[text~="(观看.*秒广告领取奖励|立即领取) ｜ 关闭广告"][vid="beizi_reward_video_ad_get_rewards_close_tv"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
+            '@[vid="beizi_reward_video_ad_get_rewards_close_tv"][clickable=true] < LinearLayout <n RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
           ],
           excludeMatches: [
-            '@[text~="残忍离开|关闭广告"][vid="beizi_reward_video_cancel_privilege_dialog_tv"][clickable=true] <n LinearLayout <n RelativeLayout <n [id="android:id/content"]',
-            '@[text="放弃奖励"][vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
+            '@[vid="beizi_reward_video_cancel_privilege_dialog_tv"][clickable=true] <n LinearLayout <n RelativeLayout <n [id="android:id/content"]',
+            '@[vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
           ],
         },
         {
           key: 1,
-          name: '残忍离开|关闭广告|放弃奖励',
+          name: '残忍离开|放弃奖励|关闭广告',
           anyMatches: [
-            '@[text~="残忍离开|关闭广告"][vid="beizi_reward_video_cancel_privilege_dialog_tv"][clickable=true] <n LinearLayout <n RelativeLayout <n [id="android:id/content"]',
-            '@[text="放弃奖励"][vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
+            '@[vid="beizi_reward_video_cancel_privilege_dialog_tv"][clickable=true] <n LinearLayout <n RelativeLayout <n [id="android:id/content"]',
+            '@[vid="beizi_reward_video_quit_dialog_close_ad_tv"][clickable=true] <n LinearLayout < RelativeLayout <n RelativeLayout <n [id="android:id/content"]',
           ],
         },
         {
@@ -182,7 +182,7 @@ export default defineGkdApp({
           key: 4,
           name: '已经获得奖励 ｜ 关闭',
           matches: [
-            '@[text="已经获得奖励 ｜ 关闭"][vid="beizi_reward_video_ad_end_car_close_tv"][clickable=true] <n RelativeLayout <n [id="android:id/content"]',
+            '@[vid="beizi_reward_video_ad_end_car_close_tv"][clickable=true] <n RelativeLayout <n [id="android:id/content"]',
           ],
         },
       ],
